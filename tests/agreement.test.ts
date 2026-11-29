@@ -22,3 +22,16 @@ describe('Arabic agreement engine', () => {
   });
   it('pausal form', () => expect(pausal('كِتَابٌ')).toBe('كِتَابْ'));
 });
+
+import { articleProblem } from '../app/src/core/agreement';
+describe('articleProblem (validator hook)', () => {
+  it('accepts correct sun and moon forms', () => {
+    expect(articleProblem('اَلشَّمْسُ')).toBeNull();
+    expect(articleProblem('اَلْبَيْتُ')).toBeNull();
+    expect(articleProblem('السَّلَامُ')).toBeNull();
+  });
+  it('catches planted faults', () => {
+    expect(articleProblem('اَلشَمْسُ')).toMatch(/sun letter/);
+    expect(articleProblem('اَلْبَّيْتُ')).toMatch(/moon letter/);
+  });
+});

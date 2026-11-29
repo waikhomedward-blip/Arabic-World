@@ -52,3 +52,22 @@ export function pluralAdjectiveGender(humanPlural: boolean): 'f-sg' | 'm-pl' {
 export function pausal(word: string): string {
   return word.normalize('NFC').replace(TANWIN, '').replace(new RegExp(`[${FATHA}${DAMMA}${KASRA}]$`), '').replace(new RegExp(`${SUKUN}$`), '') + SUKUN;
 }
+
+/**
+ * Check the article's assimilation in running text. Returns a problem string or null.
+ * Sun letter after ال must carry shadda; moon letter must not. Words without the article, or
+ * where "ال" is not an article (too short), are ignored.
+ */
+export function articleProblem(word: string): string | null {
+  const w = word.normalize('NFC').replace(/[^ء-ْٰ]/g, '');
+  const m = /^[وفبكل]?(?:[َِ]?)ا[َ]?ل[ْ]?([ء-ي])([ً-ْ]*)/.exec(w);
+  if (!m || !/^[وفبكل]?[َِ]?ا[َ]?ل/.test(w)) return null;
+  const rest = w.slice(w.indexOf('ل') + 1).replace(/^ْ/, '');
+  const letters = [...rest].filter((c) => /[ء-ي]/.test(c));
+  if (letters.length < 2) return null; // too short to be al- + noun
+  const first = m[1];
+  const hasShadda = m[2].includes(SHADDA);
+  if (SUN_LETTERS.has(first) && !hasShadda) return `sun letter ${first} needs shadda after the article`;
+  if (!SUN_LETTERS.has(first) && hasShadda) return `moon letter ${first} must not take shadda after the article`;
+  return null;
+}
