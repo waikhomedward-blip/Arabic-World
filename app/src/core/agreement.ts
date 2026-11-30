@@ -71,3 +71,34 @@ export function articleProblem(word: string): string | null {
   if (!SUN_LETTERS.has(first) && hasShadda) return `moon letter ${first} must not take shadda after the article`;
   return null;
 }
+
+// ---- Noun case forms, built by rule (issue #8, third slice) ----
+const FATHATAN = 'ً', DAMMATAN = 'ٌ', KASRATAN = 'ٍ';
+
+export type NounForms = {
+  nomIndef: string; accIndef: string; genIndef: string;
+  nomDef: string; accDef: string; genDef: string;
+};
+
+/** Regular triptote singular noun given in nominative indefinite (ends in dammatan). Throws on anything else. */
+export function nounForms(nomIndef: string): NounForms {
+  const w = nomIndef.normalize('NFC');
+  if (!w.endsWith(DAMMATAN)) throw new Error(`not a regular nominative-indefinite noun: ${nomIndef}`);
+  const stem = w.slice(0, -1);
+  const noAlif = /[ةء]$/.test(stem.replace(/[ً-ْٰ]/g, '')) ;
+  const acc = stem + FATHATAN + (noAlif ? '' : 'ا');
+  const def = defineNoun(stem);
+  return {
+    nomIndef: w, accIndef: acc, genIndef: stem + KASRATAN,
+    nomDef: def + DAMMA, accDef: def + FATHA, genDef: def + KASRA,
+  };
+}
+
+/** Round trip: strip case ending and article from a form -> the bare vowelled stem (tanwin removed). */
+export function stemOf(form: string): string {
+  let w = form.normalize('NFC').replace(/ًا$/, 'ً');
+  w = w.replace(/[ًٌٍُِ]$/, '').replace(/َ$/, '');
+  if (/^اَلْ/.test(w)) return w.slice(4);
+  if (/^اَل/.test(w)) return w.slice(3).replace(/^(.[َُِ]?)ّ/, '$1');
+  return w;
+}
