@@ -35,3 +35,20 @@ describe('articleProblem (validator hook)', () => {
     expect(articleProblem('اَلْبَّيْتُ')).toMatch(/moon letter/);
   });
 });
+
+import { nounForms, stemOf } from '../app/src/core/agreement';
+describe('noun case forms', () => {
+  it('builds regular triptote forms', () => {
+    const f = nounForms('بَيْتٌ');
+    expect(f.accIndef).toBe('بَيْتًا'); expect(f.genIndef).toBe('بَيْتٍ'); expect(f.nomDef).toBe('اَلْبَيْتُ');
+  });
+  it('adds no alif after ta marbuta or hamza', () => {
+    expect(nounForms('قَهْوَةٌ').accIndef).toBe('قَهْوَةً');
+    expect(nounForms('مَاءٌ').accIndef).toBe('مَاءً');
+  });
+  it('sun letter gets shadda; round trip returns the stem', () => {
+    expect(nounForms('شَمْسٌ').nomDef).toBe('اَلشَّمْسُ');
+    for (const w of ['شَمْسٌ', 'بَيْتٌ', 'قَهْوَةٌ']) for (const v of Object.values(nounForms(w))) expect(stemOf(v)).toBe(w.slice(0, -1));
+  });
+  it('rejects non-regular input', () => { expect(() => nounForms('مَقْهًى')).toThrow(); });
+});

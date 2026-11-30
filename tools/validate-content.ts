@@ -25,3 +25,26 @@ for (const t of texts) for (const w of t.split(/\s+/)) { const p = articleProble
 console.log(`Article check: ${artBad.length === 0 ? 'pass' : 'FAIL'} (${texts.length} strings)`);
 for (const b of artBad) console.log(' ✗', b);
 if (artBad.length) process.exitCode = 1;
+
+// Paradigm round trip (issue #8): every generated form must map back to its lemma and pass the article check.
+import { readFileSync } from 'node:fs';
+import { nounForms, stemOf } from '../app/src/core/agreement';
+import { tashkeelReport } from '../app/src/core/arabic';
+const paradigms = JSON.parse(readFileSync('content/paradigms.json', 'utf8')) as ({ id: string; label: string } & Record<string, string>)[];
+const parBad: string[] = [];
+for (const p of paradigms) {
+  const lem = content.lemmas.find((l) => l.id === p.id);
+  if (!lem) { parBad.push(`${p.id}: unknown lemma`); continue; }
+  if (p.label !== lem.label) parBad.push(`${p.id}: label differs from lemma`);
+  const fresh = nounForms(lem.ar);
+  const stem = lem.ar.normalize('NFC').slice(0, -1);
+  for (const k of ['nomIndef', 'accIndef', 'genIndef', 'nomDef', 'accDef', 'genDef'] as const) {
+    if (p[k] !== fresh[k]) parBad.push(`${p.id}.${k}: file differs from rule output (rerun tools/build-paradigms.ts)`);
+    if (stemOf(p[k]) !== stem) parBad.push(`${p.id}.${k}: does not round-trip to lemma`);
+    if (tashkeelReport(p[k]).missing.length) parBad.push(`${p.id}.${k}: missing vowels`);
+    if (k.endsWith('Def') && articleProblem(p[k])) parBad.push(`${p.id}.${k}: ${articleProblem(p[k])}`);
+  }
+}
+console.log(`Paradigm round trip: ${parBad.length === 0 ? 'pass' : 'FAIL'} (${paradigms.length} nouns × 6 forms)`);
+for (const b of parBad) console.log(' ✗', b);
+if (parBad.length) process.exitCode = 1;

@@ -1,0 +1,272 @@
+[
+ {
+  "id": "bayt",
+  "label": "universal",
+  "nomIndef": "بَيْتٌ",
+  "accIndef": "بَيْتًا",
+  "genIndef": "بَيْتٍ",
+  "nomDef": "اَلْبَيْتُ",
+  "accDef": "اَلْبَيْتَ",
+  "genDef": "اَلْبَيْتِ"
+ },
+ {
+  "id": "maa",
+  "label": "universal",
+  "nomIndef": "مَاءٌ",
+  "accIndef": "مَاءً",
+  "genIndef": "مَاءٍ",
+  "nomDef": "اَلْمَاءُ",
+  "accDef": "اَلْمَاءَ",
+  "genDef": "اَلْمَاءِ"
+ },
+ {
+  "id": "tuffaha",
+  "label": "universal",
+  "nomIndef": "تُفَّاحَةٌ",
+  "accIndef": "تُفَّاحَةً",
+  "genIndef": "تُفَّاحَةٍ",
+  "nomDef": "اَلتُّفَّاحَةُ",
+  "accDef": "اَلتُّفَّاحَةَ",
+  "genDef": "اَلتُّفَّاحَةِ"
+ },
+ {
+  "id": "qahwa",
+  "label": "universal",
+  "nomIndef": "قَهْوَةٌ",
+  "accIndef": "قَهْوَةً",
+  "genIndef": "قَهْوَةٍ",
+  "nomDef": "اَلْقَهْوَةُ",
+  "accDef": "اَلْقَهْوَةَ",
+  "genDef": "اَلْقَهْوَةِ"
+ },
+ {
+  "id": "kitab",
+  "label": "universal",
+  "nomIndef": "كِتَابٌ",
+  "accIndef": "كِتَابًا",
+  "genIndef": "كِتَابٍ",
+  "nomDef": "اَلْكِتَابُ",
+  "accDef": "اَلْكِتَابَ",
+  "genDef": "اَلْكِتَابِ"
+ },
+ {
+  "id": "katib",
+  "label": "universal",
+  "nomIndef": "كَاتِبٌ",
+  "accIndef": "كَاتِبًا",
+  "genIndef": "كَاتِبٍ",
+  "nomDef": "اَلْكَاتِبُ",
+  "accDef": "اَلْكَاتِبَ",
+  "genDef": "اَلْكَاتِبِ"
+ },
+ {
+  "id": "sadiq",
+  "label": "universal",
+  "nomIndef": "صَدِيقٌ",
+  "accIndef": "صَدِيقًا",
+  "genIndef": "صَدِيقٍ",
+  "nomDef": "اَلصَّدِيقُ",
+  "accDef": "اَلصَّدِيقَ",
+  "genDef": "اَلصَّدِيقِ"
+ },
+ {
+  "id": "sabah",
+  "label": "universal",
+  "nomIndef": "صَبَاحٌ",
+  "accIndef": "صَبَاحًا",
+  "genIndef": "صَبَاحٍ",
+  "nomDef": "اَلصَّبَاحُ",
+  "accDef": "اَلصَّبَاحَ",
+  "genDef": "اَلصَّبَاحِ"
+ },
+ {
+  "id": "nur",
+  "label": "universal",
+  "nomIndef": "نُورٌ",
+  "accIndef": "نُورًا",
+  "genIndef": "نُورٍ",
+  "nomDef": "اَلنُّورُ",
+  "accDef": "اَلنُّورَ",
+  "genDef": "اَلنُّورِ"
+ },
+ {
+  "id": "yawm",
+  "label": "universal",
+  "nomIndef": "يَوْمٌ",
+  "accIndef": "يَوْمًا",
+  "genIndef": "يَوْمٍ",
+  "nomDef": "اَلْيَوْمُ",
+  "accDef": "اَلْيَوْمَ",
+  "genDef": "اَلْيَوْمِ"
+ },
+ {
+  "id": "khubz",
+  "label": "universal",
+  "nomIndef": "خُبْزٌ",
+  "accIndef": "خُبْزًا",
+  "genIndef": "خُبْزٍ",
+  "nomDef": "اَلْخُبْزُ",
+  "accDef": "اَلْخُبْزَ",
+  "genDef": "اَلْخُبْزِ"
+ },
+ {
+  "id": "shay",
+  "label": "universal",
+  "nomIndef": "شَايٌ",
+  "accIndef": "شَايًا",
+  "genIndef": "شَايٍ",
+  "nomDef": "اَلشَّايُ",
+  "accDef": "اَلشَّايَ",
+  "genDef": "اَلشَّايِ"
+ },
+ {
+  "id": "sukkar",
+  "label": "universal",
+  "nomIndef": "سُكَّرٌ",
+  "accIndef": "سُكَّرًا",
+  "genIndef": "سُكَّرٍ",
+  "nomDef": "اَلسُّكَّرُ",
+  "accDef": "اَلسُّكَّرَ",
+  "genDef": "اَلسُّكَّرِ"
+ },
+ {
+  "id": "suq",
+  "label": "universal",
+  "nomIndef": "سُوقٌ",
+  "accIndef": "سُوقًا",
+  "genIndef": "سُوقٍ",
+  "nomDef": "اَلسُّوقُ",
+  "accDef": "اَلسُّوقَ",
+  "genDef": "اَلسُّوقِ"
+ },
+ {
+  "id": "dirham",
+  "label": "universal",
+  "nomIndef": "دِرْهَمٌ",
+  "accIndef": "دِرْهَمًا",
+  "genIndef": "دِرْهَمٍ",
+  "nomDef": "اَلدِّرْهَمُ",
+  "accDef": "اَلدِّرْهَمَ",
+  "genDef": "اَلدِّرْهَمِ"
+ },
+ {
+  "id": "qalam",
+  "label": "universal",
+  "nomIndef": "قَلَمٌ",
+  "accIndef": "قَلَمًا",
+  "genIndef": "قَلَمٍ",
+  "nomDef": "اَلْقَلَمُ",
+  "accDef": "اَلْقَلَمَ",
+  "genDef": "اَلْقَلَمِ"
+ },
+ {
+  "id": "ilm",
+  "label": "universal",
+  "nomIndef": "عِلْمٌ",
+  "accIndef": "عِلْمًا",
+  "genIndef": "عِلْمٍ",
+  "nomDef": "اَلْعِلْمُ",
+  "accDef": "اَلْعِلْمَ",
+  "genDef": "اَلْعِلْمِ"
+ },
+ {
+  "id": "muallim",
+  "label": "universal",
+  "nomIndef": "مُعَلِّمٌ",
+  "accIndef": "مُعَلِّمًا",
+  "genIndef": "مُعَلِّمٍ",
+  "nomDef": "اَلْمُعَلِّمُ",
+  "accDef": "اَلْمُعَلِّمَ",
+  "genDef": "اَلْمُعَلِّمِ"
+ },
+ {
+  "id": "lugha",
+  "label": "universal",
+  "nomIndef": "لُغَةٌ",
+  "accIndef": "لُغَةً",
+  "genIndef": "لُغَةٍ",
+  "nomDef": "اَللُّغَةُ",
+  "accDef": "اَللُّغَةَ",
+  "genDef": "اَللُّغَةِ"
+ },
+ {
+  "id": "sama",
+  "label": "universal",
+  "nomIndef": "سَمَاءٌ",
+  "accIndef": "سَمَاءً",
+  "genIndef": "سَمَاءٍ",
+  "nomDef": "اَلسَّمَاءُ",
+  "accDef": "اَلسَّمَاءَ",
+  "genDef": "اَلسَّمَاءِ"
+ },
+ {
+  "id": "shams",
+  "label": "universal",
+  "nomIndef": "شَمْسٌ",
+  "accIndef": "شَمْسًا",
+  "genIndef": "شَمْسٍ",
+  "nomDef": "اَلشَّمْسُ",
+  "accDef": "اَلشَّمْسَ",
+  "genDef": "اَلشَّمْسِ"
+ },
+ {
+  "id": "hawa",
+  "label": "universal",
+  "nomIndef": "هَوَاءٌ",
+  "accIndef": "هَوَاءً",
+  "genIndef": "هَوَاءٍ",
+  "nomDef": "اَلْهَوَاءُ",
+  "accDef": "اَلْهَوَاءَ",
+  "genDef": "اَلْهَوَاءِ"
+ },
+ {
+  "id": "tair",
+  "label": "universal",
+  "nomIndef": "طَائِرٌ",
+  "accIndef": "طَائِرًا",
+  "genIndef": "طَائِرٍ",
+  "nomDef": "اَلطَّائِرُ",
+  "accDef": "اَلطَّائِرَ",
+  "genDef": "اَلطَّائِرِ"
+ },
+ {
+  "id": "sahaba",
+  "label": "universal",
+  "nomIndef": "سَحَابَةٌ",
+  "accIndef": "سَحَابَةً",
+  "genIndef": "سَحَابَةٍ",
+  "nomDef": "اَلسَّحَابَةُ",
+  "accDef": "اَلسَّحَابَةَ",
+  "genDef": "اَلسَّحَابَةِ"
+ },
+ {
+  "id": "saha",
+  "label": "universal",
+  "nomIndef": "سَاحَةٌ",
+  "accIndef": "سَاحَةً",
+  "genIndef": "سَاحَةٍ",
+  "nomDef": "اَلسَّاحَةُ",
+  "accDef": "اَلسَّاحَةَ",
+  "genDef": "اَلسَّاحَةِ"
+ },
+ {
+  "id": "salam",
+  "label": "universal",
+  "nomIndef": "سَلَامٌ",
+  "accIndef": "سَلَامًا",
+  "genIndef": "سَلَامٍ",
+  "nomDef": "اَلسَّلَامُ",
+  "accDef": "اَلسَّلَامَ",
+  "genDef": "اَلسَّلَامِ"
+ },
+ {
+  "id": "salama",
+  "label": "universal",
+  "nomIndef": "سَلَامَةٌ",
+  "accIndef": "سَلَامَةً",
+  "genIndef": "سَلَامَةٍ",
+  "nomDef": "اَلسَّلَامَةُ",
+  "accDef": "اَلسَّلَامَةَ",
+  "genDef": "اَلسَّلَامَةِ"
+ }
+]
