@@ -112,10 +112,15 @@
   {
    "type": "line",
    "speaker": "karim",
-   "ar": "إِزَّيَّكْ يَا صَاحْبِي؟",
-   "en": "How are you, my friend? (Egyptian, just listen)",
-   "lemmas": [],
-   "register": "dialect-listen",
+   "ar": "كَيْفَ حَالُكَ يَا صَدِيقِي؟",
+   "en": "How are you, my friend?",
+   "lemmas": [
+    "kayfa",
+    "hal_state",
+    "ya",
+    "sadiq"
+   ],
+   "register": "fusha",
    "gesture": "wave_big"
   },
   {

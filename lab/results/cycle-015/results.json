@@ -12154,6 +12154,16 @@
    },
    {
     "suite": "R",
+    "id": "no-oscillator(music):app/src/core/agreement.ts",
+    "status": "pass"
+   },
+   {
+    "suite": "R",
+    "id": "no-face-emoji-src:app/src/core/agreement.ts",
+    "status": "pass"
+   },
+   {
+    "suite": "R",
     "id": "no-oscillator(music):app/src/core/arabic.ts",
     "status": "pass"
    },
@@ -16283,6 +16293,26 @@
    },
    {
     "suite": "C",
+    "id": "lemma-exists:d2-cafe#2:kayfa",
+    "status": "pass"
+   },
+   {
+    "suite": "C",
+    "id": "lemma-exists:d2-cafe#2:hal_state",
+    "status": "pass"
+   },
+   {
+    "suite": "C",
+    "id": "lemma-exists:d2-cafe#2:ya",
+    "status": "pass"
+   },
+   {
+    "suite": "C",
+    "id": "lemma-exists:d2-cafe#2:sadiq",
+    "status": "pass"
+   },
+   {
+    "suite": "C",
     "id": "lemma-exists:d2-cafe#3:hadhihi",
     "status": "pass"
    },
@@ -17179,6 +17209,21 @@
    {
     "suite": "C",
     "id": "lemma-exists:d5-souq#1:ahlan",
+    "status": "pass"
+   },
+   {
+    "suite": "C",
+    "id": "lemma-exists:d5-souq#2:tafaddal",
+    "status": "pass"
+   },
+   {
+    "suite": "C",
+    "id": "lemma-exists:d5-souq#2:ya",
+    "status": "pass"
+   },
+   {
+    "suite": "C",
+    "id": "lemma-exists:d5-souq#2:sadiq",
     "status": "pass"
    },
    {
@@ -18358,6 +18403,16 @@
    },
    {
     "suite": "C",
+    "id": "lemma-exists:d8-cafe#3:hadha",
+    "status": "pass"
+   },
+   {
+    "suite": "C",
+    "id": "lemma-exists:d8-cafe#3:khayr",
+    "status": "pass"
+   },
+   {
+    "suite": "C",
     "id": "lemma-exists:d8-cafe#4:kam",
     "status": "pass"
    },
@@ -19283,7 +19338,7 @@
     "suite": "C",
     "id": "twice-two-situations:hadha",
     "status": "pass",
-    "detail": "35 uses / 17 scenes"
+    "detail": "36 uses / 17 scenes"
    },
    {
     "suite": "C",
@@ -19319,7 +19374,7 @@
     "suite": "C",
     "id": "twice-two-situations:ya",
     "status": "pass",
-    "detail": "9 uses / 6 scenes"
+    "detail": "11 uses / 7 scenes"
    },
    {
     "suite": "C",
@@ -19391,7 +19446,7 @@
     "suite": "C",
     "id": "twice-two-situations:tafaddal",
     "status": "pass",
-    "detail": "5 uses / 5 scenes"
+    "detail": "6 uses / 6 scenes"
    },
    {
     "suite": "C",
@@ -19439,19 +19494,19 @@
     "suite": "C",
     "id": "twice-two-situations:kayfa",
     "status": "pass",
-    "detail": "4 uses / 4 scenes"
+    "detail": "5 uses / 4 scenes"
    },
    {
     "suite": "C",
     "id": "twice-two-situations:hal_state",
     "status": "pass",
-    "detail": "4 uses / 4 scenes"
+    "detail": "5 uses / 4 scenes"
    },
    {
     "suite": "C",
     "id": "twice-two-situations:khayr",
     "status": "pass",
-    "detail": "14 uses / 9 scenes"
+    "detail": "15 uses / 10 scenes"
    },
    {
     "suite": "C",
@@ -19481,7 +19536,7 @@
     "suite": "C",
     "id": "twice-two-situations:sadiq",
     "status": "pass",
-    "detail": "13 uses / 8 scenes"
+    "detail": "15 uses / 9 scenes"
    },
    {
     "suite": "C",
@@ -19948,6 +20003,17 @@
    },
    {
     "suite": "C",
+    "id": "max-2-new-per-line:d2-cafe#2",
+    "status": "pass",
+    "detail": "ya"
+   },
+   {
+    "suite": "C",
+    "id": "new-word-has-visual-support:d2-cafe#2",
+    "status": "pass"
+   },
+   {
+    "suite": "C",
     "id": "max-2-new-per-line:d2-cafe#3",
     "status": "pass",
     "detail": "qahwa"
@@ -20120,6 +20186,12 @@
    {
     "suite": "C",
     "id": "max-2-new-per-line:d5-souq#0",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "suite": "C",
+    "id": "max-2-new-per-line:d5-souq#2",
     "status": "pass",
     "detail": ""
    },
@@ -20449,6 +20521,12 @@
    },
    {
     "suite": "C",
+    "id": "max-2-new-per-line:d8-cafe#3",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "suite": "C",
     "id": "max-2-new-per-line:d8-cafe#5",
     "status": "pass",
     "detail": "nahnu"
@@ -20607,21 +20685,6 @@
     "id": "max-2-new-per-line:d10-cafe#8",
     "status": "pass",
     "detail": ""
-   },
-   {
-    "suite": "C",
-    "id": "dialect-listen-only:d2-cafe#2",
-    "status": "pass"
-   },
-   {
-    "suite": "C",
-    "id": "dialect-listen-only:d5-souq#2",
-    "status": "pass"
-   },
-   {
-    "suite": "C",
-    "id": "dialect-listen-only:d8-cafe#3",
-    "status": "pass"
    },
    {
     "suite": "C",
@@ -23343,9 +23406,9 @@
    "lemmas": 80,
    "days": 10,
    "scenes": 20,
-   "tenEncounterShare": 0.275,
+   "tenEncounterShare": 0.287,
    "minSceneCoverage": 0.231,
-   "meanSceneCoverage": 0.78
+   "meanSceneCoverage": 0.785
   }
  },
  {
@@ -26847,69 +26910,69 @@
     "suite": "L",
     "id": "learners:auto:slow-frustration<=1/day",
     "status": "pass",
-    "detail": "0.17"
+    "detail": "0.15"
    },
    {
     "suite": "L",
     "id": "learners:auto:median-retained>=80%-of-lemmas",
     "status": "pass",
-    "detail": "68/80"
+    "detail": "69/80"
    },
    {
     "suite": "L",
     "id": "learners:musafir:slow-frustration<=1/day",
     "status": "pass",
-    "detail": "0.02"
+    "detail": "0.03"
    },
    {
     "suite": "L",
     "id": "learners:musafir:median-retained>=80%-of-lemmas",
     "status": "pass",
-    "detail": "68/80"
+    "detail": "69/80"
    },
    {
     "suite": "L",
     "id": "learners:talib:slow-frustration<=1/day",
     "status": "pass",
-    "detail": "0.53"
+    "detail": "0.55"
    },
    {
     "suite": "L",
     "id": "learners:talib:median-retained>=80%-of-lemmas",
     "status": "pass",
-    "detail": "69/80"
+    "detail": "70/80"
    },
    {
     "suite": "L",
     "id": "learners:muqim:slow-frustration<=1/day",
     "status": "pass",
-    "detail": "0.99"
+    "detail": "0.76"
    },
    {
     "suite": "L",
     "id": "learners:muqim:median-retained>=80%-of-lemmas",
     "status": "pass",
-    "detail": "68/80"
+    "detail": "69/80"
    }
   ],
   "metrics": {
    "checkerItems": 2553,
    "checkerAccuracy": 1,
    "learners": 120,
-   "auto:medianRetained": 68,
-   "auto:slowFrustrationPerDay": 0.17,
+   "auto:medianRetained": 69,
+   "auto:slowFrustrationPerDay": 0.15,
    "auto:boredomDays": 0,
-   "musafir:medianRetained": 68,
-   "musafir:slowFrustrationPerDay": 0.02,
+   "musafir:medianRetained": 69,
+   "musafir:slowFrustrationPerDay": 0.03,
    "musafir:boredomDays": 0,
-   "talib:medianRetained": 69,
-   "talib:slowFrustrationPerDay": 0.53,
-   "talib:boredomDays": 0.01,
-   "muqim:medianRetained": 68,
-   "muqim:slowFrustrationPerDay": 0.99,
+   "talib:medianRetained": 70,
+   "talib:slowFrustrationPerDay": 0.55,
+   "talib:boredomDays": 0,
+   "muqim:medianRetained": 69,
+   "muqim:slowFrustrationPerDay": 0.76,
    "muqim:boredomDays": 0,
-   "auto:noMorningMedianRetained": 61,
-   "retainedFraction": 0.85
+   "auto:noMorningMedianRetained": 62,
+   "retainedFraction": 0.863
   }
  },
  {

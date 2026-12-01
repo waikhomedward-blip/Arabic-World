@@ -89,10 +89,14 @@
   {
    "type": "line",
    "speaker": "karim",
-   "ar": "يَلَّا يَا صَاحْبِي!",
-   "en": "Come on, my friend! (Egyptian, just listen)",
-   "lemmas": [],
-   "register": "dialect-listen",
+   "ar": "تَفَضَّلْ يَا صَدِيقِي!",
+   "en": "After you, my friend!",
+   "lemmas": [
+    "tafaddal",
+    "ya",
+    "sadiq"
+   ],
+   "register": "fusha",
    "gesture": "beckon"
   },
   {
