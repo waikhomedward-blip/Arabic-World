@@ -104,10 +104,13 @@
   {
    "type": "line",
    "speaker": "karim",
-   "ar": "مِيَّةْ مِيَّةْ!",
-   "en": "Perfect! (Egyptian, just listen)",
-   "lemmas": [],
-   "register": "dialect-listen",
+   "ar": "هٰذَا خَيْرٌ!",
+   "en": "This is good!",
+   "lemmas": [
+    "hadha",
+    "khayr"
+   ],
+   "register": "fusha",
    "gesture": "thumbs_up"
   },
   {
