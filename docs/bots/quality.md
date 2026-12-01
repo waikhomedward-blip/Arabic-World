@@ -35,3 +35,4 @@
 - 2026-11-28: main Suite R 100%; merged PR #34 (agreement engine, checks green); PR #31 still unmerged (retention). Wrote digest. Next: issue #12 flaky retention.
 - 2026-11-29: main Suite R 100%; merged PR #36 (article check, checks only added); PR #31 still unmerged. Wrote digest. Next: issue #12 flaky retention.
 - 2026-11-30: main Suite R 100%; merged PR #38 (paradigm round trip, checks only added); PR #31 still unmerged (lab/results out of area). Wrote digest. Next: issue #12 flaky retention.
+- 2026-12-01: main Suite R 100%; merged PR #40 (dialect lines to Fusha); PR #31 still unmerged. Retention swings 63–68/80 on both main and PR. Wrote digest. Next: issue #12 flaky retention.
