@@ -44,3 +44,4 @@
 
 ## Log
 - 2026-11-18: real characters, bubbles, own font. REV-001…018 done, best REV-009 at 0.874. Cloud revision session started.
+- 2026-12-02: blocked again, no revisions. commons.wikimedia.org and cdn.playwright.dev still return 403 from the egress proxy, so no reference photos and no WebKit. Next: once both hosts are allowed, start REV-019 (top of Queue).
