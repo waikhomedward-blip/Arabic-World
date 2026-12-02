@@ -13,7 +13,7 @@ Character-creator services fail the same test. **MetaHuman** moved under the sta
 | MakeHuman / MPFB2 core assets | CC0. Plug-in code is GPL, but it runs only inside Blender | **Adopt** (male bodies only) |
 | Quaternius UAL1/UAL2, Universal Base Characters | CC0 | **Adopt** (animations already in use) |
 | Poly Haven HDRIs, textures, models | CC0 | **Adopt** |
-| Microsoft Rocketbox | MIT; repo archived 2 Oct 2026; 115 avatars with full faces, some female | Fallback, male bodies only, faces removed, keep the MIT notice |
+| Microsoft Rocketbox | MIT; repo archived 2 Oct 2026; 115 avatars with full faces, mixed cast | Fallback, male bodies only, faces removed, keep the MIT notice |
 | CMU mocap | Commercial use OK; no resale "even in converted form" | Adopt for gap-fill clips, with credit; keep raw BVH out of the repo |
 | Meshy free tier | CC BY 4.0 with credit | Usable for props, credited |
 | Mixamo, ActorCore, Rokoko packs | Use in a game is OK; raw redistribution is restricted or unaddressed | Avoid, or confirm first |
@@ -27,7 +27,7 @@ These AAA projects still have value as *documentation*: how they lit and dressed
 
 Switching engines would not buy realism. Unreal has no web export. Godot's web builds are limited to its Compatibility renderer: "if you are developing for web, Compatibility is the only choice" ([Godot docs](https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html)). Unity's mobile-browser support targets high-end phones, and its WebGPU path is still "experimental" ([Unity manual](https://docs.unity3d.com/Manual/WebGPU-limitations.html); [Unity roadmap](https://activation.unity3d.com/roadmap/415-web-mobile-browser-support)). Its digital-human tech is tied to HDRP in any case. PlayCanvas is MIT and a peer of three.js, not a leap ahead. Needle Engine's free tier is non-commercial only ([Needle EULA](https://needle.tools/eula)). Meanwhile three.js has moved forward. **r186 (September 2026) ships a native `GaussianSplat` renderer** for both WebGL and WebGPU ([Radiance Fields](https://radiancefields.com/three.js-ships-its-native-gaussian-splat-renderer-and-splat-raycasting-in-r186)). Its TSL post-processing includes official TRAA and SSGI nodes ([three.js manual](https://threejs.org/manual/en/webgpu-postprocessing.html)). WebGPU is on by default in iOS 26 Safari ([web.dev](https://web.dev/blog/webgpu-supported-major-browsers)), although one developer reports Safari 26.2 bugs that made WebGPU "completely unusable" for them ([WebKit bug 301627](https://bugs.webkit.org/show_bug.cgi?id=301627)). The game is on **three r170**, so these features need an upgrade. That upgrade crosses the r182 shadow-type change, so shadow bias will need re-tuning.
 
-Gaussian splats are the one technology that gives truly photographic backgrounds in a browser. **Spark** (MIT, from World Labs) blends splats with three.js meshes and "renders fast even on low-powered mobile devices" ([Spark README](https://raw.githubusercontent.com/sparkjsdev/spark/main/README.md)). Spark 2.0 adds level-of-detail streaming because mobile browsers cap GPU memory ([World Labs](https://worldlabs.ai/blog/spark-2.0)). It needs three ≥ r179/r180 ([migration guide](https://sparkjs.dev/docs/0.1-2.0-migration-guide/)). For Arabic World, splats collide with three hard rules. A capture of a real street will contain real faces and women. The light is baked in, so it cannot follow the 08:00–11:00 clock or match the characters. And freedom-of-panorama law varies by country, with Saudi Arabia's position not found ([Wikipedia](https://en.wikipedia.org/wiki/Freedom_of_panorama)). The real Al-Balad scans, such as Factum Foundation's ~10M-triangle façades ([Factum](https://factumfoundation.org/our-projects/digitisation/traditional-buildings-al-balad/)), have unverified licences. They are proportion reference, not assets. The only clean splat is one rendered from the team's *own* Blender street, and that is a later, optional distant backdrop. No independent phone frame-rate benchmark for Spark or for r186 splats was found.
+Gaussian splats are the one technology that gives truly photographic backgrounds in a browser. **Spark** (MIT, from World Labs) blends splats with three.js meshes and "renders fast even on low-powered mobile devices" ([Spark README](https://raw.githubusercontent.com/sparkjsdev/spark/main/README.md)). Spark 2.0 adds level-of-detail streaming because mobile browsers cap GPU memory ([World Labs](https://worldlabs.ai/blog/spark-2.0)). It needs three ≥ r179/r180 ([migration guide](https://sparkjs.dev/docs/0.1-2.0-migration-guide/)). For Arabic World, splats collide with three hard rules. A capture of a real street will contain real passers-by and their faces. The light is baked in, so it cannot follow the 08:00–11:00 clock or match the characters. And freedom-of-panorama law varies by country, with Saudi Arabia's position not found ([Wikipedia](https://en.wikipedia.org/wiki/Freedom_of_panorama)). The real Al-Balad scans, such as Factum Foundation's ~10M-triangle façades ([Factum](https://factumfoundation.org/our-projects/digitisation/traditional-buildings-al-balad/)), have unverified licences. They are proportion reference, not assets. The only clean splat is one rendered from the team's *own* Blender street, and that is a later, optional distant backdrop. No independent phone frame-rate benchmark for Spark or for r186 splats was found.
 
 ## The blueprint: four free parts on the existing stack
 
@@ -39,7 +39,7 @@ The working formula is the combination below. Each step can be scripted, so a ch
 2. Delete the eyes, brows and lashes.
 3. Sculpt the face region smooth and bake it into the base mesh, so no eye socket, nose or mouth relief survives.
 4. Rig with the game-engine rig.
-5. Never let a female preset enter the repo.
+5. Only the approved male presets ever enter the repo.
 
 Whether the face panel can flatten features directly, or whether hand sculpting is needed, is untested.
 
@@ -51,8 +51,8 @@ Model the thobe as flat panels: long-sleeved, ankle-length and loose. Then make 
 
 Retarget offline in Blender with the free Retarget extension ([Blender Extensions](https://extensions.blender.org/add-ons/retarget/)), driven headless by a saved bone map. Do not use three.js `retargetClip` at runtime: users report distorted BVH results ([three.js forum](https://discourse.threejs.org/t/fixing-skeletonutils-retarget-and-retargetclip-functions/65149)). Leave out the tempting research datasets:
 
-- **ZeroEGGS** has a female actor and is CC BY-NC-ND ([GitHub](https://github.com/ubisoft/ubisoft-laforge-ZeroEGGS)).
-- **Bandai Namco** is NC and includes "feminine" styles ([GitHub](https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset)).
+- **ZeroEGGS** breaks the cast rules (its performer is outside the all-male cast) and is CC BY-NC-ND ([GitHub](https://github.com/ubisoft/ubisoft-laforge-ZeroEGGS)).
+- **Bandai Namco** is NC and includes styles outside the all-male cast ([GitHub](https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset)).
 - **GVHMR** is non-commercial ([LICENSE](https://raw.githubusercontent.com/zju3dv/GVHMR/main/LICENSE)), and it depends on SMPL.
 - The **AI4Animation browser port** is CC BY-NC ([GitHub](https://github.com/sweriko/ai4anim-webgpu)).
 
@@ -87,7 +87,7 @@ With no faces, the eye reads life from bodies. Emotion in gait comes from a smal
 - **Look-at with lag.** A damped spring spreads a head turn across spine (20%), neck (30%) and head (50%).
 - **Cloth that reacts.** Drive the hem sway from pelvis velocity, so the robe lags when a man starts or stops walking.
 
-Full motion matching is not worth it. The only browser demo is non-commercial, and these NPCs follow scripted spots, not player steering. Every clip still passes a name blocklist (dance, fight, female, feminine), so motion never drifts into what reads as dance.
+Full motion matching is not worth it. The only browser demo is non-commercial, and these NPCs follow scripted spots, not player steering. Every clip still passes a name blocklist (dance, fight, and any style outside the all-male cast), so motion never drifts into what reads as dance.
 
 ## AI generators help with props, and gates prevent revision loops
 
