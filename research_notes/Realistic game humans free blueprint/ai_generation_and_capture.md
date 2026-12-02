@@ -86,7 +86,7 @@ Use CC0 libraries first: Poly Haven is verified as CC0, and ambientCG is CC0 by 
 - Sketchfab lets cultural institutions dedicate models as CC0, and it has offered CC-BY downloads since 2014. Each model's own licence field decides reuse — [Sketchfab blog](https://sketchfab.com/blogs/community/sketchfab-launches-public-domain-dedication-for-3d-cultural-heritage)
 
 ### Inferences
-- **Splats are a poor fit for the main street right now.** They need a three.js upgrade (r170 to ≥ r180, and R3F/drei compatibility to check). Splats bake in their lighting, which risks conflict with the "08:00–11:00 morning light only" rule unless they were captured in morning sun. They cannot be relit to match characters. Captures of real streets will include **real people's faces and women**, which breaks hard rules 1 and 3 unless they are cleaned out, and that is laborious. They are heavy for phones (tens of MB). At most, use a small, cleaned splat as an optional distant backdrop later.
+- **Splats are a poor fit for the main street right now.** They need a three.js upgrade (r170 to ≥ r180, and R3F/drei compatibility to check). Splats bake in their lighting, which risks conflict with the "08:00–11:00 morning light only" rule unless they were captured in morning sun. They cannot be relit to match characters. Captures of real streets will include **real people's faces and passers-by**, which breaks hard rules 1 and 3 unless they are cleaned out, and that is laborious. They are heavy for phones (tens of MB). At most, use a small, cleaned splat as an optional distant backdrop later.
 - Factum/Open Heritage scans at 10M triangles and with unknown licences are **reference material** (proportions, rawasheen patterns), not shipped assets. Open Heritage 3D datasets are often CC BY-NC (my recollection, unverified). NC would be disallowed by the brief.
 - Privacy and law: scans of a real heritage site plus identifiable people raise portrait and privacy issues. The brief already prefers an imaginary city, which avoids both.
 
@@ -114,7 +114,7 @@ No source documents a generator option for "smooth featureless head". The practi
   - OCR or a script detector on textures, to catch accidental Arabic or Quranic text.
   - Skin-pixel ratio per figure (modesty: only hands, feet and neck visible).
   - Mesh check: no vertices above the neck plane except the approved head primitive.
-- Risks: generators often hallucinate faces onto blank heads and leak face-like features into baked albedo. Clothing may come out tight or short. Female body shapes may appear from ambiguous prompts. All of these need the guards plus a human glance.
+- Risks: generators often hallucinate faces onto blank heads and leak face-like features into baked albedo. Clothing may come out tight or short. Non-male body shapes may appear from ambiguous prompts. All of these need the guards plus a human glance.
 
 ### Gaps
 - No tested evidence was found on how often TRELLIS.2 or Hunyuan hallucinate facial features on a deliberately blank-head input. This needs an in-project experiment.

@@ -18,7 +18,7 @@ The only sources that are clearly safe for a public GitHub repo plus a free web 
 
 **Microsoft Rocketbox**
 - "The library of avatars is now released under MIT License." It has 115 characters, described as "relatively low-poly", with hipoly/midpoly/lowpoly/ultralowpoly mesh levels, FBX files with textures, and 417 animations. Facial blendshapes were added in 2/2022 (15 visemes, 48 FACS) and ARKit blendshapes in 6/2022. **"This repository was archived by the owner on Oct 2, 2026"** (read-only) — [GitHub microsoft/Microsoft-Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox).
-- Note: Rocketbox heads are modelled with full faces (eyes, nose, mouth, blendshapes), so the face would have to be removed and re-sculpted (inference). The cast includes female avatars; only male bodies may be used or committed (project rule).
+- Note: Rocketbox heads are modelled with full faces (eyes, nose, mouth, blendshapes), so the face would have to be removed and re-sculpted (inference). The cast includes non-male avatars; only male bodies may be used or committed (project rule).
 
 **Epic MetaHuman**
 - From June 2025 (UE 5.6), MetaHuman is covered by the standard Unreal Engine EULA: free under $1M/year revenue. MetaHuman characters and clothing can be sold on marketplaces or used in other DCC apps and engines such as Unity and Godot, as "non-engine products" with no 5% royalty — [Digital Production, 5 Jun 2025](https://digitalproduction.com/2025/06/05/metahumans-graduate-ready-for-unity-godot-and-the-fab-cash-register/); [CG Channel, 4 Jun 2025](https://www.cgchannel.com/2025/06/you-can-now-sell-metahumans-or-use-them-in-unity-or-godot/) (search extract).
@@ -125,7 +125,7 @@ Plain SkinnedMesh per part scales badly. Keep each character to **one skinned me
 5. Delete body faces hidden under the thobe, to save triangles and avoid poke-through. Merge into one mesh and one material with a texture atlas.
 6. LODs: LOD0 ~10–15k triangles, LOD1 ~4k, LOD2 ~1k (Decimate). Export glTF 2.0, then `gltf-transform` meshopt + KTX2 + resize to 1024².
 7. three.js: MeshStandardMaterial by default, sheen only on LOD0 if profiling allows. One SkinnedMesh per character, animation throttled with distance.
-8. Suite R: check screenshots for no faces, and keep the female MPFB/Rocketbox presets out of the repo entirely.
+8. Suite R: check screenshots for no faces, and keep the non-male MPFB/Rocketbox presets out of the repo entirely.
 
 ### Gaps
 - Real effort (hours) per character was not sourced; estimate from the first prototype.

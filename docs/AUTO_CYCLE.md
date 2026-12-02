@@ -61,5 +61,7 @@ task with `update_trigger` (`enabled: false`) using the trigger id in `docs/auto
 available, say so in FINAL.md: later rounds will read `status: finished` and stop at once.
 
 ## Never
-Push to `main`; loosen or skip a check; add music, faces, female characters, or non-morning scenes; ship media
-without a CC0 source and a row in `docs/ASSET_LOG.md`; commit `research-private/`; commit secrets.
+Push to `main`; loosen or skip a check; add music, faces, or non-morning scenes; add anything female, in the game or in
+notes, reports, presets or animation sets; pay for or use anything that is not free (Edward: "everything free"); ship media
+without a free source (CC0 first; a credit-only licence such as CC-BY only with its credit) and a row in `docs/ASSET_LOG.md`;
+commit `research-private/`; commit secrets.
