@@ -18,3 +18,4 @@
 16. **لِـ + الـ drops the alif** (لِلنَّاسِ): the tashkeel validator now handles it.
 17. **Read every document Edward provides, including files sitting next to the ones he names** (a `.skill` beside the master prompt was missed for a day). Log each in `docs/research/READ_LOG.md` with what it changed. **Apply** guidance, don't just verify it: the visuals playbook was checked but not used, and the game looked like a grey-box.
 - Visual revisions (18 Nov): Suite R's face-word check also reads shader code, so a variable named `lip` (a plaster edge) failed it. Name shader variables after the building, never body words (ledge, rim, edge).
+- UI cycles (3 Dec): Noto Naskh Arabic (variable and static) drew wrong vowel marks in WebKit (kasra and the dots of final ي missing) while Chrome was right. Before any Arabic font change, render a vowelled specimen (e.g. عَالَمٌ عَرَبِيٌّ نَبِيلٌ) in WebKit and Chromium and compare by eye. Scheherazade New passes in both.

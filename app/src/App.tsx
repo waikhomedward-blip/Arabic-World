@@ -177,10 +177,12 @@ export function App() {
 
       {!begun && (
         <div className="title" onClick={begin}>
-          <h1 dir="rtl" lang="ar">عَالَمٌ عَرَبِيٌّ</h1>
-          <p className="wordmark">Arabic World</p>
-          <button className="begin">Tap to begin <Icon name="arrow-right" /></button>
-          <p className="fine">No account. Your progress stays on this device.</p>
+          <div className="card">
+            <h1 dir="rtl" lang="ar">عَالَمٌ عَرَبِيٌّ</h1>
+            <p className="wordmark">Arabic World</p>
+            <button className="begin">Tap to begin <Icon name="arrow-right" /></button>
+            <p className="fine">No account. Your progress stays on this device.</p>
+          </div>
         </div>
       )}
 
@@ -188,7 +190,7 @@ export function App() {
         <MorningCheck items={morningItems} onAnswer={morningAnswer} onDone={() => { click(); setProgress((p) => ({ ...p, morningDoneDay: p.inGameDay })); }} />
       )}
 
-      {begun && !sceneState && !morningActive && nextScene && (
+      {begun && !sceneState && !morningActive && nextScene && !journal && (
         <div className="hint" onClick={openScene}>
           <Icon name="hand-tap" size={24} /> Tap {charById[nextScene.cast[0]].nameEn} <span className="place" dir="rtl" lang="ar">{nextScene.title.ar}</span>
         </div>

@@ -54,5 +54,19 @@
    "emoji": 0,
    "offscreen": 1
   }
+ },
+ {
+  "rev": "UI-004",
+  "score": 0.26,
+  "notes": "Title: solid ink card (street fully visible), title, wordmark, full-width Tap to begin; Arabic back to Scheherazade New (Noto Naskh drew wrong marks in WebKit)",
+  "breaks": {
+   "targets": 3,
+   "tiny": 3,
+   "contrast": 0,
+   "scene": 0,
+   "sizes": 0,
+   "emoji": 0,
+   "offscreen": 1
+  }
  }
 ]
