@@ -32,3 +32,4 @@ controls. It cannot judge beauty, so every kept change must also look better on 
 | UI-006 | 2.00 | judge v2 | Same UI as UI-005, measured with judge v2 (adds: at most 2 font families, 3 weights, 6 text colours and 4 corner radii per screen; Arabic line height at least 1.7; one primary button). The harness now opens a fresh page per starting state, so all 27 screens are captured on every phone |
 | UI-007 | 1.04 | ✅ | Arabic line height at least 1.7 everywhere: speaker names, the place in the hint, reply options on short phones (kept compact by padding instead), tiles, typed line, journal |
 | UI-008 | 0.04 | ✅ | Three weights only (400 body, 600 labels, 700 Arabic emphasis); evening heading at line height 1.8. Every judge-v2 rule passes except the journal scroll on iPhone SE |
+| UI-009 | 0.04 | ✅ | End-of-morning: the two buttons share the row evenly and never wrap; on short phones the icons step aside so the labels breathe |
