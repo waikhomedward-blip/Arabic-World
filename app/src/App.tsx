@@ -320,7 +320,7 @@ function PromptView(props: {
       {!showOptions && (replyType === 'typeHint' || replyType === 'typeFree') && (
         <>
           {replyType === 'typeHint' && <div className="soft" dir="rtl">{correctLine(p).split(' ').map((w) => w.replace(/[ً-ْٰ]/g, '')[0] + '…').join(' ')}</div>}
-          <div className="typed" dir="rtl" lang="ar">{props.typed || ' '}<span className="caret" /></div>
+          <div className="typed" dir="rtl" lang="ar">{props.typed ? <>{props.typed}<span className="caret" /></> : <><span className="caret" /><span className="placeholder" dir="ltr" lang="en">Type your reply in Arabic</span></>}</div>
           <Keyboard onKey={(k) => props.setTyped((s) => s + k)} onBack={() => props.setTyped((s) => [...s].slice(0, -1).join(''))} onSubmit={() => props.onSubmit({ kind: 'typed', text: props.typed })} />
         </>
       )}

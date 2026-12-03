@@ -43,8 +43,7 @@ export function Journal({ progress, onClose, onMode, onImport }: { progress: Pro
       {[...roots].filter(([, ids]) => ids.length > 1).map(([r, ids]) => (
         <div key={r} className="root"><b dir="rtl">{r}</b> · {ids.map((i) => lemmaById[i].ar).join(' · ')}</div>
       ))}
-      <h3>Quran meter</h3>
-      <p className="soft">Coming soon: the share of the Quran's words you recognise, counted from the real text.</p>
+      {/* Quran meter: shown only once it is built (no 'coming soon' placeholders in the UI) */}
       <h3>How I reply</h3>
       <div className="modes" role="group" aria-label="How I reply">
         {([['auto', 'Auto', 'sun'], ['musafir', 'Choose', 'hand-tap'], ['talib', 'Build', 'squares-four'], ['muqim', 'Type', 'keyboard']] as const).map(([m, en, icon]) => (

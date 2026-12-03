@@ -12,7 +12,10 @@ export function MorningCheck({ items, onAnswer, onDone }: { items: CheckItem[]; 
   const next = () => { setPicked(null); if (i + 1 >= items.length) onDone(); else setI(i + 1); };
   return (
     <div className="panel morning">
-      <div className="speaker" dir="rtl">قَبْلَ الْفُطُورِ <span className="en">Before breakfast · yesterday's words · {i + 1}/{items.length}</span></div>
+      <div className="sheet-head">
+        <div className="meta">Yesterday's words · {i + 1} of {items.length}</div>
+        <div className="title-ar" dir="rtl" lang="ar">قَبْلَ الْفُطُورِ</div>
+      </div>
       <div className="caption big" dir="rtl" lang="ar">{item.ar}</div>
       <div className="options">
         {item.options.map((o, k) => (

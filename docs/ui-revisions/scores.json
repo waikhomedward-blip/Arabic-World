@@ -182,5 +182,45 @@
    "radii": 0,
    "primaries": 0
   }
+ },
+ {
+  "rev": "UI-011",
+  "score": 0.04,
+  "notes": "Morning check header: one line, Arabic title right, 'Yesterday's words \u00b7 1 of 6' left",
+  "breaks": {
+   "targets": 0,
+   "tiny": 0,
+   "contrast": 0,
+   "scene": 0,
+   "sizes": 0,
+   "emoji": 0,
+   "offscreen": 1,
+   "families": 0,
+   "weights": 0,
+   "ar_leading": 0,
+   "colours": 0,
+   "radii": 0,
+   "primaries": 0
+  }
+ },
+ {
+  "rev": "UI-012",
+  "score": 0.0,
+  "notes": "Typing field shows 'Type your reply in Arabic' until you type; journal drops the 'coming soon' Quran meter placeholder",
+  "breaks": {
+   "targets": 0,
+   "tiny": 0,
+   "contrast": 0,
+   "scene": 0,
+   "sizes": 0,
+   "emoji": 0,
+   "offscreen": 0,
+   "families": 0,
+   "weights": 0,
+   "ar_leading": 0,
+   "colours": 0,
+   "radii": 0,
+   "primaries": 0
+  }
  }
 ]
