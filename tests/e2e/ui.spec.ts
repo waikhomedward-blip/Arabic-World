@@ -80,13 +80,13 @@ test.describe('ui states', () => {
       await page.locator('.hud button').first().click(); await settle(page); await shot('7-journal');
     });
     await step('8-evening', async () => {
-      await open(page, progress({ inGameDay: 1, completedScenes: day1, morningDoneDay: 1 })); await page.getByText('Tap to begin').click(); await settle(page, 1800); await shot('8-evening');
+      await open(page, progress({ inGameDay: 1, completedScenes: day1, morningDoneDay: 1 })); await page.getByText('Tap to begin').click(); await page.locator('.panel.evening').waitFor({ timeout: 20000 }); await settle(page, 900); await shot('8-evening');
     });
     await step('9-morning', async () => {
       const lemmas = content.lemmas.slice(0, 6).map((l) => l.id);
       const words = Object.fromEntries(lemmas.map((l) => [l, { lemma: l, rung: 2, seen: 3, lastSeen: Date.now() - 86_400_000, history: [] }]));
       await open(page, progress({ words, morningDoneDay: SCENE.day - 1, firstSeenDay: Object.fromEntries(lemmas.map((l) => [l, SCENE.day - 1])) }));
-      await page.getByText('Tap to begin').click(); await settle(page, 1800); await shot('9-morning');
+      await page.getByText('Tap to begin').click(); await page.locator('.panel.morning').waitFor({ timeout: 20000 }); await settle(page, 900); await shot('9-morning');
     });
   });
 });

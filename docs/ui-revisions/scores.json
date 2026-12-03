@@ -68,5 +68,19 @@
    "emoji": 0,
    "offscreen": 1
   }
+ },
+ {
+  "rev": "UI-005",
+  "score": 0.04,
+  "notes": "Keyboard: action keys at least 48 px wide, vowel-mark key in Arabic size",
+  "breaks": {
+   "targets": 0,
+   "tiny": 0,
+   "contrast": 0,
+   "scene": 0,
+   "sizes": 0,
+   "emoji": 0,
+   "offscreen": 1
+  }
  }
 ]
