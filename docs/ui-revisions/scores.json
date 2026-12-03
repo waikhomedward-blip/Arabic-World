@@ -1,0 +1,16 @@
+[
+ {
+  "rev": "UI-000",
+  "score": 10.07,
+  "notes": "baseline: the UI as it is",
+  "breaks": {
+   "targets": 3,
+   "tiny": 129,
+   "contrast": 44,
+   "scene": 0,
+   "sizes": 3,
+   "emoji": 93,
+   "offscreen": 0
+  }
+ }
+]
