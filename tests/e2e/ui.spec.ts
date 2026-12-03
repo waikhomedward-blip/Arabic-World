@@ -87,7 +87,9 @@ test.describe('ui states', () => {
       const m = page.locator('.mode').last(); if (await m.count()) { await m.click(); await settle(page); } await shot('6-typing');
     });
     await step('7-journal', async () => {
-      page = await fresh(page, progress()); await page.getByText('Tap to begin').click(); await settle(page, 1500);
+      const ids = content.lemmas.slice(0, 7).map((l) => l.id);
+      const words = Object.fromEntries(ids.map((l, k) => [l, { lemma: l, rung: 1 + (k % 4), targetRung: 4, seen: 3, lastSeen: Date.now(), history: [] }]));
+      page = await fresh(page, progress({ words })); await page.getByText('Tap to begin').click(); await settle(page, 1500);
       await page.locator('.hud button').first().click(); await settle(page); await shot('7-journal');
     });
     await step('8-evening', async () => {

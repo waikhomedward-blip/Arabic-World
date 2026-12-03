@@ -41,6 +41,7 @@ controls. It cannot judge beauty, so every kept change must also look better on 
 | UI-014 | 0.00 | ✅ | Right answer: a check and "That's it" above the green line, so colour is never the only signal; "They say it for you" as the same quiet status line |
 | UI-015 | 0.00 | ✅ | Speaking panel: "Tap to translate" and Next share one row, so the panel is a third shorter and more street shows; hint shortened until it fits one line on iPhone SE |
 | UI-016 | 0.00 | ✅ | The hint teaches the place: "Tap Nabil │ اَلْمَقْهَى / The café", the English meaning stacked small under the Arabic |
+| UI-017 | 0.00 | ✅ | Title: a hairline eight-pointed-star divider (the khatam of Hijazi woodwork, drawn procedurally; no calligraphy, no religious text) between the Arabic title and the wordmark |
 
 Note (3 Dec): the scheduled design-thinking rounds are paused. Round 1 was cut off by the 5-hour usage limit before saving.
 The 23:37 round could not push (scheduled sessions have no write access to the repository). Its kept change, English

@@ -9,6 +9,7 @@ import { AudioPolicy, playClick } from './core/audio';
 import type { Prompt, Line, Scene } from './core/content';
 import { Keyboard } from './ui/Keyboard';
 import { Icon } from './ui/Icon';
+import { StarRule } from './ui/Ornament';
 import { Journal } from './ui/Journal';
 import { MorningCheck } from './ui/MorningCheck';
 import { pickMorningWords, buildMorningCheck } from './core/morning';
@@ -184,6 +185,7 @@ export function App() {
         <div className="title" onClick={begin}>
           <div className="card">
             <h1 dir="rtl" lang="ar">عَالَمٌ عَرَبِيٌّ</h1>
+            <StarRule />
             <p className="wordmark">Arabic World</p>
             <button className="begin">Tap to begin <Icon name="arrow-right" /></button>
             <p className="fine">No account. Your progress stays on this device.</p>

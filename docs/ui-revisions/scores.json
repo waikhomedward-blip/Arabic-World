@@ -302,5 +302,25 @@
    "radii": 0,
    "primaries": 0
   }
+ },
+ {
+  "rev": "UI-017",
+  "score": 0.0,
+  "notes": "Title: hairline eight-pointed-star divider between the Arabic title and the wordmark",
+  "breaks": {
+   "targets": 0,
+   "tiny": 0,
+   "contrast": 0,
+   "scene": 0,
+   "sizes": 0,
+   "emoji": 0,
+   "offscreen": 0,
+   "families": 0,
+   "weights": 0,
+   "ar_leading": 0,
+   "colours": 0,
+   "radii": 0,
+   "primaries": 0
+  }
  }
 ]
