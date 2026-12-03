@@ -74,6 +74,7 @@ test.describe('ui states', () => {
     await step('1-title', async () => { await open(page, progress()); await shot('1-title'); });
     await step('2-street', async () => { await page.getByText('Tap to begin').click(); await settle(page, 2200); await shot('2-street'); });
     await step('3-line', async () => { await page.locator('.hint').click(); await page.locator('.dialogue').waitFor(); await settle(page); await shot('3-line'); });
+    await step('3b-meaning', async () => { await page.locator('.bubble').first().dispatchEvent('click'); await settle(page, 600); await shot('3b-meaning'); await page.locator('.bubble').first().dispatchEvent('click'); await settle(page, 300); });
     await step('4-reply', async () => {
       for (let i = 0; i < 8 && !(await page.locator('.option').count()); i++) { const n = page.getByRole('button', { name: 'next' }); if (await n.count()) { await n.first().click(); await settle(page, 600); } else break; }
       await settle(page); await shot('4-reply');

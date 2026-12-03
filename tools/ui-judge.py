@@ -15,7 +15,7 @@ import glob, json, os, sys
 from PIL import Image, ImageDraw
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES, OUT = os.path.join(ROOT, 'lab/results/ui'), os.path.join(ROOT, 'docs/ui-revisions')
-STATES = ['1-title', '2-street', '3-line', '4-reply', '5-answered', '6-typing', '7-journal', '8-evening', '9-morning']
+STATES = ['1-title', '2-street', '3-line', '3b-meaning', '4-reply', '5-answered', '6-typing', '7-journal', '8-evening', '9-morning']
 
 def breaks(a):
     b = {k: 0 for k in ['targets', 'tiny', 'contrast', 'scene', 'sizes', 'emoji', 'offscreen']}  # v1 rules
