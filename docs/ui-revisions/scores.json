@@ -162,5 +162,25 @@
    "radii": 0,
    "primaries": 0
   }
+ },
+ {
+  "rev": "UI-010",
+  "score": 0.04,
+  "notes": "Reply screen keeps the line being answered in its bubble; the bubble always stops just above the open panel",
+  "breaks": {
+   "targets": 0,
+   "tiny": 0,
+   "contrast": 0,
+   "scene": 0,
+   "sizes": 0,
+   "emoji": 0,
+   "offscreen": 1,
+   "families": 0,
+   "weights": 0,
+   "ar_leading": 0,
+   "colours": 0,
+   "radii": 0,
+   "primaries": 0
+  }
  }
 ]

@@ -33,3 +33,5 @@ controls. It cannot judge beauty, so every kept change must also look better on 
 | UI-007 | 1.04 | ✅ | Arabic line height at least 1.7 everywhere: speaker names, the place in the hint, reply options on short phones (kept compact by padding instead), tiles, typed line, journal |
 | UI-008 | 0.04 | ✅ | Three weights only (400 body, 600 labels, 700 Arabic emphasis); evening heading at line height 1.8. Every judge-v2 rule passes except the journal scroll on iPhone SE |
 | UI-009 | 0.04 | ✅ | End-of-morning: the two buttons share the row evenly and never wrap; on short phones the icons step aside so the labels breathe |
+| UI-010 | 0.04 | ✅ | The line being answered stays in its speech bubble during the reply (players lost it the moment it was their turn; the automatic round found the same problem). The bubble always stops 14 px above the open panel, so on iPhone SE it no longer covers the speaker's name |
+| check 10 | — | ✅ | Play-throughs pass (iPhone 13, iPhone SE, Android); Suite R 100%. The check caught a regression from UI-005: wider key gaps made letter keys 23 px wide on a 320 px phone (below the 24 px minimum); gaps back to 2 px |

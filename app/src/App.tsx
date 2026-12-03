@@ -139,7 +139,12 @@ export function App() {
 
   const speakerChar = step ? charById[step.speaker] : null;
   // Comic-style speech: the spoken line sits in a bubble over the speaker (falls back to the panel if he is not on stage).
-  const bubbleLine = sceneState && !sceneState.done && step?.type === 'line' && people.some((p) => p.c.id === step.speaker) ? step : null;
+  // The speech bubble shows the line being said; during a reply it keeps the line being answered on screen
+  // (first-time players lost it the moment it was their turn), until the reply is accepted.
+  const answering = sceneState && scene && step?.type === 'prompt' && !step.ask.ar && feedback?.type !== 'correct' && feedback?.type !== 'modelled'
+    ? (scene.steps.slice(0, sceneState.step).reverse().find((s) => s.type === 'line') as Line | undefined) : undefined;
+  const shown = step?.type === 'line' ? step : answering;
+  const bubbleLine = sceneState && !sceneState.done && shown && people.some((p) => p.c.id === shown.speaker) ? shown : null;
 
   const morningItems = useMemo(() => {
     if (progress.morningDoneDay >= progress.inGameDay || progress.inGameDay > maxDay) return [];

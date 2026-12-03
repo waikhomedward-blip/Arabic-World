@@ -121,7 +121,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .caret { display: inline-block; width: 2px; height: 30px; background: var(--ink); animation: blink 1s steps(1) infinite; vertical-align: middle; }
 @keyframes blink { 50% { opacity: 0; } }
 .kb { margin: var(--s2) calc(-1 * var(--s3)) 0; user-select: none; -webkit-user-select: none; position: relative; }
-.kb-row { display: flex; justify-content: center; gap: var(--s1); margin: var(--s1) 0; }
+.kb-row { display: flex; justify-content: center; gap: 2px; margin: var(--s1) 0; } /* 2 px keeps 11 keys >= 24 px wide on a 320 px phone */
 .key { flex: 1 1 0; max-width: 46px; min-width: 0; min-height: 46px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--card); font-size: var(--t-ar-s); }
 .key.mark { background: var(--stone); }
 .key.wide { flex: 0 0 64px; max-width: none; background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
@@ -159,6 +159,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* short phones (iPhone SE): keep options compact without shrinking Arabic below 20px */
 @media (max-height: 700px) {
+  .bubble { padding: var(--s1) var(--s4) var(--s2); }
+  .bubble .bubble-text { font-size: var(--t-ar-s); }
   .evening .actions .icon { display: none; }
   .options { gap: 6px; margin-top: var(--s2); }
   .option { min-height: 48px; padding: 0 var(--s3); font-size: 22px; line-height: 1.75; }

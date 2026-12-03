@@ -85,7 +85,10 @@ function clampBubble(obj: THREE.Object3D, cam: THREE.Camera, size: { width: numb
   bubbleVec.setFromMatrixPosition(obj.matrixWorld).project(cam);
   const x = (bubbleVec.x * 0.5 + 0.5) * size.width, y = (-bubbleVec.y * 0.5 + 0.5) * size.height;
   const half = Math.min(170, size.width * 0.42);
-  return [Math.min(size.width - half - 8, Math.max(half + 8, x)), Math.min(size.height * 0.6, Math.max(210, y))];
+  // never over the open panel: the bubble's tail stops 14 px above the dialogue sheet (or 60% down when none is open)
+  const panel = typeof document !== 'undefined' ? document.querySelector('.dialogue') : null;
+  const floor = panel ? panel.getBoundingClientRect().top - 14 : size.height * 0.6;
+  return [Math.min(size.width - half - 8, Math.max(half + 8, x)), Math.min(floor, Math.max(Math.min(150, floor), y))];
 }
 
 const MAN_URL = '/models/man.glb?v=2'; // bump when tools/build-man.mjs output changes
