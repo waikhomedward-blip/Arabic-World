@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { defineNoun, numeralGender, pluralAdjectiveGender, SUN_LETTERS, pausal } from '../app/src/core/agreement';
+import { defineNoun, numeralGender, pluralAdjectiveGender, SUN_LETTERS, pausal, pastForms, pastStemOf } from '../app/src/core/agreement';
 
 describe('Arabic agreement engine', () => {
   it('has 14 sun letters', () => expect(SUN_LETTERS.size).toBe(14));
@@ -51,4 +51,18 @@ describe('noun case forms', () => {
     for (const w of ['شَمْسٌ', 'بَيْتٌ', 'قَهْوَةٌ']) for (const v of Object.values(nounForms(w))) expect(stemOf(v)).toBe(w.slice(0, -1));
   });
   it('rejects non-regular input', () => { expect(() => nounForms('مَقْهًى')).toThrow(); });
+});
+
+describe('past-tense verb forms', () => {
+  const f = pastForms('ذَهَبَ');
+  it('builds persons by rule', () => {
+    expect(f.you).toBe('ذَهَبْتَ');
+    expect(f.i).toBe('ذَهَبْتُ');
+    expect(f.we).toBe('ذَهَبْنَا');
+    expect(f.theyM).toBe('ذَهَبُوا');
+  });
+  it('round-trips every form to the lemma', () => {
+    for (const v of Object.values(f)) expect(pastStemOf(v)).toBe('ذَهَبَ');
+  });
+  it('rejects a non-past lemma', () => expect(() => pastForms('اِذْهَبْ')).toThrow());
 });
