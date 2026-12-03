@@ -1,6 +1,7 @@
 // Morning check: yesterday's words, one at a time. No red X, no score: a wrong pick just shows the meaning.
 import { useState } from 'react';
 import type { CheckItem } from '../core/morning';
+import { Icon } from './Icon';
 
 export function MorningCheck({ items, onAnswer, onDone }: { items: CheckItem[]; onAnswer: (lemma: string, correct: boolean) => void; onDone: () => void }) {
   const [i, setI] = useState(0);
@@ -20,8 +21,8 @@ export function MorningCheck({ items, onAnswer, onDone }: { items: CheckItem[]; 
       </div>
       {picked !== null && (
         <>
-          <div className="soft">{picked === item.answer ? '✓' : `It means “${item.options[item.answer]}”. It will come back soon.`}</div>
-          <button className="btn primary next" onClick={next} aria-label="next">←</button>
+          <div className="soft">{picked === item.answer ? 'Yes, that is it.' : `It means “${item.options[item.answer]}”. It will come back soon.`}</div>
+          <div className="actions"><button className="btn primary next" onClick={next}>Next <Icon name="arrow-right" /></button></div>
         </>
       )}
     </div>

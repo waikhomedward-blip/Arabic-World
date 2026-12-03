@@ -106,16 +106,16 @@ for (const scene of content.scenes) {
       if (st.type === 'line') { await page.getByRole('button', { name: 'next' }).click(); continue; }
       const correct = st.options.find((o) => o.correct)!;
       let opt = page.locator('.option', { hasText: correct.ar });
-      if (!(await opt.first().isVisible())) { await page.locator('.mode', { hasText: 'مُسَافِرٌ' }).click(); opt = page.locator('.option', { hasText: correct.ar }); }
+      if (!(await opt.first().isVisible())) { await page.locator('.mode', { hasText: 'Choose' }).click(); opt = page.locator('.option', { hasText: correct.ar }); }
       if (!shotPrompt) {
         await page.screenshot({ path: join(dir, `${scene.id}-3-prompt.png`) }); shotPrompt = true;
         a11y.push(...(await axe(page, 'prompt'))); audits.push(await uiAudit(page, 'prompt'));
         // the in-game Arabic keyboard (Muqīm) on this screen size
         if (st.accepted.length) {
-          await page.locator('.mode', { hasText: 'مُقِيمٌ' }).click();
+          await page.locator('.mode', { hasText: 'Type' }).click();
           await page.screenshot({ path: join(dir, `${scene.id}-4-keyboard.png`) });
           audits.push(await uiAudit(page, 'keyboard'));
-          await page.locator('.mode', { hasText: 'مُسَافِرٌ' }).click();
+          await page.locator('.mode', { hasText: 'Choose' }).click();
           opt = page.locator('.option', { hasText: correct.ar });
         }
       }

@@ -8,6 +8,7 @@ import { deserialise, serialise, touchDay, type Progress } from './core/progress
 import { AudioPolicy, playClick } from './core/audio';
 import type { Prompt, Line, Scene } from './core/content';
 import { Keyboard } from './ui/Keyboard';
+import { Icon } from './ui/Icon';
 import { Journal } from './ui/Journal';
 import { MorningCheck } from './ui/MorningCheck';
 import { pickMorningWords, buildMorningCheck } from './core/morning';
@@ -170,17 +171,16 @@ export function App() {
           </div>) } : null} />
 
       <div className="hud" dir="ltr">
-        <button className="chip" onClick={() => setJournal(true)} aria-label="Words I have met">📖 {Object.keys(progress.words).length}</button>
-        <span className="chip quiet" title="Days in the city">📅 {progress.daysInCity}</span>
-        <span className="chip quiet" title="Time in the city (mornings only, 8–11)">🕗 {morningActive ? '08:00' : (scene?.clock ?? '11:00')}</span>
-        <span className="chip quiet" dir="rtl">اَلْيَوْمُ {progress.inGameDay}</span>
+        <button className="chip" onClick={() => setJournal(true)} aria-label="Words I have met"><Icon name="book-open-text" /> {Object.keys(progress.words).length} <span className="muted">words</span></button>
+        <span className="chip" title="Morning in the city (8–11)"><span className="muted">Day {progress.inGameDay}</span><span className="sep" /><Icon name="sun" /> {morningActive ? '08:00' : (scene?.clock ?? '11:00')}</span>
       </div>
 
       {!begun && (
         <div className="title" onClick={begin}>
-          <h1 dir="rtl">عَالَمٌ عَرَبِيٌّ</h1>
-          <p>Arabic World</p>
-          <p className="small">Tap to begin · no account · progress stays on this device</p>
+          <h1 dir="rtl" lang="ar">عَالَمٌ عَرَبِيٌّ</h1>
+          <p className="wordmark">Arabic World</p>
+          <button className="begin">Tap to begin <Icon name="arrow-right" /></button>
+          <p className="fine">No account. Your progress stays on this device.</p>
         </div>
       )}
 
@@ -190,7 +190,7 @@ export function App() {
 
       {begun && !sceneState && !morningActive && nextScene && (
         <div className="hint" onClick={openScene}>
-          <span dir="rtl">{nextScene.title.ar}</span> · tap {charById[nextScene.cast[0]].nameEn} ✨
+          <Icon name="hand-tap" size={24} /> Tap {charById[nextScene.cast[0]].nameEn} <span className="place" dir="rtl" lang="ar">{nextScene.title.ar}</span>
         </div>
       )}
 
@@ -200,14 +200,16 @@ export function App() {
             <>
               <h2 dir="rtl">إِلَى الْغَدِ</h2>
               <p>It's 11:00 and the morning is done. Yesterday's new words come back tomorrow at 8:00 for a quick check.</p>
-              <button className="btn" onClick={() => setJournal(true)}>📖 Words I understand</button>
-              <button className="btn primary" onClick={sleep}>☀️ Next morning</button>
+              <div className="actions">
+                <button className="btn" onClick={() => setJournal(true)}><Icon name="book-open-text" /> My words</button>
+                <button className="btn primary" onClick={sleep}><Icon name="sun" /> Next morning</button>
+              </div>
             </>
           ) : (
             <>
               <h2>More days are coming</h2>
               <p>You have played every day written so far. Come back after the next update.</p>
-              <button className="btn" onClick={() => setJournal(true)}>📖 Words I understand</button>
+              <div className="actions"><button className="btn" onClick={() => setJournal(true)}><Icon name="book-open-text" /> My words</button></div>
             </>
           )}
         </div>
@@ -244,9 +246,9 @@ function LineView({ line, inBubble, showEn, onToggle, onNext }: { line: Line; in
   return (
     <>
       {!inBubble && <div className={`caption ${line.register === 'dialect-listen' ? 'dialect' : ''}`} dir="rtl" lang="ar" onClick={onToggle}>{line.ar}</div>}
-      {inBubble ? (!showEn && <div className="tap-hint">tap the bubble for meaning</div>) : showEn ? <div className="en-reveal">{line.en}</div> : <div className="tap-hint">tap the Arabic for meaning</div>}
+      {inBubble ? (!showEn && <div className="tap-hint"><Icon name="translate" /> Tap the bubble for the meaning</div>) : showEn ? <div className="en-reveal">{line.en}</div> : <div className="tap-hint"><Icon name="translate" /> Tap the Arabic for the meaning</div>}
       {line.notice && <div className="notice"><span dir="rtl">{line.notice.root}</span> — {line.notice.en}</div>}
-      <button className="btn primary next" onClick={onNext} aria-label="next">←</button>
+      <div className="actions"><button className="btn primary next" onClick={onNext}>Next <Icon name="arrow-right" /></button></div>
     </>
   );
 }
@@ -265,8 +267,8 @@ function PromptView(props: {
     return (
       <>
         <div className="caption ok" dir="rtl">{feedback.target}</div>
-        {feedback.note && <div className="soft">✓ {feedback.note}</div>}
-        <button className="btn primary next" onClick={props.onContinue} aria-label="next">←</button>
+        {feedback.note && <div className="soft">{feedback.note}</div>}
+        <div className="actions"><button className="btn primary next" onClick={props.onContinue}>Next <Icon name="arrow-right" /></button></div>
       </>
     );
   }
@@ -275,28 +277,19 @@ function PromptView(props: {
       <>
         <div className="soft">They say it for you:</div>
         <div className="caption" dir="rtl">{feedback.ar}</div>
-        <button className="btn primary next" onClick={props.onContinue} aria-label="next">←</button>
+        <div className="actions"><button className="btn primary next" onClick={props.onContinue}>Next <Icon name="arrow-right" /></button></div>
       </>
     );
   }
   return (
     <>
       {p.ask.ar && <div className="caption" dir="rtl" lang="ar" onClick={props.onToggleEn}>{p.ask.ar}</div>}
-      {props.showEn || !p.ask.ar ? <div className="en-reveal">{p.ask.en}</div> : <div className="tap-hint">tap the Arabic for meaning</div>}
+      {props.showEn || !p.ask.ar ? <div className="prompt-title">{p.ask.en}</div> : <div className="tap-hint"><Icon name="translate" /> Tap the Arabic for the meaning</div>}
       {feedback?.type === 'recast' && <div className="recast" dir="rtl">{feedback.ar}</div>}
       {feedback?.type === 'didYouMean' && (
         <div className="recast">
           <span dir="rtl">هَلْ تَقْصِدُ: {feedback.target}؟</span>
           <button className="btn small" onClick={() => props.onSubmit({ kind: 'typed', text: feedback.target })}>نَعَمْ</button>
-        </div>
-      )}
-      {!isAction && p.accepted.length > 0 && (
-        <div className="modes" dir="rtl">
-          {(['tap', 'tiles', 'typeHint', 'typeFree'] as ReplyType[]).map((t) => (
-            <button key={t} className={`mode ${t === replyType ? 'on' : ''}`} onClick={() => props.onMode(t)}>
-              {{ tap: 'مُسَافِرٌ', tiles: 'طَالِبٌ', typeHint: 'طَالِبٌ ✎', typeFree: 'مُقِيمٌ' }[t]}
-            </button>
-          ))}
         </div>
       )}
       {showOptions && (
@@ -314,7 +307,7 @@ function PromptView(props: {
           <div className="tiles" dir="rtl">{tiles.map((t, i) => (
             <button key={i} className="tile" disabled={props.placed.includes(i)} onClick={() => props.setPlaced((s) => [...s, i])}>{t}</button>
           ))}</div>
-          <button className="btn primary" onClick={() => props.onSubmit({ kind: 'tiles', words: props.placed.map((i) => tiles[i]) })}>✓</button>
+          <div className="actions"><button className="btn primary" onClick={() => props.onSubmit({ kind: 'tiles', words: props.placed.map((i) => tiles[i]) })}><Icon name="check" /> Check</button></div>
         </>
       )}
       {!showOptions && (replyType === 'typeHint' || replyType === 'typeFree') && (
@@ -323,6 +316,16 @@ function PromptView(props: {
           <div className="typed" dir="rtl" lang="ar">{props.typed || ' '}<span className="caret" /></div>
           <Keyboard onKey={(k) => props.setTyped((s) => s + k)} onBack={() => props.setTyped((s) => [...s].slice(0, -1).join(''))} onSubmit={() => props.onSubmit({ kind: 'typed', text: props.typed })} />
         </>
+      )}
+      {!isAction && p.accepted.length > 0 && (
+        <div className="modes" role="group" aria-label="How I reply">
+          {(['tap', 'tiles', 'typeHint', 'typeFree'] as ReplyType[]).map((t) => (
+            <button key={t} className={`mode ${t === replyType ? 'on' : ''}`} aria-pressed={t === replyType} onClick={() => props.onMode(t)}>
+              <Icon name={({ tap: 'hand-tap', tiles: 'squares-four', typeHint: 'list-bullets', typeFree: 'keyboard' } as const)[t]} size={16} />
+              {{ tap: 'Choose', tiles: 'Build', typeHint: 'Guided', typeFree: 'Type' }[t]}
+            </button>
+          ))}
+        </div>
       )}
     </>
   );

@@ -1,0 +1,27 @@
+# UI cycles: design thinking for the interface (Edward, 2–3 Dec 2026)
+
+Edward: the UI and UX look "horrible" and like "AI slop"; it must be minimal, stylish, immaculate, designer-brand,
+and it must work. 100 cycles, bounded. Method and sources: `reports/Premium minimal game UI design.md`,
+`reports/Product design UI and UX lessons.md` and `research_notes/Product design UI and UX lessons/design_canon_checklist.md`.
+
+## One cycle (design thinking, never linear)
+1. **Understand:** look at the latest sheet `docs/ui-revisions/UI-NNN.jpg` (9 states × 3 phones) as a first-time player.
+2. **Define:** one problem, e.g. "On iPhone SE the title's Arabic overlaps the wordmark".
+3. **Ideate:** two or three fixes from the design system; pick the smallest.
+4. **Prototype:** one change, using tokens only (no new raw colours, sizes, radii or shadows).
+5. **Test:** `sh tools/ui-rev.sh UI-NNN "what changed"` and look at the new sheet.
+   Keep it only if rule breaks do not rise **and** it looks better by eye.
+   Every 10 cycles: play-through check (`verify.spec.ts`) and Suite R.
+6. **Iterate:** if it fails, revert and go back to 3.
+7. **Record:** a row in the table below; commit and push.
+
+## The judge (`tools/ui-judge.py`)
+Counts rule breaks per screen: targets under 44 px, text under 12 px (English under 14, Arabic under 20), contrast
+under 4.5:1 on its own surface, text with no surface behind it, more than 6 font sizes on a screen, emoji, off-screen
+controls. It cannot judge beauty, so every kept change must also look better on the sheet.
+
+## Log
+| Cycle | Breaks per screen | Kept? | Change |
+|---|---|---|---|
+| UI-000 | 10.07 | baseline | The UI as it was: 21 font sizes, 93 emoji uses, 44 low-contrast texts, beige pills, jargon mode chips |
+| UI-001 | 1.44 | ✅ | Design system: tokens (ink, limewash paper, coral stone, rawasheen-green accent, clay), 4/8 spacing, radii 8/12/20, two soft elevations; Noto Naskh Arabic + Inter (OFL); Phosphor icons instead of emoji; one quiet status strip; labelled "Next"; reply method as a plain segmented control (Choose / Build / Guided / Type) under the answers. Play-through still passes on iPhone and Android |

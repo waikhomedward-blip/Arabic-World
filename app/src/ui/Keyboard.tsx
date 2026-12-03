@@ -1,5 +1,6 @@
 // In-game Arabic keyboard (build rule 11): Apple Arabic layout, long-press sets, hidden harakat row.
 import { useRef, useState } from 'react';
+import { Icon } from './Icon';
 
 const ROWS = [
   ['ض', 'ص', 'ق', 'ف', 'غ', 'ع', 'ه', 'خ', 'ح', 'ج', 'د'],
@@ -27,7 +28,7 @@ export function Keyboard({ onKey, onBack, onSubmit }: { onKey: (k: string) => vo
       {pop && (
         <div className="kb-pop">
           {pop.opts.map((o) => <button key={o} className="key" onClick={() => { onKey(o); setPop(null); }}>{o}</button>)}
-          <button className="key small" onClick={() => setPop(null)}>×</button>
+          <button className="key small" onClick={() => setPop(null)} aria-label="close"><Icon name="x" /></button>
         </div>
       )}
       {marks && <div className="kb-row">{HARAKAT.map((h) => <button key={h} className="key mark" onClick={() => onKey(h)}>{'ـ' + h}</button>)}</div>}
@@ -39,10 +40,10 @@ export function Keyboard({ onKey, onBack, onSubmit }: { onKey: (k: string) => vo
         </div>
       ))}
       <div className="kb-row">
-        <button className="key wide" onClick={onSubmit} aria-label="check">✓</button>
+        <button className="key wide" onClick={onSubmit} aria-label="check"><Icon name="check" size={22} /></button>
         <button className="key space" onClick={() => onKey(' ')} aria-label="space">␣</button>
         <button className="key small" onClick={() => setMarks((m) => !m)} aria-label="vowel marks">ـَ</button>
-        <button className="key small" onClick={onBack} aria-label="delete">⌫</button>
+        <button className="key small" onClick={onBack} aria-label="delete"><Icon name="backspace" size={22} /></button>
       </div>
     </div>
   );

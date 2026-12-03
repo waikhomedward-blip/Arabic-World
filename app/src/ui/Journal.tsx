@@ -3,6 +3,7 @@ import { content, lemmaById } from '../data';
 import { RUNG_NAMES } from '../core/ladder';
 import { deserialise, serialise, type Progress } from '../core/progress';
 import type { Mode } from '../core/director';
+import { Icon } from './Icon';
 
 export function wordOfTheDay(date = new Date()): string {
   const pool = content.lemmas.filter((l) => !l.ar.includes('ـ'));
@@ -27,8 +28,8 @@ export function Journal({ progress, onClose, onMode, onImport }: { progress: Pro
   };
   return (
     <div className="panel journal">
-      <button className="close" onClick={onClose} aria-label="close">×</button>
-      <h2>Words I understand</h2>
+      <button className="close" onClick={onClose} aria-label="close"><Icon name="x" size={24} /></button>
+      <h2>My words</h2>
       {words.length === 0 && <p className="soft">Words you meet will appear here.</p>}
       <ul className="words">
         {words.map((w) => (
@@ -51,7 +52,7 @@ export function Journal({ progress, onClose, onMode, onImport }: { progress: Pro
         ))}
       </div>
       <h3>Today</h3>
-      <button className="btn" onClick={share}>{copied ? 'Copied ✓' : 'Copy word of the day'}</button>
+      <button className="btn" onClick={share}>{copied ? 'Copied' : 'Copy word of the day'}</button>
       <button className="btn" onClick={exportFile}>Export my progress</button>
       <button className="btn" onClick={() => file.current?.click()}>Import progress</button>
       <input ref={file} type="file" accept="application/json" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (f) onImport(deserialise(await f.text())); }} />

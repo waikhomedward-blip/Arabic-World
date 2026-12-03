@@ -12,5 +12,19 @@
    "emoji": 93,
    "offscreen": 0
   }
+ },
+ {
+  "rev": "UI-001",
+  "score": 1.44,
+  "notes": "Design system: tokens, Noto Naskh + Inter, icons not emoji, quiet status bar, labelled Next, plain reply-method control",
+  "breaks": {
+   "targets": 3,
+   "tiny": 27,
+   "contrast": 0,
+   "scene": 9,
+   "sizes": 0,
+   "emoji": 0,
+   "offscreen": 0
+  }
  }
 ]
