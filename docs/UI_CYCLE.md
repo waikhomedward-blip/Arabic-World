@@ -35,3 +35,7 @@ controls. It cannot judge beauty, so every kept change must also look better on 
 | UI-009 | 0.04 | ✅ | End-of-morning: the two buttons share the row evenly and never wrap; on short phones the icons step aside so the labels breathe |
 | UI-010 | 0.04 | ✅ | The line being answered stays in its speech bubble during the reply (players lost it the moment it was their turn; the automatic round found the same problem). The bubble always stops 14 px above the open panel, so on iPhone SE it no longer covers the speaker's name |
 | check 10 | — | ✅ | Play-throughs pass (iPhone 13, iPhone SE, Android); Suite R 100%. The check caught a regression from UI-005: wider key gaps made letter keys 23 px wide on a 320 px phone (below the 24 px minimum); gaps back to 2 px |
+
+Note (3 Dec): the scheduled design-thinking rounds are paused. Round 1 was cut off by the 5-hour usage limit before saving.
+The 23:37 round could not push (scheduled sessions have no write access to the repository). Its kept change, English
+words under the Arabic reply-method chips, is already covered by UI-001 (plain English labels), so nothing was lost.
