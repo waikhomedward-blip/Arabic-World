@@ -82,5 +82,65 @@
    "emoji": 0,
    "offscreen": 1
   }
+ },
+ {
+  "rev": "UI-006",
+  "score": 2.0,
+  "notes": "Judge v2 baseline (same UI as UI-005): stricter design-system rules",
+  "breaks": {
+   "targets": 0,
+   "tiny": 0,
+   "contrast": 0,
+   "scene": 0,
+   "sizes": 0,
+   "emoji": 0,
+   "offscreen": 1,
+   "families": 0,
+   "weights": 24,
+   "ar_leading": 29,
+   "colours": 0,
+   "radii": 0,
+   "primaries": 0
+  }
+ },
+ {
+  "rev": "UI-007",
+  "score": 1.04,
+  "notes": "Arabic line height at least 1.7 everywhere (speaker names, place, options on short phones, tiles, journal)",
+  "breaks": {
+   "targets": 0,
+   "tiny": 0,
+   "contrast": 0,
+   "scene": 0,
+   "sizes": 0,
+   "emoji": 0,
+   "offscreen": 1,
+   "families": 0,
+   "weights": 24,
+   "ar_leading": 3,
+   "colours": 0,
+   "radii": 0,
+   "primaries": 0
+  }
+ },
+ {
+  "rev": "UI-008",
+  "score": 0.04,
+  "notes": "Three weights only (400 body, 600 labels, 700 Arabic emphasis); evening heading line height",
+  "breaks": {
+   "targets": 0,
+   "tiny": 0,
+   "contrast": 0,
+   "scene": 0,
+   "sizes": 0,
+   "emoji": 0,
+   "offscreen": 1,
+   "families": 0,
+   "weights": 0,
+   "ar_leading": 0,
+   "colours": 0,
+   "radii": 0,
+   "primaries": 0
+  }
  }
 ]

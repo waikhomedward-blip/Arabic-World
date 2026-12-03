@@ -16,6 +16,11 @@ function progress(over: Record<string, unknown> = {}) {
   return { version: 1, createdAt: Date.now(), daysInCity: 2, lastPlayedDay: null, inGameDay: SCENE.day, completedScenes: before, words: {}, mode: 'auto', recentReplyTypes: [], friendship: {}, journal: [], firstSeenDay: {}, morningDoneDay: SCENE.day, settings: { showEnglishOnTap: true, reducedMotion: false, voiceInput: false }, ...over };
 }
 
+/** A fresh page for each starting state, so set-up scripts never pile up (WebKit cannot redefine a navigator property twice). */
+async function fresh(page: Page, p: object): Promise<Page> {
+  const np = await page.context().newPage(); await page.close();
+  await open(np, p); return np;
+}
 async function open(page: Page, p: object) {
   await page.addInitScript(() => { Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 6 }); });
   await page.addInitScript((p) => { localStorage.setItem('arabic-world-progress', JSON.stringify(p)); }, p);
@@ -43,17 +48,23 @@ async function audit(page: Page) {
       const s = getComputedStyle(el); const fg = rgba(s.color); const bg = bgOf(el);
       const ar = /[؀-ۿ]/.test(t);
       const contrast = bg && bg.length === 3 ? (() => { const a = lum(fg), b = lum(bg); return Math.round(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)) * 100) / 100; })() : null;
-      texts.push({ text: t.slice(0, 40), ar, px: parseFloat(s.fontSize), weight: s.fontWeight, contrast, onScene: !bg, translucent: !!bg && bg.length === 4 });
+      const lh = s.lineHeight === 'normal' ? 1.2 : parseFloat(s.lineHeight) / parseFloat(s.fontSize);
+      texts.push({ text: t.slice(0, 40), ar, px: parseFloat(s.fontSize), weight: s.fontWeight, contrast, onScene: !bg, translucent: !!bg && bg.length === 4,
+        fam: s.fontFamily.split(',')[0].replace(/["']/g, '').trim(), lh: Math.round(lh * 100) / 100, color: s.color });
     }
     const targets = [...document.querySelectorAll('button, [role="button"], a, input')].map((el) => { const r = vis(el); return r && { name: ((el.getAttribute('aria-label') || el.textContent || '').trim()).slice(0, 24), w: Math.round(r.width), h: Math.round(r.height), off: r.left < -0.5 || r.top < -0.5 || r.right > innerWidth + 0.5 || r.bottom > innerHeight + 0.5 }; }).filter(Boolean) as { name: string; w: number; h: number; off: boolean }[];
+    const surfaces = [...document.querySelectorAll('body *')].filter((el) => { const st = getComputedStyle(el); return vis(el) && (rgba(st.backgroundColor)[3] ?? 1) > 0.05 && rgba(st.backgroundColor).length >= 3 && parseFloat(st.borderTopLeftRadius) > 0; });
+    const radii = [...new Set(surfaces.map((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius)).filter((r) => r < 999))].sort((a, b) => a - b);
+    const primaries = [...document.querySelectorAll('button')].filter((el) => { if (!vis(el) || (el.textContent ?? '').trim().length <= 1) return false; const c = rgba(getComputedStyle(el).backgroundColor); return c.length >= 3 && (c[3] ?? 1) > 0.5 && lum(c) < 0.05; }).length;
     const emoji = texts.filter((x) => /\p{Extended_Pictographic}/u.test(x.text)).map((x) => x.text);
-    return { texts, targets, emoji, sizes: [...new Set(texts.map((x) => x.px))].sort((a, b) => a - b), vw: innerWidth, vh: innerHeight };
+    return { texts, targets, emoji, radii, primaries, sizes: [...new Set(texts.map((x) => x.px))].sort((a, b) => a - b), vw: innerWidth, vh: innerHeight };
   });
 }
 
 test.describe('ui states', () => {
   test.skip(!process.env.AW_UI, 'UI harness runs only with AW_UI=1 (tools/ui-rev.sh)');
-  test('capture', async ({ page }, info) => {
+  test('capture', async ({ page: first }, info) => {
+    let page = first;
     test.setTimeout(240_000);
     const dir = join(OUT, info.project.name); mkdirSync(dir, { recursive: true });
     const shot = async (name: string) => { await page.screenshot({ path: join(dir, `${name}.png`) }); writeFileSync(join(dir, `${name}.json`), JSON.stringify(await audit(page))); };
@@ -76,16 +87,16 @@ test.describe('ui states', () => {
       const m = page.locator('.mode').last(); if (await m.count()) { await m.click(); await settle(page); } await shot('6-typing');
     });
     await step('7-journal', async () => {
-      await open(page, progress()); await page.getByText('Tap to begin').click(); await settle(page, 1500);
+      page = await fresh(page, progress()); await page.getByText('Tap to begin').click(); await settle(page, 1500);
       await page.locator('.hud button').first().click(); await settle(page); await shot('7-journal');
     });
     await step('8-evening', async () => {
-      await open(page, progress({ inGameDay: 1, completedScenes: day1, morningDoneDay: 1 })); await page.getByText('Tap to begin').click(); await page.locator('.panel.evening').waitFor({ timeout: 20000 }); await settle(page, 900); await shot('8-evening');
+      page = await fresh(page, progress({ inGameDay: 1, completedScenes: day1, morningDoneDay: 1 })); await page.getByText('Tap to begin').click(); await page.locator('.panel.evening').waitFor({ timeout: 20000 }); await settle(page, 900); await shot('8-evening');
     });
     await step('9-morning', async () => {
       const lemmas = content.lemmas.slice(0, 6).map((l) => l.id);
       const words = Object.fromEntries(lemmas.map((l) => [l, { lemma: l, rung: 2, seen: 3, lastSeen: Date.now() - 86_400_000, history: [] }]));
-      await open(page, progress({ words, morningDoneDay: SCENE.day - 1, firstSeenDay: Object.fromEntries(lemmas.map((l) => [l, SCENE.day - 1])) }));
+      page = await fresh(page, progress({ words, morningDoneDay: SCENE.day - 1, firstSeenDay: Object.fromEntries(lemmas.map((l) => [l, SCENE.day - 1])) }));
       await page.getByText('Tap to begin').click(); await page.locator('.panel.morning').waitFor({ timeout: 20000 }); await settle(page, 900); await shot('9-morning');
     });
   });

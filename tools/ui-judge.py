@@ -7,6 +7,8 @@ Reads lab/results/ui/<device>/<state>.json from tests/e2e/ui.spec.ts and counts 
   sizes     more than 6 different font sizes on one screen
   emoji     emoji used as UI
   offscreen tappable things outside the screen
+v2 adds: more than 2 font families or 3 weights or 6 text colours or 4 corner radii on a screen, Arabic
+line height under 1.7, more than one primary (filled dark) button.
 Score = mean rule breaks per screen (lower is better). Writes docs/ui-revisions/UI-NNN.md + .jpg and scores.json.
 Usage: python tools/ui-judge.py UI-NNN "what changed"   (run by tools/ui-rev.sh)"""
 import glob, json, os, sys
@@ -16,7 +18,7 @@ RES, OUT = os.path.join(ROOT, 'lab/results/ui'), os.path.join(ROOT, 'docs/ui-rev
 STATES = ['1-title', '2-street', '3-line', '4-reply', '5-answered', '6-typing', '7-journal', '8-evening', '9-morning']
 
 def breaks(a):
-    b = {k: 0 for k in ['targets', 'tiny', 'contrast', 'scene', 'sizes', 'emoji', 'offscreen']}
+    b = {k: 0 for k in ['targets', 'tiny', 'contrast', 'scene', 'sizes', 'emoji', 'offscreen']}  # v1 rules
     for t in a['targets']:
         key = len(t['name']) <= 2
         if t['h'] < 44 or (not key and t['w'] < 44): b['targets'] += 1
@@ -26,6 +28,14 @@ def breaks(a):
         if x['contrast'] is not None and x['contrast'] < 4.5: b['contrast'] += 1
         if x['onScene'] or x['translucent']: b['scene'] += 1
     b['sizes'] = max(0, len(a['sizes']) - 6)
+    # judge v2 (design-system conformance, reports/Premium minimal game UI design.md)
+    if 'radii' in a:
+        b['families'] = max(0, len({x['fam'] for x in a['texts']}) - 2)
+        b['weights'] = max(0, len({x['weight'] for x in a['texts']}) - 3)
+        b['ar_leading'] = sum(1 for x in a['texts'] if x['ar'] and len(x['text']) > 2 and x['lh'] < 1.7)  # single letters (keys) excluded
+        b['colours'] = max(0, len({x['color'] for x in a['texts']}) - 6)
+        b['radii'] = max(0, len(a['radii']) - 4)
+        b['primaries'] = max(0, a['primaries'] - 1)
     b['emoji'] = len(a['emoji'])
     return b
 
