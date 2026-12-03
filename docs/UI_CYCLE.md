@@ -25,3 +25,5 @@ controls. It cannot judge beauty, so every kept change must also look better on 
 |---|---|---|---|
 | UI-000 | 10.07 | baseline | The UI as it was: 21 font sizes, 93 emoji uses, 44 low-contrast texts, beige pills, jargon mode chips |
 | UI-001 | 1.44 | ✅ | Design system: tokens (ink, limewash paper, coral stone, rawasheen-green accent, clay), 4/8 spacing, radii 8/12/20, two soft elevations; Noto Naskh Arabic + Inter (OFL); Phosphor icons instead of emoji; one quiet status strip; labelled "Next"; reply method as a plain segmented control (Choose / Build / Guided / Type) under the answers. Play-through still passes on iPhone and Android |
+| UI-002 | 0.59 | ✅ | Journal: reply method as the same plain segmented control (Auto, Choose, Build, Type) with one line explaining Auto; no persona jargon |
+| UI-003 | 0.59 | ✅ | Journal fully solid (the hint no longer ghosts through), hint hidden while it is open, the three actions as one grouped list with icons. Same score, clearly calmer by eye |

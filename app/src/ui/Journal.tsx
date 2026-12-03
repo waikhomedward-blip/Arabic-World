@@ -46,15 +46,18 @@ export function Journal({ progress, onClose, onMode, onImport }: { progress: Pro
       <h3>Quran meter</h3>
       <p className="soft">Coming soon: the share of the Quran's words you recognise, counted from the real text.</p>
       <h3>How I reply</h3>
-      <div className="modes" dir="rtl">
-        {([['auto', 'دَعِ الْمَدِينَةَ تَخْتَارُ', 'Let the city decide'], ['musafir', 'مُسَافِرٌ', 'tap'], ['talib', 'طَالِبٌ', 'build'], ['muqim', 'مُقِيمٌ', 'type']] as const).map(([m, ar, en]) => (
-          <button key={m} className={`mode ${progress.mode === m ? 'on' : ''}`} onClick={() => onMode(m)}>{ar}<small>{en}</small></button>
+      <div className="modes" role="group" aria-label="How I reply">
+        {([['auto', 'Auto', 'sun'], ['musafir', 'Choose', 'hand-tap'], ['talib', 'Build', 'squares-four'], ['muqim', 'Type', 'keyboard']] as const).map(([m, en, icon]) => (
+          <button key={m} className={`mode ${progress.mode === m ? 'on' : ''}`} aria-pressed={progress.mode === m} onClick={() => onMode(m)}><Icon name={icon} size={16} /> {en}</button>
         ))}
       </div>
+      <p className="small">Auto lets the city choose: choosing first, then building, then typing as words settle.</p>
       <h3>Today</h3>
-      <button className="btn" onClick={share}>{copied ? 'Copied' : 'Copy word of the day'}</button>
-      <button className="btn" onClick={exportFile}>Export my progress</button>
-      <button className="btn" onClick={() => file.current?.click()}>Import progress</button>
+      <div className="list">
+        <button className="row" onClick={share}><Icon name="translate" /> {copied ? 'Copied' : 'Copy word of the day'}</button>
+        <button className="row" onClick={exportFile}><Icon name="arrow-right" /> Export my progress</button>
+        <button className="row" onClick={() => file.current?.click()}><Icon name="arrow-left" /> Import progress</button>
+      </div>
       <input ref={file} type="file" accept="application/json" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (f) onImport(deserialise(await f.text())); }} />
       <p className="small">Days in the city: {progress.daysInCity}. Missing a day costs nothing.</p>
     </div>

@@ -26,5 +26,33 @@
    "emoji": 0,
    "offscreen": 0
   }
+ },
+ {
+  "rev": "UI-002",
+  "score": 0.59,
+  "notes": "Journal: reply method as the same plain segmented control (Auto, Choose, Build, Type)",
+  "breaks": {
+   "targets": 3,
+   "tiny": 3,
+   "contrast": 0,
+   "scene": 9,
+   "sizes": 0,
+   "emoji": 0,
+   "offscreen": 1
+  }
+ },
+ {
+  "rev": "UI-003",
+  "score": 0.59,
+  "notes": "Journal solid, hint hidden behind it, actions as one grouped list",
+  "breaks": {
+   "targets": 3,
+   "tiny": 3,
+   "contrast": 0,
+   "scene": 9,
+   "sizes": 0,
+   "emoji": 0,
+   "offscreen": 1
+  }
  }
 ]
