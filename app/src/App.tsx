@@ -197,7 +197,7 @@ export function App() {
 
       {begun && !sceneState && !morningActive && nextScene && !journal && (
         <div className="hint" onClick={openScene}>
-          <Icon name="hand-tap" size={24} /> Tap {charById[nextScene.cast[0]].nameEn} <span className="place" dir="rtl" lang="ar">{nextScene.title.ar}</span>
+          <Icon name="hand-tap" size={24} /> Tap {charById[nextScene.cast[0]].nameEn} <span className="sep" /> <span className="place"><span dir="rtl" lang="ar">{nextScene.title.ar}</span><small>{nextScene.title.en}</small></span>
         </div>
       )}
 
