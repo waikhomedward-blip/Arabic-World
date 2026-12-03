@@ -44,6 +44,7 @@ controls. It cannot judge beauty, so every kept change must also look better on 
 | UI-017 | 0.00 | ✅ | Title: a hairline eight-pointed-star divider (the khatam of Hijazi woodwork, drawn procedurally; no calligraphy, no religious text) between the Arabic title and the wordmark |
 | UI-018 | 0.00 | ✅ | Word list redesigned: the English meaning with thin progress bars on the left, the Arabic word large on the right (was a cramped three-column grid with ●○ dots). Harness now shows the journal with words; the judge no longer counts rows further down a scrolling sheet as off-screen |
 | check 20 | — | ✅ | Play-throughs pass (iPhone 13, iPhone SE, Android: d1-home, d4-shop, d7-souq, d10-cafe); unit tests pass; Suite R 100%, Suite V 100% |
+| UI-019 | 0.00 | ✅ | The status bar fades away during conversation (progressive disclosure: in a conversation only the street, the line and the replies matter). The bubble may now rise into that space, so on iPhone SE it no longer collides with the status bar above the keyboard |
 
 Note (3 Dec): the scheduled design-thinking rounds are paused. Round 1 was cut off by the 5-hour usage limit before saving.
 The 23:37 round could not push (scheduled sessions have no write access to the repository). Its kept change, English

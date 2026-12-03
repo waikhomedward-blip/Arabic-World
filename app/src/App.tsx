@@ -166,7 +166,7 @@ export function App() {
   };
 
   return (
-    <div className="app">
+    <div className={`app ${sceneState && !sceneState.done ? 'talking' : ''}`}>
       <World place={morningActive && morningItems.length ? 'home' : place} people={people} speaker={step?.type === 'line' ? step.speaker : step?.type === 'prompt' && feedback?.type !== 'correct' ? step.speaker : null}
         activeId={!sceneState && nextScene ? nextScene.cast[0] : null} onTapPerson={() => !sceneState && openScene()}
         clock={morningActive ? '08:00' : (scene?.clock ?? nextScene?.clock ?? '08:30')}

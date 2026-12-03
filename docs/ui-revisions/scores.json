@@ -342,5 +342,25 @@
    "radii": 0,
    "primaries": 0
   }
+ },
+ {
+  "rev": "UI-019",
+  "score": 0.0,
+  "notes": "Status bar fades away during conversation; the bubble may rise higher",
+  "breaks": {
+   "targets": 0,
+   "tiny": 0,
+   "contrast": 0,
+   "scene": 0,
+   "sizes": 0,
+   "emoji": 0,
+   "offscreen": 0,
+   "families": 0,
+   "weights": 0,
+   "ar_leading": 0,
+   "colours": 0,
+   "radii": 0,
+   "primaries": 0
+  }
  }
 ]
