@@ -273,6 +273,7 @@ function PromptView(props: {
   if (feedback?.type === 'correct') {
     return (
       <>
+        <div className="status ok"><Icon name="check" size={16} /> That's it</div>
         <div className="caption ok" dir="rtl">{feedback.target}</div>
         {feedback.note && <div className="soft">{feedback.note}</div>}
         <div className="actions"><button className="btn primary next" onClick={props.onContinue}>Next <Icon name="arrow-right" /></button></div>
@@ -282,7 +283,7 @@ function PromptView(props: {
   if (feedback?.type === 'modelled') {
     return (
       <>
-        <div className="soft">They say it for you:</div>
+        <div className="status">They say it for you</div>
         <div className="caption" dir="rtl">{feedback.ar}</div>
         <div className="actions"><button className="btn primary next" onClick={props.onContinue}>Next <Icon name="arrow-right" /></button></div>
       </>

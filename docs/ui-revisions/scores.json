@@ -222,5 +222,45 @@
    "radii": 0,
    "primaries": 0
   }
+ },
+ {
+  "rev": "UI-013",
+  "score": 0.0,
+  "notes": "Reply-method control on narrow phones: words only, more room",
+  "breaks": {
+   "targets": 0,
+   "tiny": 0,
+   "contrast": 0,
+   "scene": 0,
+   "sizes": 0,
+   "emoji": 0,
+   "offscreen": 0,
+   "families": 0,
+   "weights": 0,
+   "ar_leading": 0,
+   "colours": 0,
+   "radii": 0,
+   "primaries": 0
+  }
+ },
+ {
+  "rev": "UI-014",
+  "score": 0.0,
+  "notes": "Right answer: a check and 'That's it' above the green line (colour never the only signal)",
+  "breaks": {
+   "targets": 0,
+   "tiny": 0,
+   "contrast": 0,
+   "scene": 0,
+   "sizes": 0,
+   "emoji": 0,
+   "offscreen": 0,
+   "families": 0,
+   "weights": 0,
+   "ar_leading": 0,
+   "colours": 0,
+   "radii": 0,
+   "primaries": 0
+  }
  }
 ]

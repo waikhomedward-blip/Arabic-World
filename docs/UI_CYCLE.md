@@ -37,6 +37,8 @@ controls. It cannot judge beauty, so every kept change must also look better on 
 | check 10 | — | ✅ | Play-throughs pass (iPhone 13, iPhone SE, Android); Suite R 100%. The check caught a regression from UI-005: wider key gaps made letter keys 23 px wide on a 320 px phone (below the 24 px minimum); gaps back to 2 px |
 | UI-011 | 0.04 | ✅ | Morning check header on one line: "Yesterday's words · 1 of 6" left, the Arabic title right (was wrapping, with "1/6" floating) |
 | UI-012 | 0.00 | ✅ | Typing field shows "Type your reply in Arabic" until you type, so the empty band reads as a field; the journal drops the "coming soon" Quran-meter placeholder (it returns when built). Zero rule breaks on all 27 screens |
+| UI-013 | 0.00 | ✅ | Reply-method control on narrow phones (≤ 360 px): words only, evenly spaced |
+| UI-014 | 0.00 | ✅ | Right answer: a check and "That's it" above the green line, so colour is never the only signal; "They say it for you" as the same quiet status line |
 
 Note (3 Dec): the scheduled design-thinking rounds are paused. Round 1 was cut off by the 5-hour usage limit before saving.
 The 23:37 round could not push (scheduled sessions have no write access to the repository). Its kept change, English
