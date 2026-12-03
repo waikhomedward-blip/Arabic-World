@@ -39,6 +39,7 @@ controls. It cannot judge beauty, so every kept change must also look better on 
 | UI-012 | 0.00 | ✅ | Typing field shows "Type your reply in Arabic" until you type, so the empty band reads as a field; the journal drops the "coming soon" Quran-meter placeholder (it returns when built). Zero rule breaks on all 27 screens |
 | UI-013 | 0.00 | ✅ | Reply-method control on narrow phones (≤ 360 px): words only, evenly spaced |
 | UI-014 | 0.00 | ✅ | Right answer: a check and "That's it" above the green line, so colour is never the only signal; "They say it for you" as the same quiet status line |
+| UI-015 | 0.00 | ✅ | Speaking panel: "Tap to translate" and Next share one row, so the panel is a third shorter and more street shows; hint shortened until it fits one line on iPhone SE |
 
 Note (3 Dec): the scheduled design-thinking rounds are paused. Round 1 was cut off by the 5-hour usage limit before saving.
 The 23:37 round could not push (scheduled sessions have no write access to the repository). Its kept change, English

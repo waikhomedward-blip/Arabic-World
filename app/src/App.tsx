@@ -253,9 +253,11 @@ function LineView({ line, inBubble, showEn, onToggle, onNext }: { line: Line; in
   return (
     <>
       {!inBubble && <div className={`caption ${line.register === 'dialect-listen' ? 'dialect' : ''}`} dir="rtl" lang="ar" onClick={onToggle}>{line.ar}</div>}
-      {inBubble ? (!showEn && <div className="tap-hint"><Icon name="translate" /> Tap the bubble for the meaning</div>) : showEn ? <div className="en-reveal">{line.en}</div> : <div className="tap-hint"><Icon name="translate" /> Tap the Arabic for the meaning</div>}
       {line.notice && <div className="notice"><span dir="rtl">{line.notice.root}</span> — {line.notice.en}</div>}
-      <div className="actions"><button className="btn primary next" onClick={onNext}>Next <Icon name="arrow-right" /></button></div>
+      <div className="actions split">
+        {inBubble ? (!showEn ? <div className="tap-hint"><Icon name="translate" /> Tap to translate</div> : <span />) : showEn ? <div className="en-reveal">{line.en}</div> : <div className="tap-hint"><Icon name="translate" /> Tap to translate</div>}
+        <button className="btn primary next" onClick={onNext}>Next <Icon name="arrow-right" /></button>
+      </div>
     </>
   );
 }
@@ -292,7 +294,7 @@ function PromptView(props: {
   return (
     <>
       {p.ask.ar && <div className="caption" dir="rtl" lang="ar" onClick={props.onToggleEn}>{p.ask.ar}</div>}
-      {props.showEn || !p.ask.ar ? <div className="prompt-title">{p.ask.en}</div> : <div className="tap-hint"><Icon name="translate" /> Tap the Arabic for the meaning</div>}
+      {props.showEn || !p.ask.ar ? <div className="prompt-title">{p.ask.en}</div> : <div className="tap-hint"><Icon name="translate" /> Tap to translate</div>}
       {feedback?.type === 'recast' && <div className="recast" dir="rtl">{feedback.ar}</div>}
       {feedback?.type === 'didYouMean' && (
         <div className="recast">
