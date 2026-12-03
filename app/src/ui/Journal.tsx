@@ -34,9 +34,10 @@ export function Journal({ progress, onClose, onMode, onImport }: { progress: Pro
       <ul className="words">
         {words.map((w) => (
           <li key={w.lemma}>
+            <span className="gloss">{lemmaById[w.lemma]?.en}
+              <span className="rung" role="img" aria-label={RUNG_NAMES[w.rung]}>{Array.from({ length: Math.max(w.targetRung, w.rung) }, (_, k) => <i key={k} className={k < w.rung ? 'on' : ''} />)}</span>
+            </span>
             <span className="ar" dir="rtl" lang="ar">{lemmaById[w.lemma]?.ar}</span>
-            <span className="gloss">{lemmaById[w.lemma]?.en}</span>
-            <span className="rung" title={RUNG_NAMES[w.rung]}>{'●'.repeat(w.rung)}{'○'.repeat(Math.max(0, w.targetRung - w.rung))}</span>
           </li>
         ))}
       </ul>

@@ -42,6 +42,7 @@ controls. It cannot judge beauty, so every kept change must also look better on 
 | UI-015 | 0.00 | ✅ | Speaking panel: "Tap to translate" and Next share one row, so the panel is a third shorter and more street shows; hint shortened until it fits one line on iPhone SE |
 | UI-016 | 0.00 | ✅ | The hint teaches the place: "Tap Nabil │ اَلْمَقْهَى / The café", the English meaning stacked small under the Arabic |
 | UI-017 | 0.00 | ✅ | Title: a hairline eight-pointed-star divider (the khatam of Hijazi woodwork, drawn procedurally; no calligraphy, no religious text) between the Arabic title and the wordmark |
+| UI-018 | 0.00 | ✅ | Word list redesigned: the English meaning with thin progress bars on the left, the Arabic word large on the right (was a cramped three-column grid with ●○ dots). Harness now shows the journal with words; the judge no longer counts rows further down a scrolling sheet as off-screen |
 
 Note (3 Dec): the scheduled design-thinking rounds are paused. Round 1 was cut off by the 5-hour usage limit before saving.
 The 23:37 round could not push (scheduled sessions have no write access to the repository). Its kept change, English

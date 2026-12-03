@@ -147,10 +147,12 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .journal h3 { margin: var(--s5) 0 var(--s2); font-size: var(--t-meta); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 .close { position: absolute; right: var(--s2); top: var(--s2); display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: none; border: 0; border-radius: var(--r-m); color: var(--ink); }
 .words { list-style: none; padding: 0; margin: 0; }
-.words li { display: grid; grid-template-columns: 1fr 1.4fr auto; align-items: center; gap: var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
-.words .ar { font-size: var(--t-ar); line-height: 1.8; text-align: right; }
-.words .gloss { color: var(--ink-2); font-size: var(--t-meta); }
-.words .rung { color: var(--accent); font-size: var(--t-meta); letter-spacing: 2px; }
+.words li { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 64px; padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+.words .ar { font-size: var(--t-ar-l); line-height: 1.8; text-align: right; }
+.words .gloss { display: flex; flex-direction: column; gap: var(--s2); color: var(--ink); font-size: var(--t-body); }
+.words .rung { display: flex; gap: var(--s1); }
+.words .rung i { width: 16px; height: 4px; border-radius: 2px; background: var(--stone); }
+.words .rung i.on { background: var(--accent); }
 .root { margin-top: var(--s2); font-size: var(--t-ar-s); line-height: 1.8; }
 .small, .fine { font-size: var(--t-meta); color: var(--ink-2); line-height: 1.5; }
 .journal .modes { margin-top: 0; }
