@@ -102,3 +102,30 @@ export function stemOf(form: string): string {
   if (/^اَل/.test(w)) return w.slice(3).replace(/^(.[َُِ]?)ّ/, '$1');
   return w;
 }
+
+export type PastForms = {
+  he: string; they2: string; theyM: string; you: string; youPl: string; i: string; we: string;
+};
+
+/** Past tense of a sound triliteral Form I verb, from the 3rd-person masculine singular (ends in fatha). Masculine/common persons only. */
+export function pastForms(he: string): PastForms {
+  const w = he.normalize('NFC');
+  if (!w.endsWith(FATHA)) throw new Error(`not a 3ms past verb: ${he}`);
+  const base = w.slice(0, -1);
+  const SUKUN = 'ْ';
+  const closed = base + SUKUN;
+  return {
+    he: w, they2: base + FATHA + 'ا', theyM: base + DAMMA + 'وا',
+    you: closed + 'تَ', youPl: closed + 'تُمْ', i: closed + 'تُ', we: closed + 'نَا',
+  };
+}
+
+/** Round trip: any past form back to the 3ms lemma form. */
+export function pastStemOf(form: string): string {
+  const w = form.normalize('NFC');
+  const SUKUN = 'ْ';
+  for (const suf of [SUKUN + 'تَ', SUKUN + 'تُمْ', SUKUN + 'تُ', SUKUN + 'نَا']) if (w.endsWith(suf)) return w.slice(0, -suf.length) + FATHA;
+  if (w.endsWith(DAMMA + 'وا')) return w.slice(0, -3) + FATHA;
+  if (w.endsWith(FATHA + 'ا')) return w.slice(0, -2) + FATHA;
+  return w;
+}
