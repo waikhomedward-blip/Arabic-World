@@ -66,3 +66,18 @@ describe('past-tense verb forms', () => {
   });
   it('rejects a non-past lemma', () => expect(() => pastForms('اِذْهَبْ')).toThrow());
 });
+
+import { hollowPastForms, hollowPastStemOf } from '../app/src/core/agreement';
+describe('hollow past verbs', () => {
+  it('shortens the long ā before consonant endings', () => {
+    const f = hollowPastForms('أَرَادَ');
+    expect(f.you).toBe('أَرَدْتَ');
+    expect(f.we).toBe('أَرَدْنَا');
+    expect(f.theyM).toBe('أَرَادُوا');
+    expect(f.they2).toBe('أَرَادَا');
+  });
+  it('round-trips and rejects non-hollow input', () => {
+    expect(hollowPastStemOf('أَرَدْتُ', 'أَرَادَ')).toBe('أَرَادَ');
+    expect(() => hollowPastForms('ذَهَبَ')).toThrow();
+  });
+});

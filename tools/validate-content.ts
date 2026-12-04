@@ -28,7 +28,7 @@ if (artBad.length) process.exitCode = 1;
 
 // Paradigm round trip (issue #8): every generated form must map back to its lemma and pass the article check.
 import { readFileSync } from 'node:fs';
-import { nounForms, stemOf, pastForms, pastStemOf } from '../app/src/core/agreement';
+import { nounForms, stemOf, pastForms, pastStemOf, hollowPastForms, hollowPastStemOf } from '../app/src/core/agreement';
 import { tashkeelReport } from '../app/src/core/arabic';
 const paradigms = JSON.parse(readFileSync('content/paradigms.json', 'utf8')) as ({ id: string; label: string } & Record<string, string>)[];
 const parBad: string[] = [];
@@ -50,16 +50,17 @@ for (const b of parBad) console.log(' ✗', b);
 if (parBad.length) process.exitCode = 1;
 
 // Verb paradigm round trip (issue #8): past forms rebuilt by rule, vowelled, and mapped back to the lemma.
-const verbPar = JSON.parse(readFileSync('content/verb-paradigms.json', 'utf8')) as ({ id: string; label: string } & Record<string, string>)[];
+const verbPar = JSON.parse(readFileSync('content/verb-paradigms.json', 'utf8')) as ({ id: string; type: string; label: string } & Record<string, string>)[];
 const vBad: string[] = [];
 for (const p of verbPar) {
   const lem = content.lemmas.find((l) => l.id === p.id);
   if (!lem) { vBad.push(`${p.id}: unknown lemma`); continue; }
   if (p.label !== lem.label) vBad.push(`${p.id}: label differs from lemma`);
-  const fresh = pastForms(lem.ar) as Record<string, string>;
+  const hollow = p.type === 'hollow';
+  const fresh = (hollow ? hollowPastForms(lem.ar) : pastForms(lem.ar)) as Record<string, string>;
   for (const k of Object.keys(fresh)) {
     if (p[k] !== fresh[k]) vBad.push(`${p.id}.${k}: file differs from rule output (rerun tools/build-paradigms.ts)`);
-    if (pastStemOf(p[k]) !== lem.ar.normalize('NFC')) vBad.push(`${p.id}.${k}: does not round-trip to lemma`);
+    if ((hollow ? hollowPastStemOf(p[k], lem.ar) : pastStemOf(p[k])) !== lem.ar.normalize('NFC')) vBad.push(`${p.id}.${k}: does not round-trip to lemma`);
     if (tashkeelReport(p[k]).missing.length) vBad.push(`${p.id}.${k}: missing vowels`);
   }
 }

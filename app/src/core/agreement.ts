@@ -129,3 +129,24 @@ export function pastStemOf(form: string): string {
   if (w.endsWith(FATHA + 'ا')) return w.slice(0, -2) + FATHA;
   return w;
 }
+
+/** Past tense of a hollow verb whose 3ms form has a long ā before the last radical (e.g. أَرَادَ). The ā is shortened before consonant-initial endings. */
+export function hollowPastForms(he: string): PastForms {
+  const w = he.normalize('NFC');
+  const m = /^(.*[ء-ي]َ)ا([ء-ي])َ$/.exec(w);
+  if (!m) throw new Error(`not a hollow 3ms past verb: ${he}`);
+  const [, head, last] = m;
+  const long = head + 'ا' + last;
+  const short = head + last + 'ْ';
+  return {
+    he: w, they2: long + FATHA + 'ا', theyM: long + DAMMA + 'وا',
+    you: short + 'تَ', youPl: short + 'تُمْ', i: short + 'تُ', we: short + 'نَا',
+  };
+}
+
+/** Round trip for hollow verbs: any past form back to the 3ms lemma form (needs the lemma to restore the long ā). */
+export function hollowPastStemOf(form: string, lemma: string): string {
+  const w = form.normalize('NFC');
+  const f = hollowPastForms(lemma);
+  return Object.values(f).includes(w) ? lemma.normalize('NFC') : w;
+}
