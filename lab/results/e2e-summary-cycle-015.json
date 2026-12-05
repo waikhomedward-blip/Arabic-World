@@ -1,0 +1,1722 @@
+[
+ {
+  "scene": "d1-home",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 341,
+  "fps": 3,
+  "p95FrameMs": 333,
+  "throttled": {
+   "fps": 2,
+   "p95": 483
+  },
+  "stats": {
+   "calls": 37,
+   "triangles": 185202,
+   "textures": 17,
+   "geometries": 90
+  },
+  "problems": []
+ },
+ {
+  "scene": "d1-souq",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 424,
+  "fps": 4,
+  "p95FrameMs": 283,
+  "throttled": {
+   "fps": 3,
+   "p95": 367
+  },
+  "stats": {
+   "calls": 46,
+   "triangles": 104900,
+   "textures": 15,
+   "geometries": 75
+  },
+  "problems": []
+ },
+ {
+  "scene": "d10-cafe",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 456,
+  "fps": 3,
+  "p95FrameMs": 350,
+  "throttled": {
+   "fps": 2,
+   "p95": 450
+  },
+  "stats": {
+   "calls": 44,
+   "triangles": 155656,
+   "textures": 17,
+   "geometries": 93
+  },
+  "problems": []
+ },
+ {
+  "scene": "d10-home",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 446,
+  "fps": 3,
+  "p95FrameMs": 367,
+  "throttled": {
+   "fps": 2,
+   "p95": 483
+  },
+  "stats": {
+   "calls": 39,
+   "triangles": 211964,
+   "textures": 18,
+   "geometries": 99
+  },
+  "problems": []
+ },
+ {
+  "scene": "d2-cafe",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 462,
+  "fps": 3,
+  "p95FrameMs": 367,
+  "throttled": {
+   "fps": 2,
+   "p95": 433
+  },
+  "stats": {
+   "calls": 43,
+   "triangles": 155560,
+   "textures": 17,
+   "geometries": 92
+  },
+  "problems": []
+ },
+ {
+  "scene": "d2-square",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 439,
+  "fps": 4,
+  "p95FrameMs": 300,
+  "throttled": {
+   "fps": 3,
+   "p95": 367
+  },
+  "stats": {
+   "calls": 40,
+   "triangles": 99048,
+   "textures": 14,
+   "geometries": 67
+  },
+  "problems": []
+ },
+ {
+  "scene": "d3-home",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 455,
+  "fps": 3,
+  "p95FrameMs": 333,
+  "throttled": {
+   "fps": 2,
+   "p95": 433
+  },
+  "stats": {
+   "calls": 37,
+   "triangles": 185202,
+   "textures": 17,
+   "geometries": 90
+  },
+  "problems": []
+ },
+ {
+  "scene": "d3-souq",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 451,
+  "fps": 4,
+  "p95FrameMs": 300,
+  "throttled": {
+   "fps": 3,
+   "p95": 367
+  },
+  "stats": {
+   "calls": 48,
+   "triangles": 131662,
+   "textures": 16,
+   "geometries": 85
+  },
+  "problems": []
+ },
+ {
+  "scene": "d4-home",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 454,
+  "fps": 3,
+  "p95FrameMs": 333,
+  "throttled": {
+   "fps": 3,
+   "p95": 433
+  },
+  "stats": {
+   "calls": 36,
+   "triangles": 182026,
+   "textures": 17,
+   "geometries": 85
+  },
+  "problems": []
+ },
+ {
+  "scene": "d4-shop",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 359,
+  "fps": 3,
+  "p95FrameMs": 300,
+  "throttled": {
+   "fps": 3,
+   "p95": 400
+  },
+  "stats": {
+   "calls": 49,
+   "triangles": 129178,
+   "textures": 14,
+   "geometries": 85
+  },
+  "problems": []
+ },
+ {
+  "scene": "d5-souq",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 443,
+  "fps": 3,
+  "p95FrameMs": 317,
+  "throttled": {
+   "fps": 3,
+   "p95": 367
+  },
+  "stats": {
+   "calls": 46,
+   "triangles": 101726,
+   "textures": 16,
+   "geometries": 81
+  },
+  "problems": []
+ },
+ {
+  "scene": "d5-square",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 545,
+  "fps": 4,
+  "p95FrameMs": 317,
+  "throttled": {
+   "fps": 3,
+   "p95": 383
+  },
+  "stats": {
+   "calls": 40,
+   "triangles": 99048,
+   "textures": 14,
+   "geometries": 67
+  },
+  "problems": []
+ },
+ {
+  "scene": "d6-cafe",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 463,
+  "fps": 3,
+  "p95FrameMs": 333,
+  "throttled": {
+   "fps": 3,
+   "p95": 400
+  },
+  "stats": {
+   "calls": 41,
+   "triangles": 128798,
+   "textures": 16,
+   "geometries": 82
+  },
+  "problems": []
+ },
+ {
+  "scene": "d6-home",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 386,
+  "fps": 3,
+  "p95FrameMs": 350,
+  "throttled": {
+   "fps": 2,
+   "p95": 500
+  },
+  "stats": {
+   "calls": 36,
+   "triangles": 185106,
+   "textures": 17,
+   "geometries": 88
+  },
+  "problems": []
+ },
+ {
+  "scene": "d7-home",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 422,
+  "fps": 3,
+  "p95FrameMs": 350,
+  "throttled": {
+   "fps": 2,
+   "p95": 433
+  },
+  "stats": {
+   "calls": 36,
+   "triangles": 182026,
+   "textures": 17,
+   "geometries": 85
+  },
+  "problems": []
+ },
+ {
+  "scene": "d7-souq",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 444,
+  "fps": 4,
+  "p95FrameMs": 283,
+  "throttled": {
+   "fps": 3,
+   "p95": 367
+  },
+  "stats": {
+   "calls": 46,
+   "triangles": 104900,
+   "textures": 15,
+   "geometries": 75
+  },
+  "problems": []
+ },
+ {
+  "scene": "d8-cafe",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 338,
+  "fps": 3,
+  "p95FrameMs": 383,
+  "throttled": {
+   "fps": 3,
+   "p95": 433
+  },
+  "stats": {
+   "calls": 43,
+   "triangles": 155560,
+   "textures": 17,
+   "geometries": 92
+  },
+  "problems": []
+ },
+ {
+  "scene": "d8-souq",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 423,
+  "fps": 4,
+  "p95FrameMs": 283,
+  "throttled": {
+   "fps": 3,
+   "p95": 333
+  },
+  "stats": {
+   "calls": 46,
+   "triangles": 104900,
+   "textures": 15,
+   "geometries": 75
+  },
+  "problems": []
+ },
+ {
+  "scene": "d9-home",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 434,
+  "fps": 3,
+  "p95FrameMs": 350,
+  "throttled": {
+   "fps": 2,
+   "p95": 467
+  },
+  "stats": {
+   "calls": 37,
+   "triangles": 185202,
+   "textures": 17,
+   "geometries": 90
+  },
+  "problems": []
+ },
+ {
+  "scene": "d9-square",
+  "project": "android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 455,
+  "fps": 4,
+  "p95FrameMs": 283,
+  "throttled": {
+   "fps": 3,
+   "p95": 367
+  },
+  "stats": {
+   "calls": 40,
+   "triangles": 99048,
+   "textures": 14,
+   "geometries": 67
+  },
+  "problems": []
+ },
+ {
+  "scene": "d1-home",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 358,
+  "fps": 4,
+  "p95FrameMs": 300,
+  "throttled": {
+   "fps": 3,
+   "p95": 400
+  },
+  "stats": {
+   "calls": 38,
+   "triangles": 211962,
+   "textures": 17,
+   "geometries": 93
+  },
+  "problems": []
+ },
+ {
+  "scene": "d1-souq",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 437,
+  "fps": 4,
+  "p95FrameMs": 233,
+  "throttled": {
+   "fps": 4,
+   "p95": 300
+  },
+  "stats": {
+   "calls": 49,
+   "triangles": 134838,
+   "textures": 15,
+   "geometries": 78
+  },
+  "problems": []
+ },
+ {
+  "scene": "d10-cafe",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 442,
+  "fps": 4,
+  "p95FrameMs": 317,
+  "throttled": {
+   "fps": 3,
+   "p95": 383
+  },
+  "stats": {
+   "calls": 49,
+   "triangles": 209416,
+   "textures": 18,
+   "geometries": 97
+  },
+  "problems": []
+ },
+ {
+  "scene": "d10-home",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 402,
+  "fps": 3,
+  "p95FrameMs": 317,
+  "throttled": {
+   "fps": 2,
+   "p95": 433
+  },
+  "stats": {
+   "calls": 40,
+   "triangles": 238724,
+   "textures": 18,
+   "geometries": 102
+  },
+  "problems": []
+ },
+ {
+  "scene": "d2-cafe",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 449,
+  "fps": 4,
+  "p95FrameMs": 300,
+  "throttled": {
+   "fps": 3,
+   "p95": 367
+  },
+  "stats": {
+   "calls": 47,
+   "triangles": 182560,
+   "textures": 18,
+   "geometries": 96
+  },
+  "problems": []
+ },
+ {
+  "scene": "d2-square",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 404,
+  "fps": 5,
+  "p95FrameMs": 233,
+  "throttled": {
+   "fps": 4,
+   "p95": 317
+  },
+  "stats": {
+   "calls": 41,
+   "triangles": 99144,
+   "textures": 14,
+   "geometries": 71
+  },
+  "problems": []
+ },
+ {
+  "scene": "d3-home",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 391,
+  "fps": 4,
+  "p95FrameMs": 283,
+  "throttled": {
+   "fps": 3,
+   "p95": 400
+  },
+  "stats": {
+   "calls": 39,
+   "triangles": 211964,
+   "textures": 17,
+   "geometries": 93
+  },
+  "problems": []
+ },
+ {
+  "scene": "d3-souq",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 429,
+  "fps": 4,
+  "p95FrameMs": 250,
+  "throttled": {
+   "fps": 3,
+   "p95": 317
+  },
+  "stats": {
+   "calls": 52,
+   "triangles": 161696,
+   "textures": 16,
+   "geometries": 89
+  },
+  "problems": []
+ },
+ {
+  "scene": "d4-home",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 426,
+  "fps": 4,
+  "p95FrameMs": 300,
+  "throttled": {
+   "fps": 3,
+   "p95": 400
+  },
+  "stats": {
+   "calls": 38,
+   "triangles": 208788,
+   "textures": 17,
+   "geometries": 88
+  },
+  "problems": []
+ },
+ {
+  "scene": "d4-shop",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 413,
+  "fps": 4,
+  "p95FrameMs": 267,
+  "throttled": {
+   "fps": 3,
+   "p95": 317
+  },
+  "stats": {
+   "calls": 55,
+   "triangles": 159216,
+   "textures": 16,
+   "geometries": 94
+  },
+  "problems": []
+ },
+ {
+  "scene": "d5-souq",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 441,
+  "fps": 4,
+  "p95FrameMs": 250,
+  "throttled": {
+   "fps": 3,
+   "p95": 350
+  },
+  "stats": {
+   "calls": 51,
+   "triangles": 158520,
+   "textures": 16,
+   "geometries": 85
+  },
+  "problems": []
+ },
+ {
+  "scene": "d5-square",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 435,
+  "fps": 5,
+  "p95FrameMs": 233,
+  "throttled": {
+   "fps": 4,
+   "p95": 317
+  },
+  "stats": {
+   "calls": 41,
+   "triangles": 99144,
+   "textures": 14,
+   "geometries": 71
+  },
+  "problems": []
+ },
+ {
+  "scene": "d6-cafe",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 438,
+  "fps": 4,
+  "p95FrameMs": 300,
+  "throttled": {
+   "fps": 3,
+   "p95": 383
+  },
+  "stats": {
+   "calls": 45,
+   "triangles": 155798,
+   "textures": 17,
+   "geometries": 86
+  },
+  "problems": []
+ },
+ {
+  "scene": "d6-home",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 458,
+  "fps": 4,
+  "p95FrameMs": 300,
+  "throttled": {
+   "fps": 3,
+   "p95": 400
+  },
+  "stats": {
+   "calls": 38,
+   "triangles": 211868,
+   "textures": 17,
+   "geometries": 91
+  },
+  "problems": []
+ },
+ {
+  "scene": "d7-home",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 443,
+  "fps": 4,
+  "p95FrameMs": 300,
+  "throttled": {
+   "fps": 3,
+   "p95": 400
+  },
+  "stats": {
+   "calls": 38,
+   "triangles": 208788,
+   "textures": 17,
+   "geometries": 88
+  },
+  "problems": []
+ },
+ {
+  "scene": "d7-souq",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 407,
+  "fps": 5,
+  "p95FrameMs": 233,
+  "throttled": {
+   "fps": 4,
+   "p95": 300
+  },
+  "stats": {
+   "calls": 49,
+   "triangles": 134838,
+   "textures": 15,
+   "geometries": 79
+  },
+  "problems": []
+ },
+ {
+  "scene": "d8-cafe",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 460,
+  "fps": 4,
+  "p95FrameMs": 300,
+  "throttled": {
+   "fps": 3,
+   "p95": 367
+  },
+  "stats": {
+   "calls": 47,
+   "triangles": 182560,
+   "textures": 18,
+   "geometries": 96
+  },
+  "problems": []
+ },
+ {
+  "scene": "d8-souq",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 451,
+  "fps": 4,
+  "p95FrameMs": 250,
+  "throttled": {
+   "fps": 4,
+   "p95": 300
+  },
+  "stats": {
+   "calls": 50,
+   "triangles": 134934,
+   "textures": 15,
+   "geometries": 79
+  },
+  "problems": []
+ },
+ {
+  "scene": "d9-home",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 379,
+  "fps": 4,
+  "p95FrameMs": 300,
+  "throttled": {
+   "fps": 3,
+   "p95": 400
+  },
+  "stats": {
+   "calls": 39,
+   "triangles": 211964,
+   "textures": 17,
+   "geometries": 93
+  },
+  "problems": []
+ },
+ {
+  "scene": "d9-square",
+  "project": "budget-android-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "loadMs": 417,
+  "fps": 5,
+  "p95FrameMs": 233,
+  "throttled": {
+   "fps": 4,
+   "p95": 283
+  },
+  "stats": {
+   "calls": 41,
+   "triangles": 99144,
+   "textures": 14,
+   "geometries": 71
+  },
+  "problems": []
+ },
+ {
+  "scene": "d1-home",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 479,
+  "fps": 3,
+  "p95FrameMs": 337,
+  "throttled": null,
+  "stats": {
+   "calls": 34,
+   "triangles": 188426,
+   "textures": 17,
+   "geometries": 91
+  },
+  "problems": []
+ },
+ {
+  "scene": "d1-souq",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 516,
+  "fps": 3,
+  "p95FrameMs": 437,
+  "throttled": null,
+  "stats": {
+   "calls": 67,
+   "triangles": 245444,
+   "textures": 20,
+   "geometries": 113
+  },
+  "problems": []
+ },
+ {
+  "scene": "d10-cafe",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 507,
+  "fps": 4,
+  "p95FrameMs": 390,
+  "throttled": null,
+  "stats": {
+   "calls": 97,
+   "triangles": 297166,
+   "textures": 22,
+   "geometries": 164
+  },
+  "problems": []
+ },
+ {
+  "scene": "d10-home",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 623,
+  "fps": 3,
+  "p95FrameMs": 320,
+  "throttled": null,
+  "stats": {
+   "calls": 36,
+   "triangles": 215188,
+   "textures": 18,
+   "geometries": 100
+  },
+  "problems": []
+ },
+ {
+  "scene": "d2-cafe",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 520,
+  "fps": 3,
+  "p95FrameMs": 397,
+  "throttled": null,
+  "stats": {
+   "calls": 96,
+   "triangles": 297070,
+   "textures": 22,
+   "geometries": 163
+  },
+  "problems": []
+ },
+ {
+  "scene": "d2-square",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 574,
+  "fps": 3,
+  "p95FrameMs": 377,
+  "throttled": null,
+  "stats": {
+   "calls": 78,
+   "triangles": 189452,
+   "textures": 18,
+   "geometries": 112
+  },
+  "problems": []
+ },
+ {
+  "scene": "d3-home",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 623,
+  "fps": 3,
+  "p95FrameMs": 338,
+  "throttled": null,
+  "stats": {
+   "calls": 34,
+   "triangles": 188426,
+   "textures": 17,
+   "geometries": 91
+  },
+  "problems": []
+ },
+ {
+  "scene": "d3-souq",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 520,
+  "fps": 3,
+  "p95FrameMs": 403,
+  "throttled": null,
+  "stats": {
+   "calls": 70,
+   "triangles": 272218,
+   "textures": 21,
+   "geometries": 124
+  },
+  "problems": []
+ },
+ {
+  "scene": "d4-home",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 534,
+  "fps": 3,
+  "p95FrameMs": 359,
+  "throttled": null,
+  "stats": {
+   "calls": 33,
+   "triangles": 185250,
+   "textures": 17,
+   "geometries": 86
+  },
+  "problems": []
+ },
+ {
+  "scene": "d4-shop",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 613,
+  "fps": 3,
+  "p95FrameMs": 382,
+  "throttled": null,
+  "stats": {
+   "calls": 91,
+   "triangles": 213736,
+   "textures": 20,
+   "geometries": 127
+  },
+  "problems": []
+ },
+ {
+  "scene": "d5-souq",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 551,
+  "fps": 3,
+  "p95FrameMs": 355,
+  "throttled": null,
+  "stats": {
+   "calls": 69,
+   "triangles": 269042,
+   "textures": 21,
+   "geometries": 120
+  },
+  "problems": []
+ },
+ {
+  "scene": "d5-square",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 490,
+  "fps": 3,
+  "p95FrameMs": 393,
+  "throttled": null,
+  "stats": {
+   "calls": 77,
+   "triangles": 189440,
+   "textures": 18,
+   "geometries": 115
+  },
+  "problems": []
+ },
+ {
+  "scene": "d6-cafe",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 488,
+  "fps": 3,
+  "p95FrameMs": 434,
+  "throttled": null,
+  "stats": {
+   "calls": 94,
+   "triangles": 270308,
+   "textures": 21,
+   "geometries": 153
+  },
+  "problems": []
+ },
+ {
+  "scene": "d6-home",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 582,
+  "fps": 3,
+  "p95FrameMs": 335,
+  "throttled": null,
+  "stats": {
+   "calls": 33,
+   "triangles": 188330,
+   "textures": 17,
+   "geometries": 89
+  },
+  "problems": []
+ },
+ {
+  "scene": "d7-home",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 591,
+  "fps": 3,
+  "p95FrameMs": 369,
+  "throttled": null,
+  "stats": {
+   "calls": 33,
+   "triangles": 185250,
+   "textures": 17,
+   "geometries": 86
+  },
+  "problems": []
+ },
+ {
+  "scene": "d7-souq",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 488,
+  "fps": 3,
+  "p95FrameMs": 376,
+  "throttled": null,
+  "stats": {
+   "calls": 67,
+   "triangles": 245444,
+   "textures": 20,
+   "geometries": 113
+  },
+  "problems": []
+ },
+ {
+  "scene": "d8-cafe",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 544,
+  "fps": 3,
+  "p95FrameMs": 432,
+  "throttled": null,
+  "stats": {
+   "calls": 97,
+   "triangles": 296998,
+   "textures": 22,
+   "geometries": 165
+  },
+  "problems": []
+ },
+ {
+  "scene": "d8-souq",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 482,
+  "fps": 3,
+  "p95FrameMs": 352,
+  "throttled": null,
+  "stats": {
+   "calls": 67,
+   "triangles": 245444,
+   "textures": 20,
+   "geometries": 113
+  },
+  "problems": []
+ },
+ {
+  "scene": "d9-home",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 494,
+  "fps": 3,
+  "p95FrameMs": 353,
+  "throttled": null,
+  "stats": {
+   "calls": 34,
+   "triangles": 188426,
+   "textures": 17,
+   "geometries": 91
+  },
+  "problems": []
+ },
+ {
+  "scene": "d9-square",
+  "project": "ipad-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 480,
+  "fps": 3,
+  "p95FrameMs": 412,
+  "throttled": null,
+  "stats": {
+   "calls": 77,
+   "triangles": 189440,
+   "textures": 18,
+   "geometries": 117
+  },
+  "problems": []
+ },
+ {
+  "scene": "d1-home",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 521,
+  "fps": 9,
+  "p95FrameMs": 127,
+  "throttled": null,
+  "stats": {
+   "calls": 37,
+   "triangles": 188282,
+   "textures": 17,
+   "geometries": 93
+  },
+  "problems": []
+ },
+ {
+  "scene": "d1-souq",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 473,
+  "fps": 10,
+  "p95FrameMs": 112,
+  "throttled": null,
+  "stats": {
+   "calls": 52,
+   "triangles": 135032,
+   "textures": 14,
+   "geometries": 78
+  },
+  "problems": []
+ },
+ {
+  "scene": "d10-cafe",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 526,
+  "fps": 8,
+  "p95FrameMs": 149,
+  "throttled": null,
+  "stats": {
+   "calls": 54,
+   "triangles": 239452,
+   "textures": 18,
+   "geometries": 97
+  },
+  "problems": []
+ },
+ {
+  "scene": "d10-home",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 484,
+  "fps": 8,
+  "p95FrameMs": 143,
+  "throttled": null,
+  "stats": {
+   "calls": 39,
+   "triangles": 215044,
+   "textures": 18,
+   "geometries": 101
+  },
+  "problems": []
+ },
+ {
+  "scene": "d2-cafe",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 518,
+  "fps": 8,
+  "p95FrameMs": 157,
+  "throttled": null,
+  "stats": {
+   "calls": 53,
+   "triangles": 239356,
+   "textures": 18,
+   "geometries": 96
+  },
+  "problems": []
+ },
+ {
+  "scene": "d2-square",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 477,
+  "fps": 11,
+  "p95FrameMs": 106,
+  "throttled": null,
+  "stats": {
+   "calls": 40,
+   "triangles": 99048,
+   "textures": 14,
+   "geometries": 68
+  },
+  "problems": []
+ },
+ {
+  "scene": "d3-home",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 432,
+  "fps": 9,
+  "p95FrameMs": 126,
+  "throttled": null,
+  "stats": {
+   "calls": 37,
+   "triangles": 188282,
+   "textures": 17,
+   "geometries": 90
+  },
+  "problems": []
+ },
+ {
+  "scene": "d3-souq",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 492,
+  "fps": 9,
+  "p95FrameMs": 123,
+  "throttled": null,
+  "stats": {
+   "calls": 54,
+   "triangles": 161794,
+   "textures": 15,
+   "geometries": 88
+  },
+  "problems": []
+ },
+ {
+  "scene": "d4-home",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 479,
+  "fps": 9,
+  "p95FrameMs": 136,
+  "throttled": null,
+  "stats": {
+   "calls": 36,
+   "triangles": 185106,
+   "textures": 17,
+   "geometries": 85
+  },
+  "problems": []
+ },
+ {
+  "scene": "d4-shop",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 480,
+  "fps": 10,
+  "p95FrameMs": 114,
+  "throttled": null,
+  "stats": {
+   "calls": 54,
+   "triangles": 156040,
+   "textures": 16,
+   "geometries": 92
+  },
+  "problems": []
+ },
+ {
+  "scene": "d5-souq",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 530,
+  "fps": 10,
+  "p95FrameMs": 131,
+  "throttled": null,
+  "stats": {
+   "calls": 53,
+   "triangles": 158618,
+   "textures": 15,
+   "geometries": 84
+  },
+  "problems": []
+ },
+ {
+  "scene": "d5-square",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 471,
+  "fps": 11,
+  "p95FrameMs": 109,
+  "throttled": null,
+  "stats": {
+   "calls": 40,
+   "triangles": 99048,
+   "textures": 14,
+   "geometries": 68
+  },
+  "problems": []
+ },
+ {
+  "scene": "d6-cafe",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 406,
+  "fps": 9,
+  "p95FrameMs": 131,
+  "throttled": null,
+  "stats": {
+   "calls": 51,
+   "triangles": 212594,
+   "textures": 17,
+   "geometries": 86
+  },
+  "problems": []
+ },
+ {
+  "scene": "d6-home",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 466,
+  "fps": 8,
+  "p95FrameMs": 130,
+  "throttled": null,
+  "stats": {
+   "calls": 36,
+   "triangles": 188186,
+   "textures": 17,
+   "geometries": 88
+  },
+  "problems": []
+ },
+ {
+  "scene": "d7-home",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 427,
+  "fps": 8,
+  "p95FrameMs": 131,
+  "throttled": null,
+  "stats": {
+   "calls": 36,
+   "triangles": 185106,
+   "textures": 17,
+   "geometries": 85
+  },
+  "problems": []
+ },
+ {
+  "scene": "d7-souq",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 448,
+  "fps": 9,
+  "p95FrameMs": 116,
+  "throttled": null,
+  "stats": {
+   "calls": 51,
+   "triangles": 134936,
+   "textures": 14,
+   "geometries": 78
+  },
+  "problems": []
+ },
+ {
+  "scene": "d8-cafe",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 445,
+  "fps": 8,
+  "p95FrameMs": 153,
+  "throttled": null,
+  "stats": {
+   "calls": 53,
+   "triangles": 239356,
+   "textures": 18,
+   "geometries": 96
+  },
+  "problems": []
+ },
+ {
+  "scene": "d8-souq",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 427,
+  "fps": 10,
+  "p95FrameMs": 114,
+  "throttled": null,
+  "stats": {
+   "calls": 51,
+   "triangles": 134936,
+   "textures": 14,
+   "geometries": 77
+  },
+  "problems": []
+ },
+ {
+  "scene": "d9-home",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 500,
+  "fps": 8,
+  "p95FrameMs": 143,
+  "throttled": null,
+  "stats": {
+   "calls": 37,
+   "triangles": 188282,
+   "textures": 17,
+   "geometries": 90
+  },
+  "problems": []
+ },
+ {
+  "scene": "d9-square",
+  "project": "iphone-se-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 449,
+  "fps": 10,
+  "p95FrameMs": 113,
+  "throttled": null,
+  "stats": {
+   "calls": 40,
+   "triangles": 99048,
+   "textures": 14,
+   "geometries": 68
+  },
+  "problems": []
+ },
+ {
+  "scene": "d1-home",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 522,
+  "fps": 6,
+  "p95FrameMs": 193,
+  "throttled": null,
+  "stats": {
+   "calls": 37,
+   "triangles": 188282,
+   "textures": 17,
+   "geometries": 93
+  },
+  "problems": []
+ },
+ {
+  "scene": "d1-souq",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 543,
+  "fps": 7,
+  "p95FrameMs": 163,
+  "throttled": null,
+  "stats": {
+   "calls": 52,
+   "triangles": 135032,
+   "textures": 14,
+   "geometries": 79
+  },
+  "problems": []
+ },
+ {
+  "scene": "d10-cafe",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 512,
+  "fps": 5,
+  "p95FrameMs": 212,
+  "throttled": null,
+  "stats": {
+   "calls": 55,
+   "triangles": 239500,
+   "textures": 18,
+   "geometries": 98
+  },
+  "problems": []
+ },
+ {
+  "scene": "d10-home",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 497,
+  "fps": 6,
+  "p95FrameMs": 199,
+  "throttled": null,
+  "stats": {
+   "calls": 39,
+   "triangles": 215044,
+   "textures": 18,
+   "geometries": 102
+  },
+  "problems": []
+ },
+ {
+  "scene": "d2-cafe",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 596,
+  "fps": 6,
+  "p95FrameMs": 209,
+  "throttled": null,
+  "stats": {
+   "calls": 54,
+   "triangles": 239404,
+   "textures": 18,
+   "geometries": 97
+  },
+  "problems": []
+ },
+ {
+  "scene": "d2-square",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 536,
+  "fps": 5,
+  "p95FrameMs": 210,
+  "throttled": null,
+  "stats": {
+   "calls": 41,
+   "triangles": 99144,
+   "textures": 14,
+   "geometries": 69
+  },
+  "problems": []
+ },
+ {
+  "scene": "d3-home",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 477,
+  "fps": 4,
+  "p95FrameMs": 272,
+  "throttled": null,
+  "stats": {
+   "calls": 37,
+   "triangles": 188282,
+   "textures": 17,
+   "geometries": 93
+  },
+  "problems": []
+ },
+ {
+  "scene": "d3-souq",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 523,
+  "fps": 5,
+  "p95FrameMs": 274,
+  "throttled": null,
+  "stats": {
+   "calls": 54,
+   "triangles": 161794,
+   "textures": 15,
+   "geometries": 89
+  },
+  "problems": []
+ },
+ {
+  "scene": "d4-home",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 581,
+  "fps": 6,
+  "p95FrameMs": 221,
+  "throttled": null,
+  "stats": {
+   "calls": 36,
+   "triangles": 185106,
+   "textures": 17,
+   "geometries": 88
+  },
+  "problems": []
+ },
+ {
+  "scene": "d4-shop",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 584,
+  "fps": 7,
+  "p95FrameMs": 171,
+  "throttled": null,
+  "stats": {
+   "calls": 57,
+   "triangles": 159240,
+   "textures": 16,
+   "geometries": 88
+  },
+  "problems": []
+ },
+ {
+  "scene": "d5-souq",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 557,
+  "fps": 7,
+  "p95FrameMs": 183,
+  "throttled": null,
+  "stats": {
+   "calls": 52,
+   "triangles": 158522,
+   "textures": 15,
+   "geometries": 85
+  },
+  "problems": []
+ },
+ {
+  "scene": "d5-square",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 456,
+  "fps": 7,
+  "p95FrameMs": 147,
+  "throttled": null,
+  "stats": {
+   "calls": 41,
+   "triangles": 99144,
+   "textures": 14,
+   "geometries": 67
+  },
+  "problems": []
+ },
+ {
+  "scene": "d6-cafe",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 470,
+  "fps": 6,
+  "p95FrameMs": 203,
+  "throttled": null,
+  "stats": {
+   "calls": 52,
+   "triangles": 212642,
+   "textures": 17,
+   "geometries": 87
+  },
+  "problems": []
+ },
+ {
+  "scene": "d6-home",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 486,
+  "fps": 6,
+  "p95FrameMs": 182,
+  "throttled": null,
+  "stats": {
+   "calls": 36,
+   "triangles": 188186,
+   "textures": 17,
+   "geometries": 72
+  },
+  "problems": []
+ },
+ {
+  "scene": "d7-home",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 473,
+  "fps": 6,
+  "p95FrameMs": 184,
+  "throttled": null,
+  "stats": {
+   "calls": 36,
+   "triangles": 185106,
+   "textures": 17,
+   "geometries": 88
+  },
+  "problems": []
+ },
+ {
+  "scene": "d7-souq",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 497,
+  "fps": 7,
+  "p95FrameMs": 162,
+  "throttled": null,
+  "stats": {
+   "calls": 51,
+   "triangles": 134936,
+   "textures": 14,
+   "geometries": 79
+  },
+  "problems": []
+ },
+ {
+  "scene": "d8-cafe",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 537,
+  "fps": 6,
+  "p95FrameMs": 188,
+  "throttled": null,
+  "stats": {
+   "calls": 54,
+   "triangles": 239404,
+   "textures": 18,
+   "geometries": 97
+  },
+  "problems": []
+ },
+ {
+  "scene": "d8-souq",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 454,
+  "fps": 7,
+  "p95FrameMs": 168,
+  "throttled": null,
+  "stats": {
+   "calls": 51,
+   "triangles": 134936,
+   "textures": 14,
+   "geometries": 79
+  },
+  "problems": []
+ },
+ {
+  "scene": "d9-home",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 552,
+  "fps": 6,
+  "p95FrameMs": 176,
+  "throttled": null,
+  "stats": {
+   "calls": 37,
+   "triangles": 188282,
+   "textures": 17,
+   "geometries": 93
+  },
+  "problems": []
+ },
+ {
+  "scene": "d9-square",
+  "project": "iphone-webkit",
+  "renderer": "Apple GPU",
+  "loadMs": 499,
+  "fps": 7,
+  "p95FrameMs": 195,
+  "throttled": null,
+  "stats": {
+   "calls": 41,
+   "triangles": 99144,
+   "textures": 14,
+   "geometries": 71
+  },
+  "problems": []
+ }
+]
