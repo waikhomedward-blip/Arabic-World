@@ -1,6 +1,6 @@
 // Builds content/paradigms.json from lemmas by rule (issue #8). Usage: tsx tools/build-paradigms.ts
 import { readFileSync, writeFileSync } from 'node:fs';
-import { nounForms, pastForms, hollowPastForms } from '../app/src/core/agreement';
+import { nounForms, pastForms, hollowPastForms, nounAdjective } from '../app/src/core/agreement';
 const lemmas = JSON.parse(readFileSync('content/lemmas.json', 'utf8')) as { id: string; ar: string; label: string }[];
 // Regular triptote singular nouns only (listed explicitly; others need their own rules).
 const NOUNS = ['bayt','maa','tuffaha','qahwa','kitab','katib','sadiq','sabah','nur','yawm','khubz','shay','sukkar','suq','dirham','qalam','ilm','muallim','lugha','sama','shams','hawa','tair','sahaba','saha','salam','salama'];
@@ -20,3 +20,15 @@ const verbs = VERBS.map(([id, type]) => {
 });
 writeFileSync('content/verb-paradigms.json', JSON.stringify(verbs, null, 1) + '\n');
 console.log(`paradigms: ${verbs.length} verbs`);
+// Noun + adjective phrases (agreement in gender, definiteness, case). [noun id, noun gender, adjective id]
+const PHRASES: [string, 'm' | 'f', string][] = [['bayt', 'm', 'kabir'], ['bayt', 'm', 'saghir'], ['tuffaha', 'f', 'jamil'], ['qahwa', 'f', 'kabir'], ['suq', 'm', 'jamil'], ['sabah', 'm', 'jamil']];
+const phrases = PHRASES.map(([n, g, a]) => {
+  const ln = lemmas.find((x) => x.id === n), la = lemmas.find((x) => x.id === a);
+  if (!ln || !la) throw new Error(`unknown lemma in phrase ${n} ${a}`);
+  const label = ln.label === 'universal' && la.label === 'universal' ? 'universal' : ln.label !== 'universal' ? ln.label : la.label;
+  const f: Record<string, string> = {};
+  for (const d of [false, true]) for (const c of ['nom', 'acc', 'gen'] as const) f[c + (d ? 'Def' : 'Indef')] = nounAdjective(ln.ar, g, la.ar, d, c);
+  return { noun: n, gender: g, adj: a, label, ...f };
+});
+writeFileSync('content/phrase-paradigms.json', JSON.stringify(phrases, null, 1) + '\n');
+console.log(`paradigms: ${phrases.length} noun+adjective phrases`);

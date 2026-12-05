@@ -28,7 +28,7 @@ if (artBad.length) process.exitCode = 1;
 
 // Paradigm round trip (issue #8): every generated form must map back to its lemma and pass the article check.
 import { readFileSync } from 'node:fs';
-import { nounForms, stemOf, pastForms, pastStemOf, hollowPastForms, hollowPastStemOf } from '../app/src/core/agreement';
+import { nounForms, stemOf, pastForms, pastStemOf, hollowPastForms, hollowPastStemOf, nounAdjective } from '../app/src/core/agreement';
 import { tashkeelReport } from '../app/src/core/arabic';
 const paradigms = JSON.parse(readFileSync('content/paradigms.json', 'utf8')) as ({ id: string; label: string } & Record<string, string>)[];
 const parBad: string[] = [];
@@ -67,3 +67,21 @@ for (const p of verbPar) {
 console.log(`Verb paradigm round trip: ${vBad.length === 0 ? 'pass' : 'FAIL'} (${verbPar.length} verbs × 7 forms)`);
 for (const b of vBad) console.log(' ✗', b);
 if (vBad.length) process.exitCode = 1;
+
+// Noun + adjective agreement (issue #8): phrases rebuilt by rule, vowelled, article-checked, labels not understated.
+const phr = JSON.parse(readFileSync('content/phrase-paradigms.json', 'utf8')) as ({ noun: string; gender: 'm' | 'f'; adj: string; label: string } & Record<string, string>)[];
+const pBad: string[] = [];
+for (const p of phr) {
+  const ln = content.lemmas.find((l) => l.id === p.noun), la = content.lemmas.find((l) => l.id === p.adj);
+  if (!ln || !la) { pBad.push(`${p.noun} ${p.adj}: unknown lemma`); continue; }
+  if (ln.label !== 'universal' && p.label === 'universal') pBad.push(`${p.noun} ${p.adj}: label understated`);
+  for (const d of [false, true]) for (const c of ['nom', 'acc', 'gen'] as const) {
+    const k = c + (d ? 'Def' : 'Indef');
+    if (p[k] !== nounAdjective(ln.ar, p.gender, la.ar, d, c)) pBad.push(`${p.noun} ${p.adj}.${k}: file differs from rule output`);
+    if (tashkeelReport(p[k]).missing.length) pBad.push(`${p.noun} ${p.adj}.${k}: missing vowels`);
+    for (const w of p[k].split(' ')) { const pr = articleProblem(w); if (pr) pBad.push(`${p.noun} ${p.adj}.${k}: ${pr}`); }
+  }
+}
+console.log(`Noun+adjective agreement: ${pBad.length === 0 ? 'pass' : 'FAIL'} (${phr.length} phrases × 6 forms)`);
+for (const b of pBad) console.log(' ✗', b);
+if (pBad.length) process.exitCode = 1;
