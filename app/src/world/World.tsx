@@ -16,6 +16,7 @@ installGrade();
 import { clothTexture, contactTexture, latticeTexture, pavingTexture, plasterTexture, stoneTexture, teakTexture } from './textures';
 
 import { PLACES } from './places';
+import { gazeShift, listenerNod, speakerBeat } from './gesture';
 import { lanePath, walkersAllowed, zAt, X0, X1 } from './walkPath';
 export { PLACES };
 
@@ -91,7 +92,7 @@ function clampBubble(obj: THREE.Object3D, cam: THREE.Camera, size: { width: numb
   return [Math.min(size.width - half - 8, Math.max(half + 8, x)), Math.min(floor, Math.max(Math.min(96, floor), y))];
 }
 
-const MAN_URL = '/models/man-mpfb.glb?v=2'; // realistic cast: tools/blender (MPFB2 body, draped thobe, retargeted clips)
+const MAN_URL = '/models/man-mpfb.glb?v=3'; // realistic cast: tools/blender (MPFB2 body, draped thobe, retargeted clips)
 let dressedCache: Dressed | null = null;
 
 /** A real body (skeleton, hands, loose thobe, plain rounded head) with everyday animation. */
@@ -106,7 +107,7 @@ function turnBone(b: THREE.Object3D, angle: number, axis: THREE.Vector3 = UP) {
 const FWD = new THREE.Vector3(), SIDE = new THREE.Vector3(), rootQ = new THREE.Quaternion();
 const CARRY_SIGN = -1;
 
-function Human({ c, speaking, task, phase, turnTo }: { c: Char; speaking: boolean; task?: Task; phase: number; turnTo?: number | null }) {
+function Human({ c, speaking, listening = false, task, phase, turnTo }: { c: Char; speaking: boolean; listening?: boolean; task?: Task; phase: number; turnTo?: number | null }) {
   const gltf = useGLTF(MAN_URL);
   const rig = useMemo(() => {
     if (!dressedCache) {
@@ -146,17 +147,40 @@ function Human({ c, speaking, task, phase, turnTo }: { c: Char; speaking: boolea
   // shared 30/30/40, never more than 60°, and settle without a snap (euphoria lesson; videos Edward shared, 19 Nov).
   const bones = useMemo(() => ['spine_03', 'neck_01', 'Head'].map((n) => rig.scene.getObjectByName(n)), [rig]);
   const [pelvisB, spine1, spine2] = useMemo(() => ['pelvis', 'spine_01', 'spine_02'].map((n) => rig.scene.getObjectByName(n)), [rig]);
-  const armsB = useMemo(() => ['upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r'].map((n) => rig.scene.getObjectByName(n)), [rig]);
+  const armsB = useMemo(() => ['upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r', 'hand_l', 'hand_r'].map((n) => rig.scene.getObjectByName(n)), [rig]);
   const turn = useRef({ a: 0, v: 0 });
   useFrame(({ clock }, dt0) => {
     const dt = Math.min(dt0, 0.05);
     rig.mixer.update(dt);
     WIND.time.value = clock.getElapsedTime();
-    const want = THREE.MathUtils.clamp(turnTo ?? 0, -1.05, 1.05), k = 18, damp = 2 * Math.sqrt(k), s = turn.current;
+    // the eyes of the body: gaze drifts to a new point every few seconds (less while listening, it stays on the speaker)
+    const tg = clock.getElapsedTime() + phase * 7, still = task === 'walk' || task === 'stroll' || task === 'sweep' || task === 'kneel';
+    const gaze = still ? 0 : gazeShift(tg, phase, listening ? 0.08 : speaking ? 0.14 : 0.3);
+    const want = THREE.MathUtils.clamp((turnTo ?? 0) + gaze, -1.05, 1.05), k = 18, damp = 2 * Math.sqrt(k), s = turn.current;
     s.v += (k * (want - s.a) - damp * s.v) * dt; s.a += s.v * dt;
     if (Math.abs(s.a) > 1e-4) bones.forEach((b, i) => b && turnBone(b, s.a * [0.3, 0.3, 0.4][i]));
     // Life on top of the clip: slow breathing in the chest (faster while talking) and an unhurried weight shift
     // from one foot to the other, the hips and spine counter-leaning so the head stays steady. Nobody stands like a statue.
+    rig.scene.getWorldQuaternion(rootQ);
+    FWD.set(0, 0, 1).applyQuaternion(rootQ); SIDE.set(1, 0, 0).applyQuaternion(rootQ);
+    {
+      const t = tg;
+      // conversation: the speaker strokes small beats with one hand (sometimes both) and nods on them;
+      // a listener nods slowly now and then (gesture.ts; sources in docs/SOURCES.md)
+      const head = bones[2], chest = bones[0];
+      if (speaking) {
+        const b = speakerBeat(t, phase);
+        [b.left, b.right].forEach((w, i) => {
+          if (w <= 0) return;
+          const up = armsB[i], fore = armsB[2 + i], hand = armsB[4 + i];
+          if (up) turnBone(up, 0.07 * w, SIDE);
+          if (fore) turnBone(fore, 0.32 * w, SIDE);
+          if (hand) turnBone(hand, -0.18 * w, SIDE);
+        });
+        if (head) turnBone(head, 0.06 * b.nod, SIDE);
+        if (chest) turnBone(chest, 0.02 * b.nod, SIDE);
+      } else if (listening && head) turnBone(head, 0.075 * listenerNod(t, phase), SIDE);
+    }
     if (task !== 'sit' && task !== 'kneel' && task !== 'walk' && task !== 'stroll') {
       const t = clock.getElapsedTime() + phase * 7;
       rig.scene.getWorldQuaternion(rootQ);
@@ -205,7 +229,7 @@ function Walker({ c, target }: { c: (typeof WALKERS)[number]; target: [number, n
   );
 }
 
-function Person({ c, at, speaking, active, onTap, task, facing = Math.PI / 10, bubble, lookAt }: { c: Char; at: [number, number, number]; speaking: boolean; active: boolean; onTap?: () => void; task?: Task; facing?: number; bubble?: ReactNode; lookAt?: [number, number] | null }) {
+function Person({ c, at, speaking, listening = false, active, onTap, task, facing = Math.PI / 10, bubble, lookAt }: { c: Char; at: [number, number, number]; speaking: boolean; listening?: boolean; active: boolean; onTap?: () => void; task?: Task; facing?: number; bubble?: ReactNode; lookAt?: [number, number] | null }) {
   const turnTo = lookAt ? Math.atan2(Math.sin(Math.atan2(lookAt[0] - at[0], lookAt[1] - at[2]) - facing), Math.cos(Math.atan2(lookAt[0] - at[0], lookAt[1] - at[2]) - facing)) : null;
   const head = useRef<THREE.Group>(null);
   const body = useRef<THREE.Group>(null);
@@ -238,7 +262,7 @@ function Person({ c, at, speaking, active, onTap, task, facing = Math.PI / 10, b
       )}
       {task === 'sit' && <mesh position={[0, 0.22, -0.05]} castShadow receiveShadow><boxGeometry args={[1.3, 0.44, 0.5]} /><meshStandardMaterial map={shared().stone} color="#e0d2bb" roughness={0.95} /></mesh>}
       <Suspense fallback={<group ref={body} position={[0, y, 0]}>{rest.map((p) => <Shape key={p.name} p={p} />)}<group ref={head}>{top.map((p) => <Shape key={p.name} p={p} />)}</group></group>}>
-        <Human c={c} speaking={speaking} task={task} phase={phase} turnTo={turnTo} />
+        <Human c={c} speaking={speaking} listening={listening} task={task} phase={phase} turnTo={turnTo} />
       </Suspense>
       <group position={[0, y, 0]}>
         {task === 'carry' && <mesh position={[0, c.height * 0.62, 0.25]} castShadow><boxGeometry args={[0.5, 0.32, 0.4]} /><meshStandardMaterial map={shared().teak} color="#c9a57a" roughness={0.8} /></mesh>}
@@ -547,7 +571,7 @@ export function World({ place, people, speaker, onTapPerson, activeId, clock = '
         const sp = people.find((q) => q.c.id === speaker);
         const traveller: [number, number] = [target[0] + 4.4, target[2] + 5.2]; // where the camera (the player) stands
         const look: [number, number] | null = speaker === p.c.id ? traveller : sp ? [sp.at[0], sp.at[2]] : traveller;
-        return <Person key={p.c.id} c={p.c} at={p.at} speaking={speaker === p.c.id} active={activeId === p.c.id} onTap={() => onTapPerson(p.c.id)} facing={Math.PI / 5} bubble={bubble?.for === p.c.id ? bubble.node : undefined} lookAt={look} />;
+        return <Person key={p.c.id} c={p.c} at={p.at} speaking={speaker === p.c.id} listening={!!sp && speaker !== p.c.id} active={activeId === p.c.id} onTap={() => onTapPerson(p.c.id)} facing={Math.PI / 5} bubble={bubble?.for === p.c.id ? bubble.node : undefined} lookAt={look} />;
       })}
       <CameraRig target={target} />
       {LAB && <LabProbe />}

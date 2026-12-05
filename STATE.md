@@ -29,8 +29,8 @@
   - Thobe hem: ≥ 2 cm above the ankle (Suite R `thobe-above-ankle-*`).
 - **Movement:** passers-by walk the lane at home, the souq and the café, at the clip's measured speed. The path planner is `app/src/world/walkPath.ts`.
 - **Next:**
-  - ship the band collar (built, waiting for the lab run);
-  - give speakers' talking gestures more variety, and add listener nods;
+  - done 5 Dec: band collar shipped; speakers make beat gestures and nod, listeners nod, everyone's gaze drifts (`gesture.ts`);
+  - next for movement: idle variety (fidget, hands clasped), cloth lag in the walk;
   - make the glb smaller;
   - measure frame rate on a real GPU;
   - improve headwear and environment realism.

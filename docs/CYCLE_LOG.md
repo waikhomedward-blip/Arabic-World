@@ -126,3 +126,13 @@
     - the glb is 1.78 MB;
     - no walkers at the square or the shop;
     - frame rate not yet measured on a real GPU with the new body.
+
+## RC-5 (5 Dec) — collar shipped, conversation body language
+- Lab cycles 13–14: all 5 devices, 100/100 scenes played and visible, Suite R 100%, score 95. Six Android scenes first timed out at 90 s under software rendering (3 fps); re-run alone at 240 s, all passed.
+- Shipped the band collar (man-mpfb.glb v=3; hem 9.4 cm above the floor, ankle 7.4 cm; head crease 19.3°).
+- New `app/src/world/gesture.ts` (+ tests):
+  - speaker beat gestures: uneven timing, mostly the right hand, a swift stroke then a settle, with a small nod;
+  - listener slow double nods (1.25 Hz, below 1.5 Hz per Falk 2023);
+  - gaze drift every few seconds.
+- Mistake caught by eye: the first sign sent the beat hand behind the back. Flipped and re-checked in the motion harness.
+- Not verified: a real phone GPU (cloud renders in software).
