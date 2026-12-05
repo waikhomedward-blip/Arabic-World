@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { defineNoun, numeralGender, pluralAdjectiveGender, SUN_LETTERS, pausal, pastForms, pastStemOf } from '../app/src/core/agreement';
+import { defineNoun, numeralGender, pluralAdjectiveGender, SUN_LETTERS, pausal, pastForms, pastStemOf, nounAdjective, adjectiveForms } from '../app/src/core/agreement';
 
 describe('Arabic agreement engine', () => {
   it('has 14 sun letters', () => expect(SUN_LETTERS.size).toBe(14));
@@ -80,4 +80,11 @@ describe('hollow past verbs', () => {
     expect(hollowPastStemOf('أَرَدْتُ', 'أَرَادَ')).toBe('أَرَادَ');
     expect(() => hollowPastForms('ذَهَبَ')).toThrow();
   });
+});
+
+describe('noun + adjective agreement', () => {
+  it('masculine definite nominative', () => expect(nounAdjective('بَيْتٌ', 'm', 'كَبِيرٌ', true)).toBe('اَلْبَيْتُ اَلْكَبِيرُ'));
+  it('feminine indefinite accusative', () => expect(nounAdjective('تُفَّاحَةٌ', 'f', 'جَمِيلٌ', false, 'acc')).toBe('تُفَّاحَةً جَمِيلَةً'));
+  it('feminine definite genitive, sun letter', () => expect(nounAdjective('قَهْوَةٌ', 'f', 'صَغِيرٌ', true, 'gen')).toBe('اَلْقَهْوَةِ اَلصَّغِيرَةِ'));
+  it('rejects non-nominative-indefinite input', () => expect(() => adjectiveForms('كَبِير', 'm')).toThrow());
 });

@@ -150,3 +150,20 @@ export function hollowPastStemOf(form: string, lemma: string): string {
   const f = hollowPastForms(lemma);
   return Object.values(f).includes(w) ? lemma.normalize('NFC') : w;
 }
+
+// ---- Adjective agreement (issue #8, sixth slice) ----
+export type Case = 'nom' | 'acc' | 'gen';
+
+/** Feminine (grammatical) form of a regular adjective given as masculine nominative indefinite: stem + ـَةٌ. */
+export function adjectiveForms(adjNomIndef: string, gender: Gender): NounForms {
+  const w = adjNomIndef.normalize('NFC');
+  if (!w.endsWith(DAMMATAN)) throw new Error(`not a regular nominative-indefinite adjective: ${adjNomIndef}`);
+  return nounForms(gender === 'm' ? w : w.slice(0, -1) + FATHA + 'ةٌ');
+}
+
+/** Noun + adjective phrase: the adjective copies the noun's gender, definiteness and case. */
+export function nounAdjective(nounNomIndef: string, nounGender: Gender, adjNomIndef: string, definite: boolean, kase: Case = 'nom'): string {
+  const n = nounForms(nounNomIndef), a = adjectiveForms(adjNomIndef, nounGender);
+  const key = (kase + (definite ? 'Def' : 'Indef')) as keyof NounForms;
+  return `${n[key]} ${a[key]}`;
+}
