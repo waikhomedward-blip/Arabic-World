@@ -22,6 +22,19 @@
 ## Visual revisions (branch `wip/visual-rebuild`, 19 Nov)
 - REV-019 to REV-100 done in the cloud: judge score 1.22 → 0.39. Summary: `docs/visual-revisions/SUMMARY.md`; full log: `docs/visual-revisions/README.md`.
 
+## Realistic cast (branch `wip/visual-rebuild`, 5 Dec)
+- **Body:** MakeHuman MPFB2 man (CC0), built headless in Blender (`tools/blender/build_people.py`), with the 10 Quaternius clips retargeted onto him (`retarget.py`). The game loads `app/public/models/man-mpfb.glb`.
+- **Hard rules on the body:**
+  - Head: a clean egg cap, measured. Suite R `no-face:head-geometry` requires the sharpest head crease ≤ 22°; it is 19°.
+  - Thobe hem: ≥ 2 cm above the ankle (Suite R `thobe-above-ankle-*`).
+- **Movement:** passers-by walk the lane at home, the souq and the café, at the clip's measured speed. The path planner is `app/src/world/walkPath.ts`.
+- **Next:**
+  - ship the band collar (built, waiting for the lab run);
+  - give speakers' talking gestures more variety, and add listener nods;
+  - make the glb smaller;
+  - measure frame rate on a real GPU;
+  - improve headwear and environment realism.
+
 ## Automatic rounds (from 2 Dec)
 - Scheduled cloud rounds of design thinking (understand → define → ideate → prototype → test → iterate), 20 rounds at most, on branch `auto/design-cycles`. Playbook: `docs/AUTO_CYCLE.md`. Reports: `docs/auto-cycle/REPORT.md`. Edward's notes go in `docs/auto-cycle/EDWARD.md`.
 

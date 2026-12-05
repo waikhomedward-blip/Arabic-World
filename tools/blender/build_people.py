@@ -251,7 +251,11 @@ def make_thobe(name, body, rig, hip, hem_z):
     cw = [max(a, b) for a, b in zip(width(chest), width(chest - 0.06))]
     armpit = min(arms['l'][0].z, arms['r'][0].z) - 0.07
     SEG = 48; rings = []; SLEEVE.clear(); SLEEVE_ORDER.clear()
-    z = neck + 0.015; top = z; run = None
+    # band collar: a short upright band close round the neck (thobes have no roll or cowl)
+    nk = [v.co for v in body.data.vertices if abs(v.co.z - (neck + 0.03)) < 0.012 and abs(v.co.x - cx) < 0.09]
+    nwx = max(abs(p.x - cx) for p in nk); nwy = max(abs(p.y - cy) for p in nk)
+    band = [nwx + 0.013, nwx + 0.013, nwy + 0.013, nwy + 0.013]
+    z = neck + 0.04; top = neck; run = None
     while z > hem_z - 1e-6:
         w = width(z)
         if z < chest: w = [max(a, c * 0.97) for a, c in zip(w, cw)]           # hangs straight below the chest
@@ -262,9 +266,11 @@ def make_thobe(name, body, rig, hip, hem_z):
         ease = 0.012 if z > shoulder else 0.035
         if z > armpit:                                                         # above the armpit the sleeve takes over:
             w = [min(a, cw[j] * 1.02) if j < 2 else a for j, a in enumerate(w)]  # no square shoulder shelf
-        if z > shoulder:                                                       # collar to shoulder: follow the slope
-            w = [min(a, 0.075 + (top - z) * 2.2) for a in w]
-        rings.append((z, [a + ease for a in w])); z -= 0.02
+        if z >= neck - 1e-6:
+            rings.append((z, list(band))); z -= 0.01; continue
+        if z > shoulder:                                                       # collar seam to shoulder: follow the slope
+            w = [min(a, b - ease + (top - z) * 2.4) for a, b in zip(w, band)]
+        rings.append((z, [a + ease for a in w])); z -= 0.02 if z < shoulder else 0.01
     rings[-1] = (hem_z, rings[-1][1])
     bm = bmesh.new(); grid = []
     for z, (l, r, fr, bk) in rings:
