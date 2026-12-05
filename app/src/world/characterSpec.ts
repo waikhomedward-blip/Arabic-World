@@ -57,9 +57,9 @@ export function characterParts(c: Character): Part[] {
 }
 
 /** Background men at work (art bible: life in the background). Same faceless, modest parts as the cast. */
-export type Task = 'sweep' | 'carry' | 'sit' | 'stand' | 'chat' | 'kneel' | 'tend';
+export type Task = 'sweep' | 'carry' | 'sit' | 'stand' | 'chat' | 'kneel' | 'tend' | 'walk' | 'stroll';
 export const EXTRAS: (Character & { at: [number, number, number]; task: Task; facing?: number })[] = [
-  { id: 'extra-1', nameAr: '', nameEn: '', role: 'shopkeeper sweeping', gender: 'male', age: 'adult', face: 'none', voice: '', register: 'white', garments: ['thobe', 'kufi'], colour: '#e9e4da', height: 1.72, build: 1.0, at: [-8.2, 0, -0.6], task: 'sweep' },
+  { id: 'extra-1', nameAr: '', nameEn: '', role: 'shopkeeper sweeping', gender: 'male', age: 'adult', face: 'none', voice: '', register: 'white', garments: ['thobe', 'kufi'], colour: '#e9e4da', height: 1.72, build: 1.0, at: [-2.2, 0, -0.45], task: 'sweep' },
   { id: 'extra-2', nameAr: '', nameEn: '', role: 'porter carrying a crate', gender: 'male', age: 'adult', face: 'none', voice: '', register: 'white', garments: ['thobe', 'ghutra'], colour: '#d8d2c4', height: 1.76, build: 1.05, at: [1.6, 0, 3.6], task: 'carry' },
   { id: 'extra-3', nameAr: '', nameEn: '', role: 'old man sitting by a door', gender: 'male', age: 'older adult', face: 'none', voice: '', register: 'white', garments: ['thobe', 'ghutra'], colour: '#cfc6b4', height: 1.66, build: 1.1, at: [12.4, 0, -0.9], task: 'sit' },
   { id: 'extra-4', nameAr: '', nameEn: '', role: 'customer at the café', gender: 'male', age: 'young adult', face: 'none', voice: '', register: 'white', garments: ['loose_shirt_long_sleeve', 'loose_trousers', 'kufi'], colour: '#7d8a74', height: 1.74, build: 0.95, at: [19.8, 0, -0.4], task: 'stand' },
@@ -70,4 +70,11 @@ export const EXTRAS: (Character & { at: [number, number, number]; task: Task; fa
   { id: 'extra-9', nameAr: '', nameEn: '', role: 'man fixing a door', gender: 'male', age: 'adult', face: 'none', voice: '', register: 'white', garments: ['thobe', 'kufi'], colour: '#e2ddd2', height: 1.74, build: 1.0, at: [2.6, 0, -0.9], task: 'kneel', facing: Math.PI },
   { id: 'extra-10', nameAr: '', nameEn: '', role: 'shopkeeper arranging pots', gender: 'male', age: 'older adult', face: 'none', voice: '', register: 'white', garments: ['thobe', 'kufi'], colour: '#d5cdbd', height: 1.68, build: 1.1, at: [21.4, 0, -0.5], task: 'tend', facing: Math.PI * 0.9 },
   { id: 'extra-11', nameAr: '', nameEn: '', role: 'man waiting with a sack', gender: 'male', age: 'young adult', face: 'none', voice: '', register: 'white', garments: ['loose_shirt_long_sleeve', 'loose_trousers', 'kufi'], colour: '#6f7f8c', height: 1.78, build: 0.95, at: [13.2, 0, 0.2], task: 'stand', facing: Math.PI / 3 },
+];
+
+/** Passers-by (movement cycles, Dec): men walking along the back of the lane, behind the cast, one way at a time.
+ *  dir −1 walks down the lane (toward −x), +1 up it; delay staggers them so they rarely meet in view. */
+export const WALKERS: (Character & { task: 'walk' | 'stroll'; dir: 1 | -1; delay: number })[] = [
+  { id: 'walker-1', nameAr: '', nameEn: '', role: 'man walking to work', gender: 'male', age: 'adult', face: 'none', voice: '', register: 'white', garments: ['thobe', 'ghutra'], colour: '#ebe6dc', height: 1.77, build: 1.0, task: 'walk', dir: -1, delay: 0 },
+  { id: 'walker-2', nameAr: '', nameEn: '', role: 'older man strolling', gender: 'male', age: 'older adult', face: 'none', voice: '', register: 'white', garments: ['thobe', 'kufi'], colour: '#d9d3c6', height: 1.7, build: 1.08, task: 'stroll', dir: 1, delay: 0.5 },
 ];

@@ -62,6 +62,77 @@ def smooth_head(body, rig):
     for x in arm: x.show_viewport = True
     return c, rx, ry, rz
 
+def rebuild_head(body, c, rx, ry, rz):
+    """Hard rule 1, made certain: projecting the face onto an egg leaves its folds (eye sockets, lips, ears) as
+    overlapping layers that still shade like features. So every body vertex of the head above the jaw is removed
+    and the hole is closed with a clean egg cap, ring by ring from the cut edge to the crown."""
+    me = body.data; bm = bmesh.new(); bm.from_mesh(me)
+    dl = bm.verts.layers.deform.active
+    gi = {g.name: g.index for g in body.vertex_groups}
+    hb, bg = gi['head'], gi['body']
+    cut = c.z - rz * 0.8
+    def dom_head(v):
+        w = v[dl]; best = max(((w[k], k) for k in w.keys() if body.vertex_groups[k].name in BONES), default=(0, -1))
+        return best[1] == hb
+    nb_i = gi['neck_01']
+    def dom_any(v):
+        w = v[dl]; return max(((w[k], k) for k in w.keys() if body.vertex_groups[k].name in BONES), default=(0, -1))[1]
+    gone = [v for v in bm.verts if bg in v[dl] and v.co.z > cut and (dom_head(v) or (dom_any(v) == nb_i and (v.co - c).length < max(rx, ry) * 1.25))]
+    bmesh.ops.delete(bm, geom=gone, context='VERTS')
+    edge = [e for e in bm.edges if e.is_boundary and all(bg in v[dl] and v.co.z > cut - 0.06 and abs(v.co.x - c.x) < rx * 1.6 for v in e.verts)]
+    # walk the boundary into one ordered loop
+    nb = {}
+    for e in edge:
+        a, b = e.verts; nb.setdefault(a, []).append(b); nb.setdefault(b, []).append(a)
+    loops, seen = [], set()
+    for st in nb:
+        if st in seen: continue
+        lp = [st]; prev = None; seen.add(st)
+        while True:
+            nxt = [x for x in nb[lp[-1]] if x is not prev and (x not in seen or x is st)]
+            if not nxt or nxt[0] is st: break
+            prev = lp[-1]; lp.append(nxt[0]); seen.add(nxt[0])
+        loops.append(lp)
+    print('LOOPS', [(len(l), round(min(v.co.z for v in l) - c.z, 3), round(max(v.co.z for v in l) - c.z, 3), round(sum(v.co.y for v in l) / len(l) - c.y, 3)) for l in loops])
+    loop = max(loops, key=len)
+    # any other loop is the rim of the mouth's inner surface; drop that whole piece if it is now an island
+    outer = set(loop)
+    for lp in loops:
+        if lp is loop: continue
+        isle, todo = set(lp), list(lp)
+        while todo:
+            v = todo.pop()
+            for e in v.link_edges:
+                w = e.other_vert(v)
+                if w not in isle: isle.add(w); todo.append(w)
+        assert not (isle & outer), 'inner loop is joined to the head surface'
+        print('ISLAND removed', len(isle))
+        bmesh.ops.delete(bm, geom=list(isle), context='VERTS')
+    M = 14; rows = [loop]
+    for j in range(1, M):
+        f = j / M; row = []
+        for b in loop:
+            d = b.co - c; th = math.atan2(d.y / ry, d.x / rx)
+            ph0 = math.asin(max(-1, min(1, d.z / rz)))
+            ph = ph0 + (math.pi / 2 - ph0) * f
+            egg = c + Vector((rx * math.cos(ph) * math.cos(th), ry * math.cos(ph) * math.sin(th), rz * math.sin(ph)))
+            v = bm.verts.new(egg); v[dl][hb] = 1.0; v[dl][bg] = 1.0; row.append(v)
+        rows.append(row)
+    pole = bm.verts.new(c + Vector((0, 0, rz))); pole[dl][hb] = 1.0; pole[dl][bg] = 1.0
+    n = len(loop)
+    for j in range(M - 1):
+        for i in range(n):
+            bm.faces.new((rows[j][i], rows[j][(i + 1) % n], rows[j + 1][(i + 1) % n], rows[j + 1][i]))
+    for i in range(n): bm.faces.new((rows[-1][i], rows[-1][(i + 1) % n], pole))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    # soften the seam where the cap meets the jaw: relax two rings above it and two below
+    band = set(loop) | set(rows[1]) | set(rows[2])
+    for _ in range(2): band |= {e.other_vert(v) for v in list(band) for e in v.link_edges if e.other_vert(v).co.z < cut + 0.01}
+    for _ in range(6): bmesh.ops.smooth_vert(bm, verts=list(band), factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    for f in bm.faces: f.smooth = True
+    bm.to_mesh(me); bm.free()
+    print('HEAD rebuilt: removed', len(gone), 'verts, loop', n)
+
 def inflate(o, dist_fn):
     me = o.data; me.calc_normals_split() if hasattr(me, 'calc_normals_split') else None
     for v in me.vertices: v.co += v.normal * dist_fn(v.co)
@@ -71,7 +142,8 @@ def build(name='man', **macro):
     body, rig = new_human(**macro)
     H = body.dimensions.z
     BONES.clear(); BONES.update(b.name for b in rig.data.bones)
-    smooth_head(body, rig)
+    c, rx, ry, rz = smooth_head(body, rig)
+    rebuild_head(body, c, rx, ry, rz)
     hip = rig.data.bones['pelvis'].head_local.z
     # STRICT RULE (Edward, 5 Dec): the thobe never falls below the ankle. Hem >= ankle joint + 2 cm, folds included.
     hem_z = rig.data.bones['foot_l'].head_local.z + 0.025
@@ -81,6 +153,7 @@ def build(name='man', **macro):
     full = split(body, ['body'], name + '_bodyfull')
     thobe = make_thobe(name, full, rig, hip, hem_z)
     thobe = drape(thobe, full, hip, rig)
+    sleeve_weights(thobe, rig)
     bpy.data.objects.remove(full)
     # body: keep only what shows (head, neck, hands, feet); helpers go
     keep = split(body, ['body'], name + '_body')
@@ -103,6 +176,50 @@ def build(name='man', **macro):
     for o in [keep] + th:
         o.modifiers.clear(); m = o.modifiers.new('Armature', 'ARMATURE'); m.object = rig; o.parent = rig
     return rig, keep, th
+
+SLEEVE, SLEEVE_ORDER = {}, []
+def sleeve_weights(th, rig=None):
+    """The sleeve's top sets into the shoulder like a seam: near the shoulder it follows the collarbone and chest,
+    and hands over to the upper arm by a third of the way down. So lowering the arm folds the cloth at the armpit
+    instead of lifting a shoulder pad."""
+    vg = {g.name: g for g in th.vertex_groups}
+    for i, (sd, t) in SLEEVE.items():
+        b = min(1.0, max(0.0, (t - 0.06) / 0.26)); b = b * b * (3 - 2 * b)
+        v = th.data.vertices[i]
+        cur = {th.vertex_groups[g.group].name: g.weight * b for g in v.groups}
+        for n, w in (('clavicle_' + sd, 0.65), ('spine_03', 0.35)): cur[n] = cur.get(n, 0) + w * (1 - b)
+        tot = sum(cur.values()) or 1
+        for n, w in cur.items():
+            if n in vg: vg[n].add([i], w / tot, 'REPLACE')
+    # the body of the robe follows only the spine: arm bones never dent the chest (they did: bulges like a bust)
+    armpit = min(rig.data.bones['upperarm_l'].head_local.z, rig.data.bones['upperarm_r'].head_local.z) - 0.07
+    armish = ('upperarm_', 'lowerarm_', 'hand_')
+    for v in th.data.vertices:
+        if v.index in SLEEVE: continue
+        cur = {th.vertex_groups[g.group].name: g.weight for g in v.groups}
+        drop = [n for n in cur if n.startswith(armish + ('clavicle_',)) and v.co.z < armpit]   # above the armpit the shoulder still carries it
+        if not drop: continue
+        for n in drop: vg[n].remove([v.index]); cur.pop(n)
+        if not cur: cur = {'spine_03': 1.0}
+        tot = sum(cur.values())
+        for n, w in cur.items(): vg[n].add([v.index], w / tot, 'REPLACE')
+    # spread the weights so the cloth bends in long curves, not in rolls between bones
+    me = th.data; nbr = [[] for _ in me.vertices]
+    for e in me.edges: a, b = e.vertices; nbr[a].append(b); nbr[b].append(a)
+    W = [{th.vertex_groups[g.group].name: g.weight for g in v.groups} for v in me.vertices]
+    for _ in range(8):
+        new = []
+        for i, w in enumerate(W):
+            acc = {}
+            for j in nbr[i]:
+                for n, x in W[j].items(): acc[n] = acc.get(n, 0) + x / len(nbr[i])
+            m = {n: 0.5 * w.get(n, 0) + 0.5 * acc.get(n, 0) for n in set(w) | set(acc)}
+            new.append(m)
+        W = new
+    for i, w in enumerate(W):
+        w = {n: x for n, x in w.items() if x > 0.01}; tot = sum(w.values()) or 1
+        for g in list(me.vertices[i].groups): th.vertex_groups[g.group].remove([i])
+        for n, x in sorted(w.items(), key=lambda kv: -kv[1])[:4]: vg[n].add([i], x / tot, 'REPLACE')
 
 def make_thobe(name, body, rig, hip, hem_z):
     """A tailored thobe, built like a garment: one tube from collar to hem (oval per height from the body plus ease;
@@ -132,13 +249,19 @@ def make_thobe(name, body, rig, hip, hem_z):
         near = [env[x] for x in range(k - 2, k + 3) if x in env]
         return [max(e[j] for e in near) for j in range(4)] if near else [0.12, 0.12, 0.1, 0.1]
     cw = [max(a, b) for a, b in zip(width(chest), width(chest - 0.06))]
-    SEG = 48; rings = []
-    z = neck + 0.015; top = z
+    armpit = min(arms['l'][0].z, arms['r'][0].z) - 0.07
+    SEG = 48; rings = []; SLEEVE.clear(); SLEEVE_ORDER.clear()
+    z = neck + 0.015; top = z; run = None
     while z > hem_z - 1e-6:
         w = width(z)
         if z < chest: w = [max(a, c * 0.97) for a, c in zip(w, cw)]           # hangs straight below the chest
+        if z < armpit:                                                         # a man's robe: never narrower going down
+            run = w = [max(a, b) for a, b in zip(w, run)] if run else w        # from the armpit (no waist, no hourglass)
+            run = list(w)
         if z < hip: f = 1 + 0.10 * ((hip - z) / (hip - hem_z)) ** 1.4; w = [a * f for a in w]   # gentle flare
         ease = 0.012 if z > shoulder else 0.035
+        if z > armpit:                                                         # above the armpit the sleeve takes over:
+            w = [min(a, cw[j] * 1.02) if j < 2 else a for j, a in enumerate(w)]  # no square shoulder shelf
         if z > shoulder:                                                       # collar to shoulder: follow the slope
             w = [min(a, 0.075 + (top - z) * 2.2) for a in w]
         rings.append((z, [a + ease for a in w])); z -= 0.02
@@ -157,16 +280,21 @@ def make_thobe(name, body, rig, hip, hem_z):
     # sleeves: tubes from inside the shoulder to the wrist, wide, a little narrower at the cuff
     for sd in 'lr':
         p0, p1 = arms[sd]; u = (p1 - p0).normalized(); L = (p1 - p0).length
-        start = p0 - u * 0.03
+        start = p0 - u * 0.06                                                  # set well into the shoulder
         ref = Vector((0, 0, 1)); side = u.cross(ref).normalized(); upv = side.cross(u).normalized()
         SS, RS = 24, 26; srows = []
         for j in range(RS + 1):
-            t = j / RS; c0 = start + u * ((L + 0.05 - 0.035) * t)
-            r = (0.072 + 0.018 * min(1.0, t / 0.12)) * (1 - t) + 0.064 * t   # narrow where it sets into the shoulder
-            srows.append([bm.verts.new(c0 + (side * math.cos(2 * math.pi * k / SS) + upv * math.sin(2 * math.pi * k / SS)) * r) for k in range(SS)])
+            t = j / RS; c0 = start + u * ((L + 0.05 - 0.005) * t)
+            r = 0.082 * (1 - t) + 0.066 * t                                    # loose, nearly straight, a little narrower at the cuff
+            # a set-in sleeve: near the shoulder its upper half lies down along the shoulder slope (no ridge above it)
+            flat = 0.35 + 0.65 * min(1.0, t / 0.3)
+            srows.append([bm.verts.new(c0 + (side * math.cos(2 * math.pi * k / SS) + upv * math.sin(2 * math.pi * k / SS) * (flat if math.sin(2 * math.pi * k / SS) > 0 else 1)) * r) for k in range(SS)])
+            for v in srows[-1]: SLEEVE[len(SLEEVE_ORDER)] = (sd, t); SLEEVE_ORDER.append(v)
         for j in range(RS):
             for k in range(SS):
                 bm.faces.new((srows[j][k], srows[j][(k + 1) % SS], srows[j + 1][(k + 1) % SS], srows[j + 1][k]))
+    bm.verts.index_update()
+    remap = {v.index: SLEEVE[k] for k, v in enumerate(SLEEVE_ORDER)}; SLEEVE.clear(); SLEEVE.update(remap); SLEEVE_ORDER.clear()
     me = bpy.data.meshes.new(name + '_thobe'); bm.normal_update(); bm.to_mesh(me); bm.free()
     th = bpy.data.objects.new(name + '_thobe', me); bpy.context.scene.collection.objects.link(th)
     for f in me.polygons: f.use_smooth = True

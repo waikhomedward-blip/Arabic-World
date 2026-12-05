@@ -38,7 +38,22 @@ bpy.context.view_layer.objects.active = meshes[0]
 cloth_low = min(v.co.z for o in meshes if 'thobe' in o.name for v in o.data.vertices)
 ankle = max(rig.data.bones['foot_l'].head_local.z, rig.data.bones['foot_r'].head_local.z)
 assert cloth_low >= ankle + 0.02 - 1e-6, f'thobe hem {cloth_low:.3f} m is below the ankle limit {ankle + 0.02:.3f} m'
-MEASURE = {'hemM': round(cloth_low, 4), 'ankleM': round(ankle, 4), 'heightM': round(H, 4)}
+# hard rule 1 (no faces), measured: eyes, a nose or lips would show as creases on the head. The sharpest angle
+# between neighbouring faces of the head must stay small (a smooth egg is a few degrees). Suite R reads this.
+import math
+crease = 0.0
+for o in meshes:
+    if 'thobe' in o.name: continue
+    me = o.data; ca = me.color_attributes['aw']
+    head = {v.index for v in me.vertices if ca.data[v.index].color[0] < 0.01}
+    faces = [f for f in me.polygons if all(i in head for i in f.vertices)]
+    by_edge = {}
+    for f in faces:
+        for k in f.edge_keys: by_edge.setdefault(k, []).append(f.normal.copy())
+    for ns in by_edge.values():
+        if len(ns) == 2: crease = max(crease, math.degrees(ns[0].angle(ns[1], 0)))
+MEASURE = {'hemM': round(cloth_low, 4), 'ankleM': round(ankle, 4), 'heightM': round(H, 4), 'headCreaseDeg': round(crease, 1)}
+print('HEAD CREASE', round(crease, 1))
 bpy.ops.object.join(); man = bpy.context.active_object; man.name = 'Man'
 for m in man.data.materials: pass
 man.data.materials.clear()

@@ -101,3 +101,28 @@
 - **Lab:** 100/100 play-throughs, 0 problems, Suite R 100% (new model checks included). fps ≥59, p95 ≤18 ms, draw calls ≤84.
 - **Failures:** the lemma target, plus one flaky learner-retention check (63/80 against an 80% bar). It flips between runs with no content change; needs a fix.
 - **Honest look:** people now read as men in thobes and ghutras, and they move. Shoulders are still broad (superhero base body). No collar or placket yet, no walking between places yet, and hands are a little clenched.
+
+## Realistic-cast cycles RC-1 to RC-4 (5 Dec 2026): Blender body, passers-by, open bisht
+- **RC-1 (body):**
+  - A MakeHuman MPFB2 man (CC0) is built headless in Blender with a featureless head and a loose, cloth-simulated thobe.
+  - The 10 clips are retargeted onto him.
+  - Strict rule: the hem stays ≥ 2 cm above the ankle, enforced by a build assert, a measurement stamp and Suite R `thobe-above-ankle-*`.
+- **RC-2 (movement, Edward's top priority):** two passers-by walk along the back of the lane.
+  - Their ground speed is measured from the planted foot in Blender (1.02 m/s at 1×), scaled by height and pace, so the feet don't slide.
+  - The heading eases into turns.
+  - Path planner `walkPath.ts`: they step around stalls, the fountain, benches, crates and background men. Walkers are switched off wherever they would come within 0.75 m of the cast.
+  - Result: walkers at home, the souq and the café; none at the square (the fountain) or the shop (the stall).
+  - Unit tests in `tests/walkPath.test.ts`.
+  - To make room, I moved a bench, the plant tins, two stalls and the sweeper.
+- **RC-3 (bisht):** it is now an open cloak over the thobe: a front V that widens toward the hem, with a narrow gold-thread edge. Before, it was a brown thobe.
+- **RC-4 (lab honesty):** cloud runners draw with a software renderer (SwiftShader, or WebKit's masked "Apple GPU" on Linux) at about 4 fps.
+  - Frame-time checks are now recorded as *info* there, not as fails. Real numbers need a run on a real GPU (Edward's Mac).
+  - With that fixed, the overall score is 95.0, the same as cycle 12, and Suite R is 100%.
+- **Honest look:**
+  - Movement now reads as a living lane.
+  - Still open:
+    - boxy shoulders when the arms are down;
+    - bisht trim blotches at the collar;
+    - the glb is 1.78 MB;
+    - no walkers at the square or the shop;
+    - frame rate not yet measured on a real GPU with the new body.

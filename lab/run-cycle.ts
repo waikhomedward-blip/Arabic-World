@@ -6,7 +6,7 @@ import { suiteR } from './suites/R';
 import { suiteC } from './suites/C';
 import { suiteG } from './suites/G';
 import { suiteL } from './suites/L';
-import type { SuiteResult } from './suites/types';
+import type { Case, SuiteResult } from './suites/types';
 import { writeScholarList } from '../tools/scholar-list';
 
 const root = process.cwd();
@@ -38,9 +38,15 @@ function e2eSuites(): SuiteResult[] {
     V.cases.push({ suite: 'V', id: `accessibility-scan:${proj}:${id}`, status: (r.a11y ?? []).length === 0 ? 'pass' : 'fail', detail: (r.a11y ?? []).join(', ') });
     V.cases.push({ suite: 'V', id: `tap-targets>=24px:${proj}:${id}`, status: (r.tap?.tiny ?? []).length === 0 ? 'pass' : 'fail', detail: (r.tap?.tiny ?? []).slice(0, 6).join(', ') });
     V.cases.push({ suite: 'V', id: `text>=11px:${proj}:${id}`, status: (r.tap?.tinyText ?? []).length === 0 ? 'pass' : 'fail', detail: (r.tap?.tinyText ?? []).slice(0, 6).join(', ') });
-    P.cases.push({ suite: 'P', id: `fps>=30:${proj}:${id}`, status: r.fps >= 30 ? 'pass' : 'fail', detail: `${r.fps} fps` });
-    P.cases.push({ suite: 'P', id: `p95-frame<=50ms:${proj}:${id}`, status: r.p95FrameMs <= 50 ? 'pass' : 'fail', detail: `${r.p95FrameMs} ms` });
-    if (r.throttled) P.cases.push({ suite: 'P', id: `throttled-4x-p95<=50ms:${proj}:${id}`, status: r.throttled.p95 <= 50 ? 'pass' : 'fail', detail: `${r.throttled.p95} ms` });
+    // Frame timing means nothing on a software renderer (cloud runners draw with SwiftShader/llvmpipe at ~4 fps):
+    // record it as info, never as a pass or a fail. Real numbers come from a run on a real GPU.
+    // WebKit masks its renderer as "Apple GPU"; on a Linux runner that is always software.
+    const soft = /SwiftShader|llvmpipe|softpipe/i.test(r.renderer ?? '') || (process.platform === 'linux' && /Apple GPU/.test(r.renderer ?? ''));
+    const timed = (ok: boolean) => (soft ? 'info' : ok ? 'pass' : 'fail') as Case['status'];
+    const sw = soft ? ' (software renderer: not measured)' : '';
+    P.cases.push({ suite: 'P', id: `fps>=30:${proj}:${id}`, status: timed(r.fps >= 30), detail: `${r.fps} fps${sw}` });
+    P.cases.push({ suite: 'P', id: `p95-frame<=50ms:${proj}:${id}`, status: timed(r.p95FrameMs <= 50), detail: `${r.p95FrameMs} ms${sw}` });
+    if (r.throttled) P.cases.push({ suite: 'P', id: `throttled-4x-p95<=50ms:${proj}:${id}`, status: timed(r.throttled.p95 <= 50), detail: `${r.throttled.p95} ms${sw}` });
     P.cases.push({ suite: 'P', id: `first-playable<=15s:${proj}:${id}`, status: r.loadMs <= 15000 ? 'pass' : 'fail', detail: `${r.loadMs} ms (local server, not 4G)` });
   }
   const med = (xs: number[]) => xs.sort((a, b) => a - b)[Math.floor(xs.length / 2)] ?? 0;

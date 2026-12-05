@@ -234,7 +234,8 @@ const SKIN = new THREE.Color('#b98a66');
 const SANDAL = new THREE.Color('#5a3c28');
 
 /** Per-man colours on the shared dressed geometry (positions, normals and skin data are shared, not copied). */
-export function colouredGeometry(d: Dressed, opts: { thobe: string; over?: string; overFrom?: number; build?: number }): THREE.BufferGeometry {
+const GOLD = new THREE.Color('#b08a45');
+export function colouredGeometry(d: Dressed, opts: { thobe: string; over?: string; overFrom?: number; build?: number; open?: boolean }): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
   for (const k of Object.keys(d.geometry.attributes)) g.setAttribute(k, d.geometry.attributes[k]);
   // Every man his own body (GTA lesson: not one shared body): the garment is widened or narrowed around the body's
@@ -255,9 +256,27 @@ export function colouredGeometry(d: Dressed, opts: { thobe: string; over?: strin
   if (Math.abs(bw - 1) > 1e-3) g.computeVertexNormals();
   const thobe = new THREE.Color(opts.thobe), over = opts.over ? new THREE.Color(opts.over) : null;
   const n = d.region.length; const c = new Float32Array(n * 3);
+  // An open cloak (bisht): it hangs from the shoulders and stays open down the front, so the white thobe shows in
+  // a long V that widens toward the hem, edged with a narrow gold-thread band (reference photos of bishts).
+  const P = g.attributes.position as THREE.BufferAttribute, q = new THREE.Vector3();
+  let lo = Infinity, hi = -Infinity;
+  if (opts.open) for (let i = 0; i < n; i++) { const u = q.fromBufferAttribute(P, i).sub(d.axisG).dot(d.upG); lo = Math.min(lo, u); hi = Math.max(hi, u); }
+  const Hg = hi - lo, shoulder = d.shoulderH / d.modelHeight;
+  const cloak = (i: number): 'cloak' | 'trim' | 'thobe' => {
+    const h = d.clothHeight[i];
+    if (h <= (opts.overFrom ?? 0.08)) return 'thobe';
+    if (!opts.open) return 'cloak';
+    q.fromBufferAttribute(P, i).sub(d.axisG);
+    const fwd = q.dot(d.fwdG) / Hg, side = Math.abs(q.dot(d.sideG)) / Hg;
+    if (fwd <= 0.02 || h > shoulder + 0.02) return 'cloak';               // back, sides and over the shoulders
+    const t = Math.min(1, Math.max(0, (shoulder - h) / (shoulder - 0.08)));
+    const w = 0.016 + 0.034 * Math.sqrt(t);                                 // half-width of the opening, by height
+    return side < w ? 'thobe' : side < w + 0.008 ? 'trim' : 'cloak';
+  };
   for (let i = 0; i < n; i++) {
     const r = d.region[i];
-    const col = r === 2 ? (over && d.clothHeight[i] > (opts.overFrom ?? 0.08) ? over : thobe) : r === 3 ? SANDAL : SKIN;
+    const k = r === 2 && over ? cloak(i) : 'thobe';
+    const col = r === 2 ? (k === 'cloak' ? over! : k === 'trim' ? GOLD : thobe) : r === 3 ? SANDAL : SKIN;
     c[i * 3] = col.r; c[i * 3 + 1] = col.g; c[i * 3 + 2] = col.b;
   }
   g.setAttribute('color', new THREE.BufferAttribute(c, 3));

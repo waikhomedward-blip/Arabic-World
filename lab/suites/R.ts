@@ -41,6 +41,8 @@ export function suiteR(content: Content, root: string): SuiteResult {
       const sum = createHash('sha256').update(readFileSync(glb)).digest('hex');
       cases.push(t('thobe-above-ankle:measured', !!m && m.sha256 === sum, m ? 'checksum ' + (m.sha256 === sum ? 'ok' : 'stale') : 'no measurement'));
       cases.push(t('thobe-above-ankle:mpfb', !!m && m.hemM >= m.ankleM + 0.02, m ? `hem ${m.hemM} m, ankle ${m.ankleM} m` : ''));
+      // hard rule 1, measured on the shipped body: eyes, nose or lips show as sharp folds; a smooth head stays under 22°
+      cases.push(t('no-face:head-geometry', !!m && typeof m.headCreaseDeg === 'number' && m.headCreaseDeg <= 22, m ? `sharpest head crease ${m.headCreaseDeg}°` : 'no measurement'));
     }
     const hm = readFileSync(join(root, 'app/src/world/humanModel.ts'), 'utf8');
     cases.push(t('thobe-above-ankle:procedural', /const hemH = ankleH \+/.test(hm)));

@@ -8,16 +8,16 @@ import { addClothSway, colouredGeometry, dressBody, dressedFromBlender, headwear
 import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
 import type { Character as Char } from '../core/content';
-import { characterParts, EXTRAS, type Part, type Task } from './characterSpec';
+import { characterParts, EXTRAS, WALKERS, type Part, type Task } from './characterSpec';
 import { buildQuarter, BACK_FACE_Z } from './quarter';
 import { applyWallWear } from './wallShader';
 import { installGrade } from './grade';
 installGrade();
 import { clothTexture, contactTexture, latticeTexture, pavingTexture, plasterTexture, stoneTexture, teakTexture } from './textures';
 
-export const PLACES: Record<string, [number, number, number]> = {
-  home: [-14, 0, 0], souq: [-4, 0, 0], square: [7, 0, 0], masjid: [7, 0, 0], cafe: [17, 0, 0], shop: [24, 0, 0],
-};
+import { PLACES } from './places';
+import { lanePath, walkersAllowed, zAt, X0, X1 } from './walkPath';
+export { PLACES };
 
 // Morning sun (strict rule: 08:00–11:00). It follows the game clock: low at 08:00, higher by 11:00
 // (capped at 45° so shadows stay long and raking; art bible rebuild rules). Azimuth keeps it 30–90° off the
@@ -91,7 +91,7 @@ function clampBubble(obj: THREE.Object3D, cam: THREE.Camera, size: { width: numb
   return [Math.min(size.width - half - 8, Math.max(half + 8, x)), Math.min(floor, Math.max(Math.min(96, floor), y))];
 }
 
-const MAN_URL = '/models/man-mpfb.glb?v=1'; // realistic cast: tools/blender (MPFB2 body, draped thobe, retargeted clips)
+const MAN_URL = '/models/man-mpfb.glb?v=2'; // realistic cast: tools/blender (MPFB2 body, draped thobe, retargeted clips)
 let dressedCache: Dressed | null = null;
 
 /** A real body (skeleton, hands, loose thobe, plain rounded head) with everyday animation. */
@@ -119,7 +119,7 @@ function Human({ c, speaking, task, phase, turnTo }: { c: Char; speaking: boolea
     let sk: THREE.SkinnedMesh | undefined;
     scene.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) sk = o as THREE.SkinnedMesh; });
     const g = c.garments;
-    sk!.geometry = colouredGeometry(d, { ...(g.includes('bisht') ? { thobe: c.colour, over: '#4a3829', overFrom: 0.08 } : g.includes('jacket') ? { thobe: c.colour, over: '#2f3d4f', overFrom: 0.48 } : { thobe: c.colour }), build: c.build });
+    sk!.geometry = colouredGeometry(d, { ...(g.includes('bisht') ? { thobe: c.colour, over: '#4a3829', overFrom: 0.07, open: true } : g.includes('jacket') ? { thobe: c.colour, over: '#2f3d4f', overFrom: 0.48 } : { thobe: c.colour }), build: c.build });
     sk!.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88 });
     addClothSway(sk!.material as THREE.MeshStandardMaterial, d, phase);
     sk!.castShadow = true; sk!.receiveShadow = true;
@@ -134,11 +134,11 @@ function Human({ c, speaking, task, phase, turnTo }: { c: Char; speaking: boolea
   }, [gltf, c, phase]);
   const current = useRef<THREE.AnimationAction | null>(null);
   useEffect(() => {
-    const name = task === 'sit' ? (speaking ? 'Sitting_Talking_Loop' : 'Sitting_Idle_Loop') : task === 'sweep' ? 'Push_Loop' : task === 'kneel' ? 'Fixing_Kneeling' : task === 'tend' ? 'Interact' : speaking || task === 'chat' ? 'Idle_Talking_Loop' : 'Idle_Loop';
+    const name = task === 'sit' ? (speaking ? 'Sitting_Talking_Loop' : 'Sitting_Idle_Loop') : task === 'sweep' ? 'Push_Loop' : task === 'kneel' ? 'Fixing_Kneeling' : task === 'tend' ? 'Interact' : task === 'walk' ? 'Walk_Loop' : task === 'stroll' ? 'Walk_Formal_Loop' : speaking || task === 'chat' ? 'Idle_Talking_Loop' : 'Idle_Loop';
     const clip = gltf.animations.find((a) => a.name === name) ?? gltf.animations.find((a) => a.name === 'Idle_Loop');
     if (!clip) return;
     const next = rig.mixer.clipAction(clip);
-    next.reset(); next.time = phase % clip.duration; next.timeScale = 0.9 + (phase % 1) * 0.2; next.play();
+    next.reset(); next.time = phase % clip.duration; next.timeScale = paceOf(phase); next.play();
     if (current.current && current.current !== next) current.current.crossFadeTo(next, 0.35, false);
     current.current = next;
   }, [rig, speaking, task, gltf, phase]);
@@ -157,7 +157,7 @@ function Human({ c, speaking, task, phase, turnTo }: { c: Char; speaking: boolea
     if (Math.abs(s.a) > 1e-4) bones.forEach((b, i) => b && turnBone(b, s.a * [0.3, 0.3, 0.4][i]));
     // Life on top of the clip: slow breathing in the chest (faster while talking) and an unhurried weight shift
     // from one foot to the other, the hips and spine counter-leaning so the head stays steady. Nobody stands like a statue.
-    if (task !== 'sit' && task !== 'kneel') {
+    if (task !== 'sit' && task !== 'kneel' && task !== 'walk' && task !== 'stroll') {
       const t = clock.getElapsedTime() + phase * 7;
       rig.scene.getWorldQuaternion(rootQ);
       FWD.set(0, 0, 1).applyQuaternion(rootQ); SIDE.set(1, 0, 0).applyQuaternion(rootQ);
@@ -170,6 +170,39 @@ function Human({ c, speaking, task, phase, turnTo }: { c: Char; speaking: boolea
     }
   });
   return <primitive object={rig.scene} scale={rig.scale} />;
+}
+
+/** Clip pace per person (0.9–1.1×), so nobody moves in step with anyone else. */
+const paceOf = (phase: number) => 0.9 + (phase % 1) * 0.2;
+/** Ground speed of the walk clips on the Blender body (metres/second at 1×), measured from the planted foot in
+ *  man_anim.blend (stance foot moves 0.0425 m/frame at 24 fps). Moving the body at exactly this speed, scaled by
+ *  height and pace, keeps the feet planted: no sliding (movement cycles, Dec). */
+const WALK_SPEED = 1.02, WALK_MODEL_H = 1.78;
+const LANE = lanePath();
+function Walker({ c, target }: { c: (typeof WALKERS)[number]; target: [number, number, number] }) {
+  const g = useRef<THREE.Group>(null);
+  const phase = useMemo(() => (c.id.length * 3.7 + c.delay * 10) % 10, [c]);
+  const v = WALK_SPEED * paceOf(phase) * (c.height / WALK_MODEL_H);
+  // from just off the right edge of the frame to far down the lane, where fog and distance hide the restart
+  const a = Math.max(X0, target[0] - 24), b = Math.min(X1, target[0] + 7), L = b - a;
+  const yaw = useRef<number | null>(null);
+  useFrame(({ clock }, dt) => {
+    if (!g.current) return;
+    const s = ((clock.getElapsedTime() * v + c.delay * L) % L + L) % L;
+    const x = c.dir < 0 ? b - s : a + s, dx = c.dir, x2 = x + dx * 0.3;
+    const z = zAt(LANE, x), dz = zAt(LANE, x2) - z;
+    g.current.position.set(x, 0, z);
+    // the body turns over a few tenths of a second, not in one frame (heading eases toward the path's direction)
+    const want = Math.atan2(dx * 0.3, dz);
+    yaw.current = yaw.current === null || Math.abs(want - yaw.current) > 1.5 ? want : yaw.current + (want - yaw.current) * (1 - Math.exp(-Math.min(dt, 0.05) * 5));
+    g.current.rotation.y = yaw.current;
+  });
+  return (
+    <group ref={g}>
+      <ContactShadow r={0.45} />
+      <Suspense fallback={null}><Human c={c} speaking={false} task={c.task} phase={phase} /></Suspense>
+    </group>
+  );
 }
 
 function Person({ c, at, speaking, active, onTap, task, facing = Math.PI / 10, bubble, lookAt }: { c: Char; at: [number, number, number]; speaking: boolean; active: boolean; onTap?: () => void; task?: Task; facing?: number; bubble?: ReactNode; lookAt?: [number, number] | null }) {
@@ -291,8 +324,8 @@ function Props() {
   return (
     <group>
       {/* souq: three stalls against the facade, cloth awnings (indigo, saffron, green accents) */}
-      <Stall x={-6.4} z={BACK_FACE_Z + 0.65} cloth={0} goods="fruit" />
-      <Stall x={-1.6} z={BACK_FACE_Z + 0.65} cloth={1} goods="sacks" />
+      <Stall x={-8.8} z={BACK_FACE_Z + 0.65} cloth={0} goods="fruit" />
+      <Stall x={0.4} z={BACK_FACE_Z + 0.65} cloth={1} goods="sacks" />
       <Stall x={22.6} z={BACK_FACE_Z + 0.65} cloth={2} goods="pots" />
       {/* square: paving, the drinking fountain (water for everyone) */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[7, 0.004, 1.8]} receiveShadow><circleGeometry args={[4.6, 48]} /><meshStandardMaterial map={squarePaving} color="#efe6d8" roughness={0.9} /></mesh>
@@ -313,9 +346,9 @@ function Props() {
         </group>
       ))}
       {/* home: stone bench and plant tins by the door; shop: crates */}
-      <mesh position={[-16.2, 0.22, BACK_FACE_Z + 0.35]} castShadow receiveShadow><boxGeometry args={[1.6, 0.44, 0.5]} /><meshStandardMaterial map={t.stone} color="#e6d9c3" roughness={0.95} /></mesh>
-      {[-12.3, -11.8].map((x, i) => <mesh key={x} position={[x, 0.2, BACK_FACE_Z + 0.3]} castShadow><cylinderGeometry args={[0.16, 0.14, 0.4, 12]} /><meshStandardMaterial color={i ? '#9a8f80' : '#7f8f9a'} metalness={1} roughness={0.5} /></mesh>)}
-      {[-12.3, -11.8].map((x) => <mesh key={x + 'p'} position={[x, 0.55, BACK_FACE_Z + 0.3]} castShadow><sphereGeometry args={[0.24, 10, 8]} /><meshStandardMaterial color="#4f6b3a" roughness={0.9} /></mesh>)}
+      <mesh position={[-22.5, 0.22, BACK_FACE_Z + 0.35]} castShadow receiveShadow><boxGeometry args={[1.6, 0.44, 0.5]} /><meshStandardMaterial map={t.stone} color="#e6d9c3" roughness={0.95} /></mesh>
+      {[-11.0, -10.5].map((x, i) => <mesh key={x} position={[x, 0.2, BACK_FACE_Z + 0.3]} castShadow><cylinderGeometry args={[0.16, 0.14, 0.4, 12]} /><meshStandardMaterial color={i ? '#9a8f80' : '#7f8f9a'} metalness={1} roughness={0.5} /></mesh>)}
+      {[-11.0, -10.5].map((x) => <mesh key={x + 'p'} position={[x, 0.55, BACK_FACE_Z + 0.3]} castShadow><sphereGeometry args={[0.24, 10, 8]} /><meshStandardMaterial color="#4f6b3a" roughness={0.9} /></mesh>)}
       <Crates x={25.6} z={BACK_FACE_Z + 0.5} n={4} />
       {/* foreground dressing just off the sight line of every place: layers + partial occlusion (art bible Tier 1) */}
       {Object.entries(PLACES).filter(([k]) => k !== 'masjid').map(([k, [px]]) => (
@@ -509,6 +542,7 @@ export function World({ place, people, speaker, onTapPerson, activeId, clock = '
       <Quarter shadows={shadows} />
       <Props />
       {EXTRAS.map((e) => <Person key={e.id} c={e} at={e.at} speaking={false} active={false} task={e.task} facing={e.facing ?? (e.task === 'carry' ? -Math.PI / 2 : Math.PI / 8)} />)}
+      {walkersAllowed(LANE, people.map((p) => [p.at[0], p.at[2]])) && WALKERS.map((w) => <Walker key={w.id} c={w} target={target} />)}
       {people.map((p) => {
         const sp = people.find((q) => q.c.id === speaker);
         const traveller: [number, number] = [target[0] + 4.4, target[2] + 5.2]; // where the camera (the player) stands
