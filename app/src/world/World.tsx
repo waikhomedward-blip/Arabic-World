@@ -4,7 +4,7 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Html, Sky, useGLTF } from '@react-three/drei';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
-import { addClothSway, colouredGeometry, dressBody, headwearFor, WIND, type Dressed } from './humanModel';
+import { addClothSway, colouredGeometry, dressBody, dressedFromBlender, headwearFor, WIND, type Dressed } from './humanModel';
 import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
 import type { Character as Char } from '../core/content';
@@ -91,7 +91,7 @@ function clampBubble(obj: THREE.Object3D, cam: THREE.Camera, size: { width: numb
   return [Math.min(size.width - half - 8, Math.max(half + 8, x)), Math.min(floor, Math.max(Math.min(96, floor), y))];
 }
 
-const MAN_URL = '/models/man.glb?v=2'; // bump when tools/build-man.mjs output changes
+const MAN_URL = '/models/man-mpfb.glb?v=1'; // realistic cast: tools/blender (MPFB2 body, draped thobe, retargeted clips)
 let dressedCache: Dressed | null = null;
 
 /** A real body (skeleton, hands, loose thobe, plain rounded head) with everyday animation. */
@@ -112,7 +112,7 @@ function Human({ c, speaking, task, phase, turnTo }: { c: Char; speaking: boolea
     if (!dressedCache) {
       let src: THREE.SkinnedMesh | undefined;
       gltf.scene.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) src = o as THREE.SkinnedMesh; });
-      dressedCache = dressBody(src!);
+      dressedCache = src!.geometry.attributes.color ? dressedFromBlender(src!) : dressBody(src!);
     }
     const d = dressedCache;
     const scene = cloneSkinned(gltf.scene) as THREE.Group;
@@ -125,7 +125,8 @@ function Human({ c, speaking, task, phase, turnTo }: { c: Char; speaking: boolea
     sk!.castShadow = true; sk!.receiveShadow = true;
     // Cull bodies that are off screen (people at other places cost nothing): a bounding sphere around the body,
     // enlarged 1.6× so a raised arm or a bend never pops at the frame edge.
-    sk!.computeBoundingSphere(); sk!.boundingSphere!.radius *= 1.6; sk!.frustumCulled = true;
+    sk!.geometry.computeBoundingSphere();                                  // bind pose, no bones needed
+    sk!.boundingSphere = sk!.geometry.boundingSphere!.clone(); sk!.boundingSphere.radius *= 1.6; sk!.frustumCulled = true;
     const headBone = scene.getObjectByName('Head')!;
     for (const m of headwearFor(d, sk!, g)) headBone.add(m);
     const mixer = new THREE.AnimationMixer(scene);

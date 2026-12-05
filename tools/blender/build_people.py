@@ -73,41 +73,196 @@ def build(name='man', **macro):
     BONES.clear(); BONES.update(b.name for b in rig.data.bones)
     smooth_head(body, rig)
     hip = rig.data.bones['pelvis'].head_local.z
-    # thobe upper: MPFB's tights proxy (clean garment topology with sleeves), cut below the hips
+    # STRICT RULE (Edward, 5 Dec): the thobe never falls below the ankle. Hem >= ankle joint + 2 cm, folds included.
+    hem_z = rig.data.bones['foot_l'].head_local.z + 0.025
+    neck_top = rig.data.bones['neck_01'].head_local.z + 0.03
     keepb = {'pelvis', 'spine_01', 'spine_02', 'spine_03', 'clavicle_l', 'clavicle_r', 'upperarm_l', 'upperarm_r',
              'lowerarm_l', 'lowerarm_r', 'neck_01', 'thigh_l', 'thigh_r'}
-    neck_top = rig.data.bones['neck_01'].head_local.z + 0.03
-    upper = split(body, ['helper-tights'], name + '_thobe_upper')
-    bm = bmesh.new(); bm.from_mesh(upper.data)
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < hip - 0.16], context='VERTS'); bm.to_mesh(upper.data); bm.free()
-    inflate(upper, lambda co: (0.018 if abs(co.x) < 0.2 else 0.03) * (1.0 if co.z > hip + 0.02 else 0.7))
-    m = upper.modifiers.new('relax', 'LAPLACIANSMOOTH'); m.lambda_factor = 0.6; m.iterations = 5; m.use_volume_preserve = True
-    # thobe skirt: the MPFB skirt helper, loosened and lengthened to the ankle
-    skirt = split(body, ['helper-skirt'], name + '_thobe_skirt')
-    zs = [v.co.z for v in skirt.data.vertices]; zt, zb = max(zs), min(zs)
-    for v in skirt.data.vertices:
-        t = (zt - v.co.z) / (zt - zb)                  # 0 at waist, 1 at hem
-        v.co.z = zt - t * (zt - 0.06 * H / 1.78)           # hem just above the ankle
-        k = 1.0 + 0.05 + 0.14 * t ** 1.3
-        v.co.x *= k; v.co.y *= k
-    thobe = join_and_drape(name, upper, skirt, body, rig, hip)
+    full = split(body, ['body'], name + '_bodyfull')
+    thobe = make_thobe(name, full, rig, hip, hem_z)
+    thobe = drape(thobe, full, hip, rig)
+    bpy.data.objects.remove(full)
     # body: keep only what shows (head, neck, hands, feet); helpers go
     keep = split(body, ['body'], name + '_body')
     # under the thobe the body sinks 1.5 cm, so skin can never show through the cloth in any pose
     for v in keep.data.vertices:
         if dominant(keep, v) in keepb and hip - 0.10 < v.co.z < neck_top - 0.04: v.co -= v.normal * 0.015
-        elif dominant(keep, v) in ('thigh_l', 'thigh_r', 'calf_l', 'calf_r'): v.co -= v.normal * 0.02
+    # the legs never show under an ankle-length robe: remove them (feet and ankles stay)
+    ankle = 0.13 * H / 1.78
+    bm = bmesh.new(); bm.from_mesh(keep.data)
+    dl = bm.verts.layers.deform.active; gn = {g.index: g.name for g in keep.vertex_groups}
+    def dom2(v):
+        best, n = 0, ''
+        for gi, w in v[dl].items():
+            if gn[gi] in BONES and w > best: best, n = w, gn[gi]
+        return n
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if dom2(v) in ('thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'pelvis') and v.co.z > ankle], context='VERTS')
+    bm.to_mesh(keep.data); bm.free()
     bpy.data.objects.remove(body)
     th = [thobe]
     for o in [keep] + th:
         o.modifiers.clear(); m = o.modifiers.new('Armature', 'ARMATURE'); m.object = rig; o.parent = rig
     return rig, keep, th
 
+def make_thobe(name, body, rig, hip, hem_z):
+    """A tailored thobe, built like a garment: one tube from collar to hem (oval per height from the body plus ease;
+    straight below the chest, a gentle flare to the hem) and two set-in sleeves along the arm bones. Weights are
+    copied from the body, then the robe hangs from the hips (robe_weights)."""
+    B = rig.data.bones
+    cx, cy = B['pelvis'].head_local.x, B['pelvis'].head_local.y
+    chest = B['spine_03'].head_local.z
+    shoulder = (B['clavicle_l'].head_local.z + B['clavicle_r'].head_local.z) / 2
+    neck = B['neck_01'].head_local.z
+    arms = {s: (B['upperarm_' + s].head_local.copy(), B['hand_' + s].head_local.copy()) for s in 'lr'}
+    def on_arm(co):
+        for sd in 'lr':
+            p0, p1 = arms[sd]; ax = p1 - p0; L = ax.length; u = ax.normalized()
+            t = (co - p0).dot(u) / L
+            if t > -0.05 and (co - (p0 + u * max(0, t) * L)).length < 0.11: return True
+        return False
+    # body envelope per 2 cm band (left, right, front, back half-widths), torso only
+    env = {}
+    for v in body.data.vertices:
+        if v.co.z > neck + 0.02 or v.co.z < hem_z - 0.02 or on_arm(v.co) or abs(v.co.x - cx) > 0.22: continue   # hands hang beside the hips
+        k = int(v.co.z / 0.02); e = env.setdefault(k, [0.0, 0.0, 0.0, 0.0])
+        dx, dy = v.co.x - cx, v.co.y - cy
+        e[0] = max(e[0], dx); e[1] = max(e[1], -dx); e[2] = max(e[2], -dy); e[3] = max(e[3], dy)
+    def width(z):
+        k = int(z / 0.02)
+        near = [env[x] for x in range(k - 2, k + 3) if x in env]
+        return [max(e[j] for e in near) for j in range(4)] if near else [0.12, 0.12, 0.1, 0.1]
+    cw = [max(a, b) for a, b in zip(width(chest), width(chest - 0.06))]
+    SEG = 48; rings = []
+    z = neck + 0.015; top = z
+    while z > hem_z - 1e-6:
+        w = width(z)
+        if z < chest: w = [max(a, c * 0.97) for a, c in zip(w, cw)]           # hangs straight below the chest
+        if z < hip: f = 1 + 0.10 * ((hip - z) / (hip - hem_z)) ** 1.4; w = [a * f for a in w]   # gentle flare
+        ease = 0.012 if z > shoulder else 0.035
+        if z > shoulder:                                                       # collar to shoulder: follow the slope
+            w = [min(a, 0.075 + (top - z) * 2.2) for a in w]
+        rings.append((z, [a + ease for a in w])); z -= 0.02
+    rings[-1] = (hem_z, rings[-1][1])
+    bm = bmesh.new(); grid = []
+    for z, (l, r, fr, bk) in rings:
+        row = []
+        for k in range(SEG):
+            a = 2 * math.pi * k / SEG; c, s_ = math.cos(a), math.sin(a)
+            x = cx + (l if c >= 0 else r) * c; y = cy + (bk if s_ >= 0 else fr) * s_
+            row.append(bm.verts.new((x, y, z)))
+        grid.append(row)
+    for i in range(len(grid) - 1):
+        for k in range(SEG):
+            bm.faces.new((grid[i][k], grid[i][(k + 1) % SEG], grid[i + 1][(k + 1) % SEG], grid[i + 1][k]))
+    # sleeves: tubes from inside the shoulder to the wrist, wide, a little narrower at the cuff
+    for sd in 'lr':
+        p0, p1 = arms[sd]; u = (p1 - p0).normalized(); L = (p1 - p0).length
+        start = p0 - u * 0.03
+        ref = Vector((0, 0, 1)); side = u.cross(ref).normalized(); upv = side.cross(u).normalized()
+        SS, RS = 24, 26; srows = []
+        for j in range(RS + 1):
+            t = j / RS; c0 = start + u * ((L + 0.05 - 0.035) * t)
+            r = (0.072 + 0.018 * min(1.0, t / 0.12)) * (1 - t) + 0.064 * t   # narrow where it sets into the shoulder
+            srows.append([bm.verts.new(c0 + (side * math.cos(2 * math.pi * k / SS) + upv * math.sin(2 * math.pi * k / SS)) * r) for k in range(SS)])
+        for j in range(RS):
+            for k in range(SS):
+                bm.faces.new((srows[j][k], srows[j][(k + 1) % SS], srows[j + 1][(k + 1) % SS], srows[j + 1][k]))
+    me = bpy.data.meshes.new(name + '_thobe'); bm.normal_update(); bm.to_mesh(me); bm.free()
+    th = bpy.data.objects.new(name + '_thobe', me); bpy.context.scene.collection.objects.link(th)
+    for f in me.polygons: f.use_smooth = True
+    # recalc normals outward
+    bpy.context.view_layer.objects.active = th; th.select_set(True)
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.normals_make_consistent(inside=False); bpy.ops.object.mode_set(mode='OBJECT')
+    # skin weights from the body (nearest surface), then the robe hangs from the hips
+    for g in body.vertex_groups:
+        if g.name in BONES: th.vertex_groups.new(name=g.name)
+    dt = th.modifiers.new('w', 'DATA_TRANSFER'); dt.object = body; dt.use_vert_data = True
+    dt.data_types_verts = {'VGROUP_WEIGHTS'}; dt.vert_mapping = 'POLYINTERP_NEAREST'; dt.layers_vgroup_select_src = 'ALL'; dt.layers_vgroup_select_dst = 'NAME'
+    bpy.context.view_layer.objects.active = th; bpy.ops.object.modifier_apply(modifier=dt.name)
+    for g in list(th.vertex_groups):
+        if g.name not in BONES: th.vertex_groups.remove(g)
+    return th
+
+def loosen(upper, rig, hip):
+    """A thobe hangs from the shoulders: below the chest the cloth falls straight (never following waist or belly),
+    each height is a smooth oval with 3.5 cm of ease, and sleeves are wide tubes around the arm bones."""
+    B = rig.data.bones
+    cx, cy = B['pelvis'].head_local.x, B['pelvis'].head_local.y
+    chest = B['spine_03'].head_local.z
+    shoulder = (B['clavicle_l'].head_local.z + B['clavicle_r'].head_local.z) / 2
+    arms = {s: (B['upperarm_' + s].head_local, B['hand_' + s].head_local) for s in 'lr'}
+    me = upper.data
+    gnames = {g.index: g.name for g in upper.vertex_groups}
+    def bone_of(v):
+        best, n = 0, ''
+        for g in v.groups:
+            nm = gnames[g.group]
+            if nm in BONES and g.weight > best: best, n = g.weight, nm
+        return n
+    torso, sleeves = [], []
+    def on_arm(v):                                   # by geometry, so underarm vertices go with their sleeve
+        sd = 'l' if v.co.x > cx else 'r'; p0, p1 = arms[sd]; ax = p1 - p0; L = ax.length
+        t = (v.co - p0).dot(ax.normalized()) / L
+        return t > 0.08 and (v.co - (p0 + ax.normalized() * t * L)).length < 0.13
+    for v in me.vertices:
+        (sleeves if on_arm(v) else torso).append(v)
+    # envelope per 2 cm band: half-widths left/right/front/back
+    band = lambda z: int(z / 0.02)
+    env = {}
+    for v in torso:
+        e = env.setdefault(band(v.co.z), [0, 0, 0, 0])
+        dx, dy = v.co.x - cx, v.co.y - cy
+        e[0] = max(e[0], dx); e[1] = max(e[1], -dx); e[2] = max(e[2], -dy); e[3] = max(e[3], dy)  # left, right, front(-y), back(+y)
+    ks = sorted(env)
+    ref = env[min(ks, key=lambda k: abs(k - band(chest)))]
+    for k in ks:                                     # below the chest: never narrower than the chest (cloth hangs)
+        if k * 0.02 < chest: env[k] = [max(a, b * 0.98) for a, b in zip(env[k], ref)]
+    for i in range(len(ks)):                         # soften band-to-band jumps
+        k = ks[i]; nb = [env[x] for x in ks[max(0, i - 2): i + 3]]
+        env[k] = [sum(e[j] for e in nb) / len(nb) for j in range(4)]
+    ease = 0.035
+    for v in torso:
+        if v.co.z > shoulder + 0.01: v.co += v.normal * 0.012; continue     # collar and shoulder tops: just off the skin
+        e = env[band(v.co.z)]
+        dx, dy = v.co.x - cx, v.co.y - cy
+        a = (e[0] if dx >= 0 else e[1]) + ease; b = (e[2] if dy < 0 else e[3]) + ease
+        ang = math.atan2(dy / b, dx / a)
+        tx, ty = cx + a * math.cos(ang), cy + b * math.sin(ang)
+        w = min(1.0, max(0.0, (shoulder - v.co.z) / 0.08))                  # blend in below the shoulder line
+        v.co.x += (tx - v.co.x) * w; v.co.y += (ty - v.co.y) * w
+    for v in sleeves:                                 # wide sleeves, a little narrower at the cuff
+        sd = 'l' if v.co.x > cx else 'r'
+        p0, p1 = arms[sd]; ax = (p1 - p0); L = ax.length; ax = ax.normalized()
+        t = min(1.0, max(0.0, (v.co - p0).dot(ax) / L))
+        foot = p0 + ax * (t * L); d = v.co - foot
+        if d.length < 1e-5: continue
+        r = 0.088 * (1 - t) + 0.062 * t
+        v.co = foot + d.normalized() * max(d.length + 0.012, r)
+
 def apply_mod(o, m):
     bpy.context.view_layer.objects.active = o
     for x in o.modifiers:
         if x.type == 'ARMATURE': x.show_viewport = False
     bpy.ops.object.modifier_apply(modifier=m.name)
+
+def drape(th, body, hip, rig):
+    """Cloth simulation: everything above the hips is pinned; below, the robe falls and folds over the body."""
+    col = body.copy(); col.data = body.data.copy(); bpy.context.scene.collection.objects.link(col)
+    col.modifiers.clear(); col.modifiers.new('c', 'COLLISION'); col.collision.thickness_outer = 0.012; col.collision.cloth_friction = 6
+    pin = th.vertex_groups.new(name='aw_pin')
+    pin.add([v.index for v in th.data.vertices if v.co.z > hip - 0.04], 1.0, 'REPLACE')
+    cl = th.modifiers.new('cloth', 'CLOTH'); st = cl.settings
+    st.quality = 6; st.mass = 0.25; st.tension_stiffness = 14; st.compression_stiffness = 14; st.shear_stiffness = 6
+    st.bending_stiffness = 0.12; st.air_damping = 1.5; st.vertex_group_mass = 'aw_pin'
+    cl.collision_settings.distance_min = 0.008
+    sc = bpy.context.scene; sc.frame_start = 1; sc.frame_end = 60
+    cl.point_cache.frame_start = 1; cl.point_cache.frame_end = 60
+    for f in range(1, 61): sc.frame_set(f)
+    bpy.context.view_layer.objects.active = th; bpy.ops.object.modifier_apply(modifier=cl.name)
+    sc.frame_set(1); bpy.data.objects.remove(col); th.vertex_groups.remove(th.vertex_groups['aw_pin'])
+    lift_hem(th, rig)
+    robe_weights(th, hip)
+    return th
 
 def join_and_drape(name, upper, skirt, body, rig, hip):
     """One thobe: smooth the inflated upper, join the skirt, weld, then a short cloth simulation so the
@@ -122,7 +277,7 @@ def join_and_drape(name, upper, skirt, body, rig, hip):
     col = split(body, ['body'], name + '_collider')
     col.modifiers.clear(); cm = col.modifiers.new('c', 'COLLISION'); col.collision.thickness_outer = 0.012; col.collision.cloth_friction = 6
     # pin group: everything above the waist stays put; the skirt is free below the hips
-    pin = th.vertex_groups.new(name='aw_pin')
+    pin = th.vertex_groups.get('aw_pin') or th.vertex_groups.new(name='aw_pin')     # the whole upper is pinned
     pin.add([v.index for v in th.data.vertices if v.co.z > hip - 0.06], 1.0, 'REPLACE')
     for x in list(th.modifiers): th.modifiers.remove(x)
     cl = th.modifiers.new('cloth', 'CLOTH'); st = cl.settings
@@ -136,7 +291,36 @@ def join_and_drape(name, upper, skirt, body, rig, hip):
     bpy.ops.object.modifier_apply(modifier=cl.name)
     sc.frame_set(1)
     bpy.data.objects.remove(col)
+    lift_hem(th, rig)
+    robe_weights(th, hip)
     return th
+
+def lift_hem(th, rig):
+    """Strict rule: nothing of the robe below the ankle joint + 2 cm (cloth simulation can sag; this lifts it)."""
+    limit = rig.data.bones['foot_l'].head_local.z + 0.02
+    for v in th.data.vertices:
+        if v.co.z < limit: v.co.z = limit
+    low = min(v.co.z for v in th.data.vertices)
+    assert low >= limit - 1e-6, f'hem {low:.3f} below ankle limit {limit:.3f}'
+    print('HEM', round(low, 3), 'ANKLE', round(limit - 0.02, 3))
+
+def robe_weights(th, hip):
+    """Below the waist a robe hangs from the hips and is pushed by the legs, never split by them: the pelvis carries
+    it, each thigh pulls only gently (more toward the hem), blended smoothly across the middle."""
+    G = {n: (th.vertex_groups.get(n) or th.vertex_groups.new(name=n)) for n in ('pelvis', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r')}
+    bone_groups = [g for g in th.vertex_groups if g.name in BONES]
+    zs = [v.co.z for v in th.data.vertices]; zb = min(zs)
+    top = hip + 0.02
+    for v in th.data.vertices:
+        if v.co.z >= top: continue
+        t = min(1.0, (top - v.co.z) / (top - zb))
+        for g in bone_groups: g.remove([v.index])
+        legs = 0.5 * t ** 1.1
+        side = min(1.0, max(0.0, 0.5 + v.co.x / 0.16))            # +x is the left leg
+        G['pelvis'].add([v.index], 1.0 - legs, 'REPLACE')
+        if legs > 0:
+            G['thigh_l'].add([v.index], legs * side, 'REPLACE')
+            G['thigh_r'].add([v.index], legs * (1 - side), 'REPLACE')
 
 def look(path, objs):
     cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); bpy.context.scene.collection.objects.link(cam)

@@ -31,6 +31,42 @@ function bindPos(mesh: THREE.SkinnedMesh, name: string): THREE.Vector3 {
   return new THREE.Vector3().setFromMatrixPosition(mesh.skeleton.boneInverses[i].clone().invert());
 }
 
+/** The realistic cast (tools/blender: MakeHuman MPFB2 body, draped thobe, retargeted clips) arrives already dressed.
+ * COLOR_0 carries per-vertex data: R = region (0 head, 1/3 skin, 2/3 cloth, 1 foot), G = height / body height.
+ * Nothing is reshaped here; this only gathers what colouring, headwear and cloth sway need. */
+export function dressedFromBlender(mesh: THREE.SkinnedMesh): Dressed {
+  const g = mesh.geometry.clone();
+  const col = g.attributes.color as THREE.BufferAttribute;
+  const n = g.attributes.position.count;
+  const region = new Uint8Array(n), clothHeight = new Float32Array(n);
+  for (let i = 0; i < n; i++) { region[i] = Math.round(col.getX(i) * 3); clothHeight[i] = col.getY(i); }
+  g.deleteAttribute('color');
+  const root = bindPos(mesh, 'root'), head = bindPos(mesh, 'Head'), pelvis = bindPos(mesh, 'pelvis');
+  const thighL = bindPos(mesh, 'thigh_l'), thighR = bindPos(mesh, 'thigh_r');
+  const clavL = bindPos(mesh, 'clavicle_l'), clavR = bindPos(mesh, 'clavicle_r');
+  const up = head.clone().sub(root).normalize();
+  const side = thighL.clone().sub(thighR); side.sub(up.clone().multiplyScalar(side.dot(up))).normalize();
+  const fwd = new THREE.Vector3().crossVectors(side, up).normalize();
+  const B = mesh.bindMatrix, Binv = mesh.bindMatrixInverse;
+  const pos = g.attributes.position as THREE.BufferAttribute; const v = new THREE.Vector3();
+  const hOf = (p: THREE.Vector3) => p.clone().sub(root).dot(up);
+  let modelHeight = 0; const hc = new THREE.Vector3(); let hn = 0;
+  for (let i = 0; i < n; i++) {
+    v.fromBufferAttribute(pos, i).applyMatrix4(B); modelHeight = Math.max(modelHeight, hOf(v));
+    if (region[i] === 0) { hc.add(v); hn++; }
+  }
+  hc.divideScalar(Math.max(1, hn));
+  let headRadius = 0;
+  for (let i = 0; i < n; i++) if (region[i] === 0) { v.fromBufferAttribute(pos, i).applyMatrix4(B); const d = v.clone().sub(hc); d.sub(up.clone().multiplyScalar(d.dot(up))); headRadius = Math.max(headRadius, d.length()); }
+  headRadius *= 0.92;
+  return {
+    geometry: g, region, clothHeight, headCentre: hc, headRadius, up, side, fwd,
+    shoulderH: (hOf(clavL) + hOf(clavR)) / 2, headH: hOf(hc), modelHeight,
+    axisG: pelvis.clone().applyMatrix4(Binv), upG: up.clone().transformDirection(Binv),
+    sideG: side.clone().transformDirection(Binv), fwdG: fwd.clone().transformDirection(Binv),
+  };
+}
+
 export function dressBody(mesh: THREE.SkinnedMesh): Dressed {
   const g = mesh.geometry.clone();
   // the file may store positions as quantized integers; edit them as plain floats (the thobe grows past the old range)
@@ -85,7 +121,9 @@ export function dressBody(mesh: THREE.SkinnedMesh): Dressed {
     if (t > 0.30) return lerp(0.205, 0.19, (t - 0.30) / 0.25) * H / 1.8;    // hips and thighs
     return lerp(0.25, 0.205, t / 0.30) * H / 1.8;                            // flares to the hem
   };
-  const hemH = H * 0.045;
+  // STRICT RULE (Edward, 5 Dec): the thobe never falls below the ankle: hem at the ankle joint + 2 cm.
+  const ankleH = Math.max(hOf(bindPos(mesh, 'foot_l')), hOf(bindPos(mesh, 'foot_r')));
+  const hemH = ankleH + 0.02 * H / 1.8;
   const region = new Uint8Array(n); const clothHeight = new Float32Array(n);
   const axisPt = new THREE.Vector3(), d = new THREE.Vector3();
   for (let i = 0; i < n; i++) {

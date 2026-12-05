@@ -1,6 +1,7 @@
 // Suite R: hard rules and etiquette. Must be 100%.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
+import { createHash } from 'node:crypto';
 import type { Content } from '../../app/src/core/content';
 import { clockAllowed } from '../../app/src/core/content';
 import { sceneTexts } from '../../app/src/core/content';
@@ -29,6 +30,21 @@ const stripComments = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(
 
 export function suiteR(content: Content, root: string): SuiteResult {
   const t = mk('R'); const cases = [];
+
+  // STRICT (Edward, 5 Dec): thobes never fall below the ankle. The Blender export measures the realistic cast
+  // (hem vs ankle joint) into man-mpfb.measure.json together with the model's checksum; the procedural fallback
+  // in humanModel.ts must derive its hem from the ankle joint.
+  {
+    const glb = join(root, 'app/public/models/man-mpfb.glb'), mf = join(root, 'app/public/models/man-mpfb.measure.json');
+    if (existsSync(glb)) {
+      const m = existsSync(mf) ? JSON.parse(readFileSync(mf, 'utf8')) : null;
+      const sum = createHash('sha256').update(readFileSync(glb)).digest('hex');
+      cases.push(t('thobe-above-ankle:measured', !!m && m.sha256 === sum, m ? 'checksum ' + (m.sha256 === sum ? 'ok' : 'stale') : 'no measurement'));
+      cases.push(t('thobe-above-ankle:mpfb', !!m && m.hemM >= m.ankleM + 0.02, m ? `hem ${m.hemM} m, ankle ${m.ankleM} m` : ''));
+    }
+    const hm = readFileSync(join(root, 'app/src/world/humanModel.ts'), 'utf8');
+    cases.push(t('thobe-above-ankle:procedural', /const hemH = ankleH \+/.test(hm)));
+  }
   const chars = [...content.cast.characters, ...EXTRAS.map((e) => ({ ...e, voice: content.cast.allowedVoices[0] }))]; // background extras obey every rule too
   for (const c of chars) {
     cases.push(t(`male:${c.id}`, c.gender === 'male'));
