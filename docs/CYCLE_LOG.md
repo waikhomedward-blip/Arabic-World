@@ -136,3 +136,8 @@
   - gaze drift every few seconds.
 - Mistake caught by eye: the first sign sent the beat hand behind the back. Flipped and re-checked in the motion harness.
 - Not verified: a real phone GPU (cloud renders in software).
+
+## RC-6 (5 Dec) — no skin through the cloth; a real kufi
+- Found in the motion harness: skin spots through the thobe (shoulder, chest, side) and the scalp showing through the kufi's top.
+- Body: the skin under the cloth is now removed in Blender, not sunk (only head, neck in the collar, hands with 7 cm of wrist, and feet remain); the cloth is double-sided. glb 1.58 → 1.44 MB; hem and head crease unchanged (9.4 cm, 19.3°).
+- Kufi: measured the head top at 1.04 R; the old flat cylinder stopped at 0.92 R. Now a taqiyah (straight band plus low dome, top 1.22 R).

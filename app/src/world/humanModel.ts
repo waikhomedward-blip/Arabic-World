@@ -310,7 +310,11 @@ export function headwearFor(d: Dressed, sk: THREE.SkinnedMesh, garments: string[
       out.push(new THREE.Mesh(at(ring, c0.clone().addScaledVector(d.up, R * (0.62 + k * 0.1)).addScaledVector(d.fwd, -R * 0.12)), mat('#151311', 0.55)));
     }
   } else if (garments.includes('kufi')) {
-    out.push(new THREE.Mesh(at(new THREE.CylinderGeometry(R * 0.98, R * 1.02, R * 0.6, 24), c0.clone().addScaledVector(d.up, R * 0.62)), mat('#fbfaf6', 0.85)));
+    // a taqiyah: straight band from mid-forehead, then a low dome that closes well over the crown
+    // (the head's top is 1.04 R above its centre; the old flat cylinder stopped at 0.92 R and the scalp showed through)
+    const prof: THREE.Vector2[] = [new THREE.Vector2(R * 0.99, R * 0.36), new THREE.Vector2(R * 1.04, R * 0.38), new THREE.Vector2(R * 1.03, R * 0.8)];
+    for (let i = 1; i <= 8; i++) { const a = (i / 8) * Math.PI / 2; prof.push(new THREE.Vector2(R * 1.03 * Math.cos(a), R * 0.8 + R * 0.42 * Math.sin(a))); }
+    out.push(new THREE.Mesh(at(new THREE.LatheGeometry(prof, 28), c0.clone()), mat('#fbfaf6', 0.85)));
   }
   // One rigid mesh per man (art bible budget: 2 draw calls per character): cap, cape and agal merged with their
   // colours baked in. It lives in the head bone's space, so nothing in it ever stretches.

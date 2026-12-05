@@ -92,7 +92,7 @@ function clampBubble(obj: THREE.Object3D, cam: THREE.Camera, size: { width: numb
   return [Math.min(size.width - half - 8, Math.max(half + 8, x)), Math.min(floor, Math.max(Math.min(96, floor), y))];
 }
 
-const MAN_URL = '/models/man-mpfb.glb?v=3'; // realistic cast: tools/blender (MPFB2 body, draped thobe, retargeted clips)
+const MAN_URL = '/models/man-mpfb.glb?v=4'; // realistic cast: tools/blender (MPFB2 body, draped thobe, retargeted clips)
 let dressedCache: Dressed | null = null;
 
 /** A real body (skeleton, hands, loose thobe, plain rounded head) with everyday animation. */
@@ -121,7 +121,7 @@ function Human({ c, speaking, listening = false, task, phase, turnTo }: { c: Cha
     scene.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) sk = o as THREE.SkinnedMesh; });
     const g = c.garments;
     sk!.geometry = colouredGeometry(d, { ...(g.includes('bisht') ? { thobe: c.colour, over: '#4a3829', overFrom: 0.07, open: true } : g.includes('jacket') ? { thobe: c.colour, over: '#2f3d4f', overFrom: 0.48 } : { thobe: c.colour }), build: c.build });
-    sk!.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88 });
+    sk!.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, side: THREE.DoubleSide }); // inside of collar and cuffs reads as cloth (no hidden skin under it)
     addClothSway(sk!.material as THREE.MeshStandardMaterial, d, phase);
     sk!.castShadow = true; sk!.receiveShadow = true;
     // Cull bodies that are off screen (people at other places cost nothing): a bounding sphere around the body,

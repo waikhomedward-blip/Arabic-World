@@ -157,11 +157,19 @@ def build(name='man', **macro):
     bpy.data.objects.remove(full)
     # body: keep only what shows (head, neck, hands, feet); helpers go
     keep = split(body, ['body'], name + '_body')
-    # under the thobe the body sinks 1.5 cm, so skin can never show through the cloth in any pose
-    for v in keep.data.vertices:
-        if dominant(keep, v) in keepb and hip - 0.10 < v.co.z < neck_top - 0.04: v.co -= v.normal * 0.015
     # the legs never show under an ankle-length robe: remove them (feet and ankles stay)
     ankle = 0.13 * H / 1.78
+    # Skin under the cloth is removed, not just sunk: sinking it 1.5 cm still let it poke through at the shoulder,
+    # chest and side in motion (RC-6, seen in the motion harness). Kept: head, neck inside the collar, hands with
+    # 7 cm of wrist (seen inside the cuff), feet. The cloth is drawn double-sided so its inside reads as cloth.
+    wrist = {s: rig.data.bones['hand_' + s].head_local for s in 'lr'}
+    hidden = []
+    for v in keep.data.vertices:
+        b = dominant(keep, v)
+        if b not in keepb or not (ankle < v.co.z < neck_top - 0.04): continue
+        if b.startswith('lowerarm_') and (v.co - wrist[b[-1]]).length < 0.07: continue
+        hidden.append(v.index)
+    hidden = set(hidden)
     bm = bmesh.new(); bm.from_mesh(keep.data)
     dl = bm.verts.layers.deform.active; gn = {g.index: g.name for g in keep.vertex_groups}
     def dom2(v):
@@ -169,7 +177,8 @@ def build(name='man', **macro):
         for gi, w in v[dl].items():
             if gn[gi] in BONES and w > best: best, n = w, gn[gi]
         return n
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if dom2(v) in ('thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'pelvis') and v.co.z > ankle], context='VERTS')
+    bm.verts.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index in hidden or (dom2(v) in ('thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'pelvis') and v.co.z > ankle)], context='VERTS')
     bm.to_mesh(keep.data); bm.free()
     bpy.data.objects.remove(body)
     th = [thobe]
