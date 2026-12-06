@@ -40,3 +40,4 @@
 - 2026-12-03: main Suite R 100%; merged PR #45 (verb paradigms); PR #42 still unmerged (retention 68/86). Wrote digest. Next: issue #12 flaky retention.
 - 2026-12-04: main Suite R 100%; merged PR #47 (hollow verb paradigms, checked myself); PRs #42/#31 still unmerged (retention). Wrote digest. Next: issue #12 flaky retention.
 - 2026-12-05: main Suite R 100%; merged PR #49 (noun+adjective agreement, checked myself); #42/#31 still unmerged (retention). Wrote digest. Next: issue #12 flaky retention.
+- 2026-12-06: main Suite R 100%; merged PR #51 (plural agreement, checked myself); #42/#31 still unmerged (retention). Wrote digest. Next: issue #12 flaky retention.
