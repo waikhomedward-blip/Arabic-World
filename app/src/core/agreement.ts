@@ -167,3 +167,14 @@ export function nounAdjective(nounNomIndef: string, nounGender: Gender, adjNomIn
   const key = (kase + (definite ? 'Def' : 'Indef')) as keyof NounForms;
   return `${n[key]} ${a[key]}`;
 }
+
+/**
+ * Plural noun + adjective (issue #8, seventh slice). A non-human plural (houses, books, markets) takes the
+ * singular feminine-form adjective; a human plural takes the masculine plural (not built here).
+ * The plural noun is lexical data (broken plurals are irregular), given as nominative indefinite.
+ */
+export function pluralNounAdjective(pluralNomIndef: string, adjNomIndef: string, definite: boolean, kase: Case = 'nom'): string {
+  const n = nounForms(pluralNomIndef), a = adjectiveForms(adjNomIndef, 'f');
+  const key = (kase + (definite ? 'Def' : 'Indef')) as keyof NounForms;
+  return `${n[key]} ${a[key]}`;
+}
