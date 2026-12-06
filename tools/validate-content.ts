@@ -28,7 +28,7 @@ if (artBad.length) process.exitCode = 1;
 
 // Paradigm round trip (issue #8): every generated form must map back to its lemma and pass the article check.
 import { readFileSync } from 'node:fs';
-import { nounForms, stemOf, pastForms, pastStemOf, hollowPastForms, hollowPastStemOf, nounAdjective } from '../app/src/core/agreement';
+import { nounForms, stemOf, pastForms, pastStemOf, hollowPastForms, hollowPastStemOf, nounAdjective, pluralNounAdjective } from '../app/src/core/agreement';
 import { tashkeelReport } from '../app/src/core/arabic';
 const paradigms = JSON.parse(readFileSync('content/paradigms.json', 'utf8')) as ({ id: string; label: string } & Record<string, string>)[];
 const parBad: string[] = [];
@@ -85,3 +85,23 @@ for (const p of phr) {
 console.log(`Noun+adjective agreement: ${pBad.length === 0 ? 'pass' : 'FAIL'} (${phr.length} phrases × 6 forms)`);
 for (const b of pBad) console.log(' ✗', b);
 if (pBad.length) process.exitCode = 1;
+
+// Plural agreement (issue #8): non-human plural + adjective in the singular feminine form, rebuilt by rule.
+const plr = JSON.parse(readFileSync('content/plural-phrase-paradigms.json', 'utf8')) as ({ noun: string; plural: string; adj: string; label: string } & Record<string, string>)[];
+const plBad: string[] = [];
+for (const p of plr) {
+  const ln = content.lemmas.find((l) => l.id === p.noun), la = content.lemmas.find((l) => l.id === p.adj);
+  if (!ln || !la) { plBad.push(`${p.noun} ${p.adj}: unknown lemma`); continue; }
+  if (ln.label !== 'universal' && p.label === 'universal') plBad.push(`${p.noun} ${p.adj}: label understated`);
+  if (tashkeelReport(p.plural).missing.length) plBad.push(`${p.noun}: plural missing vowels`);
+  for (const d of [false, true]) for (const c of ['nom', 'acc', 'gen'] as const) {
+    const k = c + (d ? 'Def' : 'Indef');
+    if (p[k] !== pluralNounAdjective(p.plural, la.ar, d, c)) plBad.push(`${p.noun} ${p.adj}.${k}: file differs from rule output`);
+    if (tashkeelReport(p[k]).missing.length) plBad.push(`${p.noun} ${p.adj}.${k}: missing vowels`);
+    for (const w of p[k].split(' ')) { const pr = articleProblem(w); if (pr) plBad.push(`${p.noun} ${p.adj}.${k}: ${pr}`); }
+    if (!/ة[ً-ُِ]$/.test(p[k].split(' ')[1])) plBad.push(`${p.noun} ${p.adj}.${k}: adjective not in the singular feminine form`);
+  }
+}
+console.log(`Plural agreement: ${plBad.length === 0 ? 'pass' : 'FAIL'} (${plr.length} phrases × 6 forms)`);
+for (const b of plBad) console.log(' ✗', b);
+if (plBad.length) process.exitCode = 1;

@@ -88,3 +88,14 @@ describe('noun + adjective agreement', () => {
   it('feminine definite genitive, sun letter', () => expect(nounAdjective('قَهْوَةٌ', 'f', 'صَغِيرٌ', true, 'gen')).toBe('اَلْقَهْوَةِ اَلصَّغِيرَةِ'));
   it('rejects non-nominative-indefinite input', () => expect(() => adjectiveForms('كَبِير', 'm')).toThrow());
 });
+
+import { pluralNounAdjective } from '../app/src/core/agreement';
+describe('plural agreement', () => {
+  it('non-human plural takes the singular feminine-form adjective', () => {
+    expect(pluralNounAdjective('بُيُوتٌ', 'كَبِيرٌ', false)).toBe('بُيُوتٌ كَبِيرَةٌ');
+    expect(pluralNounAdjective('كُتُبٌ', 'جَمِيلٌ', true, 'gen')).toBe('اَلْكُتُبِ اَلْجَمِيلَةِ');
+  });
+  it('rejects a plural without nominative tanwin', () => {
+    expect(() => pluralNounAdjective('بُيُوت', 'كَبِيرٌ', false)).toThrow();
+  });
+});

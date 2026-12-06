@@ -1,6 +1,6 @@
 // Builds content/paradigms.json from lemmas by rule (issue #8). Usage: tsx tools/build-paradigms.ts
 import { readFileSync, writeFileSync } from 'node:fs';
-import { nounForms, pastForms, hollowPastForms, nounAdjective } from '../app/src/core/agreement';
+import { nounForms, pastForms, hollowPastForms, nounAdjective, pluralNounAdjective } from '../app/src/core/agreement';
 const lemmas = JSON.parse(readFileSync('content/lemmas.json', 'utf8')) as { id: string; ar: string; label: string }[];
 // Regular triptote singular nouns only (listed explicitly; others need their own rules).
 const NOUNS = ['bayt','maa','tuffaha','qahwa','kitab','katib','sadiq','sabah','nur','yawm','khubz','shay','sukkar','suq','dirham','qalam','ilm','muallim','lugha','sama','shams','hawa','tair','sahaba','saha','salam','salama'];
@@ -32,3 +32,15 @@ const phrases = PHRASES.map(([n, g, a]) => {
 });
 writeFileSync('content/phrase-paradigms.json', JSON.stringify(phrases, null, 1) + '\n');
 console.log(`paradigms: ${phrases.length} noun+adjective phrases`);
+// Non-human plural noun + adjective: adjective takes the singular feminine form. [singular id, plural (lexical data), adjective id]
+const PLURALS: [string, string, string][] = [['bayt', 'بُيُوتٌ', 'kabir'], ['kitab', 'كُتُبٌ', 'jamil'], ['suq', 'أَسْوَاقٌ', 'kabir']];
+const plurals = PLURALS.map(([n, pl, a]) => {
+  const ln = lemmas.find((x) => x.id === n), la = lemmas.find((x) => x.id === a);
+  if (!ln || !la) throw new Error(`unknown lemma in plural phrase ${n} ${a}`);
+  const label = ln.label !== 'universal' ? ln.label : la.label;
+  const f: Record<string, string> = {};
+  for (const d of [false, true]) for (const c of ['nom', 'acc', 'gen'] as const) f[c + (d ? 'Def' : 'Indef')] = pluralNounAdjective(pl, la.ar, d, c);
+  return { noun: n, plural: pl, adj: a, label, ...f };
+});
+writeFileSync('content/plural-phrase-paradigms.json', JSON.stringify(plurals, null, 1) + '\n');
+console.log(`paradigms: ${plurals.length} plural noun+adjective phrases`);
