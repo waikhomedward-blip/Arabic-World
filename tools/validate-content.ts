@@ -28,7 +28,7 @@ if (artBad.length) process.exitCode = 1;
 
 // Paradigm round trip (issue #8): every generated form must map back to its lemma and pass the article check.
 import { readFileSync } from 'node:fs';
-import { nounForms, stemOf, pastForms, pastStemOf, hollowPastForms, hollowPastStemOf, nounAdjective, pluralNounAdjective } from '../app/src/core/agreement';
+import { nounForms, stemOf, pastForms, pastStemOf, hollowPastForms, hollowPastStemOf, nounAdjective, pluralNounAdjective, humanPluralNounAdjective } from '../app/src/core/agreement';
 import { tashkeelReport } from '../app/src/core/arabic';
 const paradigms = JSON.parse(readFileSync('content/paradigms.json', 'utf8')) as ({ id: string; label: string } & Record<string, string>)[];
 const parBad: string[] = [];
@@ -105,3 +105,22 @@ for (const p of plr) {
 console.log(`Plural agreement: ${plBad.length === 0 ? 'pass' : 'FAIL'} (${plr.length} phrases × 6 forms)`);
 for (const b of plBad) console.log(' ✗', b);
 if (plBad.length) process.exitCode = 1;
+
+// Human plural agreement (issue #8): sound masculine plural noun + adjective, rebuilt by rule.
+const hpl = JSON.parse(readFileSync('content/human-plural-paradigms.json', 'utf8')) as ({ noun: string; adj: string; label: string } & Record<string, string>)[];
+const hBad: string[] = [];
+for (const p of hpl) {
+  const ln = content.lemmas.find((l) => l.id === p.noun), la = content.lemmas.find((l) => l.id === p.adj);
+  if (!ln || !la) { hBad.push(`${p.noun} ${p.adj}: unknown lemma`); continue; }
+  if (ln.label !== 'universal' && p.label === 'universal') hBad.push(`${p.noun} ${p.adj}: label understated`);
+  for (const d of [false, true]) for (const c of ['nom', 'acc', 'gen'] as const) {
+    const k = c + (d ? 'Def' : 'Indef');
+    if (p[k] !== humanPluralNounAdjective(ln.ar, la.ar, d, c)) hBad.push(`${p.noun} ${p.adj}.${k}: file differs from rule output`);
+    if (tashkeelReport(p[k]).missing.length) hBad.push(`${p.noun} ${p.adj}.${k}: missing vowels`);
+    for (const w of p[k].split(' ')) { const pr = articleProblem(w); if (pr) hBad.push(`${p.noun} ${p.adj}.${k}: ${pr}`); }
+    if (!p[k].split(' ').every((w) => /(ُونَ|ِينَ)$/.test(w))) hBad.push(`${p.noun} ${p.adj}.${k}: not in the sound masculine plural`);
+  }
+}
+console.log(`Human plural agreement: ${hBad.length === 0 ? 'pass' : 'FAIL'} (${hpl.length} phrases × 6 forms)`);
+for (const b of hBad) console.log(' ✗', b);
+if (hBad.length) process.exitCode = 1;

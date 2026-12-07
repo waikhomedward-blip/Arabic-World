@@ -178,3 +178,26 @@ export function pluralNounAdjective(pluralNomIndef: string, adjNomIndef: string,
   const key = (kase + (definite ? 'Def' : 'Indef')) as keyof NounForms;
   return `${n[key]} ${a[key]}`;
 }
+
+// ---- Human sound masculine plural (issue #8, eighth slice) ----
+export type SoundPluralForms = { nom: string; accGen: string; nomDef: string; accGenDef: string };
+
+/**
+ * Sound masculine plural of a human noun/adjective given as singular nominative indefinite:
+ * stem + ـُونَ (nominative) / ـِينَ (accusative and genitive). No tanwin; the nūn takes fatḥa.
+ */
+export function soundMasculinePlural(sgNomIndef: string): SoundPluralForms {
+  const w = sgNomIndef.normalize('NFC');
+  if (!w.endsWith(DAMMATAN)) throw new Error(`not a regular nominative-indefinite noun: ${sgNomIndef}`);
+  const stem = w.slice(0, -1);
+  if (/[ةء]$/.test(stem.replace(/[ً-ْٰ]/g, ''))) throw new Error(`feminine/hamza ending has no sound masculine plural: ${sgNomIndef}`);
+  const nom = stem + 'ُونَ', accGen = stem + 'ِينَ';
+  return { nom, accGen, nomDef: defineNoun(stem) + 'ُونَ', accGenDef: defineNoun(stem) + 'ِينَ' };
+}
+
+/** Human plural noun + adjective: both take the sound masculine plural and agree in case and definiteness. */
+export function humanPluralNounAdjective(nounSgNomIndef: string, adjSgNomIndef: string, definite: boolean, kase: Case = 'nom'): string {
+  const n = soundMasculinePlural(nounSgNomIndef), a = soundMasculinePlural(adjSgNomIndef);
+  const k = (kase === 'nom' ? (definite ? 'nomDef' : 'nom') : (definite ? 'accGenDef' : 'accGen')) as keyof SoundPluralForms;
+  return `${n[k]} ${a[k]}`;
+}
