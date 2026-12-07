@@ -99,3 +99,21 @@ describe('plural agreement', () => {
     expect(() => pluralNounAdjective('بُيُوت', 'كَبِيرٌ', false)).toThrow();
   });
 });
+
+import { soundMasculinePlural, humanPluralNounAdjective } from '../app/src/core/agreement';
+describe('human sound masculine plural', () => {
+  it('builds nominative and oblique plurals', () => {
+    const f = soundMasculinePlural('مُعَلِّمٌ');
+    expect(f.nom).toBe('مُعَلِّمُونَ');
+    expect(f.accGen).toBe('مُعَلِّمِينَ');
+    expect(f.nomDef).toBe('اَلْمُعَلِّمُونَ');
+  });
+  it('noun and adjective agree in case and definiteness', () => {
+    expect(humanPluralNounAdjective('مُعَلِّمٌ', 'جَمِيلٌ', false)).toBe('مُعَلِّمُونَ جَمِيلُونَ');
+    expect(humanPluralNounAdjective('مُعَلِّمٌ', 'كَبِيرٌ', true, 'gen')).toBe('اَلْمُعَلِّمِينَ اَلْكَبِيرِينَ');
+  });
+  it('rejects feminine endings and bare input', () => {
+    expect(() => soundMasculinePlural('قَهْوَةٌ')).toThrow();
+    expect(() => soundMasculinePlural('مُعَلِّم')).toThrow();
+  });
+});

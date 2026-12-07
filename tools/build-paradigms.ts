@@ -1,6 +1,6 @@
 // Builds content/paradigms.json from lemmas by rule (issue #8). Usage: tsx tools/build-paradigms.ts
 import { readFileSync, writeFileSync } from 'node:fs';
-import { nounForms, pastForms, hollowPastForms, nounAdjective, pluralNounAdjective } from '../app/src/core/agreement';
+import { nounForms, pastForms, hollowPastForms, nounAdjective, pluralNounAdjective, humanPluralNounAdjective } from '../app/src/core/agreement';
 const lemmas = JSON.parse(readFileSync('content/lemmas.json', 'utf8')) as { id: string; ar: string; label: string }[];
 // Regular triptote singular nouns only (listed explicitly; others need their own rules).
 const NOUNS = ['bayt','maa','tuffaha','qahwa','kitab','katib','sadiq','sabah','nur','yawm','khubz','shay','sukkar','suq','dirham','qalam','ilm','muallim','lugha','sama','shams','hawa','tair','sahaba','saha','salam','salama'];
@@ -44,3 +44,15 @@ const plurals = PLURALS.map(([n, pl, a]) => {
 });
 writeFileSync('content/plural-phrase-paradigms.json', JSON.stringify(plurals, null, 1) + '\n');
 console.log(`paradigms: ${plurals.length} plural noun+adjective phrases`);
+// Human sound masculine plural noun + adjective, built entirely by rule. [noun id, adjective id]
+const HUMAN: [string, string][] = [['muallim', 'jamil'], ['muallim', 'kabir']];
+const human = HUMAN.map(([n, a]) => {
+  const ln = lemmas.find((x) => x.id === n), la = lemmas.find((x) => x.id === a);
+  if (!ln || !la) throw new Error(`unknown lemma in human plural phrase ${n} ${a}`);
+  const label = ln.label !== 'universal' ? ln.label : la.label;
+  const f: Record<string, string> = {};
+  for (const d of [false, true]) for (const c of ['nom', 'acc', 'gen'] as const) f[c + (d ? 'Def' : 'Indef')] = humanPluralNounAdjective(ln.ar, la.ar, d, c);
+  return { noun: n, adj: a, label, ...f };
+});
+writeFileSync('content/human-plural-paradigms.json', JSON.stringify(human, null, 1) + '\n');
+console.log(`paradigms: ${human.length} human plural noun+adjective phrases`);
