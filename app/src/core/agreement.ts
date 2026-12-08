@@ -201,3 +201,33 @@ export function humanPluralNounAdjective(nounSgNomIndef: string, adjSgNomIndef: 
   const k = (kase === 'nom' ? (definite ? 'nomDef' : 'nom') : (definite ? 'accGenDef' : 'accGen')) as keyof SoundPluralForms;
   return `${n[k]} ${a[k]}`;
 }
+
+export type PresentForms = { he: string; they2: string; theyM: string; you: string; youPl: string; i: string; we: string };
+const PRES_ENDINGS: [keyof PresentForms, string, string][] = [
+  ['he', 'يَ', 'ُ'], ['they2', 'يَ', 'َانِ'], ['theyM', 'يَ', 'ُونَ'],
+  ['you', 'تَ', 'ُ'], ['youPl', 'تَ', 'ُونَ'], ['i', 'أَ', 'ُ'], ['we', 'نَ', 'ُ'],
+];
+const RADICALS = /^([ء-ي])َ([ء-ي])َ([ء-ي])َ$/u;
+
+/** Present tense of a sound triliteral Form I verb from its 3ms past. `vowel` is the stem vowel of the present (a/u/i), lexical data. */
+export function presentForms(pastHe: string, vowel: 'a' | 'u' | 'i'): PresentForms {
+  const m = RADICALS.exec(pastHe.normalize('NFC'));
+  if (!m) throw new Error(`not a sound triliteral 3ms past verb: ${pastHe}`);
+  const v = { a: FATHA, u: DAMMA, i: 'ِ' }[vowel];
+  const stem = m[1] + 'ْ' + m[2] + v + m[3];
+  const out = {} as PresentForms;
+  for (const [k, pre, end] of PRES_ENDINGS) out[k] = pre + stem + end;
+  return out;
+}
+
+/** Round trip: any present form back to the 3ms past lemma form. */
+export function presentStemOf(form: string, vowel: 'a' | 'u' | 'i'): string {
+  const w = form.normalize('NFC');
+  const v = { a: FATHA, u: DAMMA, i: 'ِ' }[vowel];
+  for (const [, pre, end] of PRES_ENDINGS) {
+    if (!w.startsWith(pre) || !w.endsWith(end)) continue;
+    const m = new RegExp(`^([ء-ي])ْ([ء-ي])${v}([ء-ي])$`, 'u').exec(w.slice(pre.length, w.length - end.length));
+    if (m) return m[1] + FATHA + m[2] + FATHA + m[3] + FATHA;
+  }
+  return w;
+}
