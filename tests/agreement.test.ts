@@ -117,3 +117,21 @@ describe('human sound masculine plural', () => {
     expect(() => soundMasculinePlural('مُعَلِّم')).toThrow();
   });
 });
+
+import { presentForms, presentStemOf } from '../app/src/core/agreement';
+describe('present-tense verb forms', () => {
+  const f = presentForms('ذَهَبَ', 'a');
+  it('builds persons by rule', () => {
+    expect(f.he).toBe('يَذْهَبُ');
+    expect(f.you).toBe('تَذْهَبُ');
+    expect(f.i).toBe('أَذْهَبُ');
+    expect(f.we).toBe('نَذْهَبُ');
+    expect(f.theyM).toBe('يَذْهَبُونَ');
+    expect(f.they2).toBe('يَذْهَبَانِ');
+  });
+  it('takes the lexical stem vowel', () => expect(presentForms('كَتَبَ', 'u').he).toBe('يَكْتُبُ'));
+  it('round-trips every form to the lemma', () => {
+    for (const v of Object.values(f)) expect(presentStemOf(v, 'a')).toBe('ذَهَبَ');
+  });
+  it('rejects a hollow verb', () => expect(() => presentForms('أَرَادَ', 'a')).toThrow());
+});

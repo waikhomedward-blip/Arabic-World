@@ -1,6 +1,6 @@
 // Builds content/paradigms.json from lemmas by rule (issue #8). Usage: tsx tools/build-paradigms.ts
 import { readFileSync, writeFileSync } from 'node:fs';
-import { nounForms, pastForms, hollowPastForms, nounAdjective, pluralNounAdjective, humanPluralNounAdjective } from '../app/src/core/agreement';
+import { nounForms, pastForms, hollowPastForms, presentForms, nounAdjective, pluralNounAdjective, humanPluralNounAdjective } from '../app/src/core/agreement';
 const lemmas = JSON.parse(readFileSync('content/lemmas.json', 'utf8')) as { id: string; ar: string; label: string }[];
 // Regular triptote singular nouns only (listed explicitly; others need their own rules).
 const NOUNS = ['bayt','maa','tuffaha','qahwa','kitab','katib','sadiq','sabah','nur','yawm','khubz','shay','sukkar','suq','dirham','qalam','ilm','muallim','lugha','sama','shams','hawa','tair','sahaba','saha','salam','salama'];
@@ -56,3 +56,12 @@ const human = HUMAN.map(([n, a]) => {
 });
 writeFileSync('content/human-plural-paradigms.json', JSON.stringify(human, null, 1) + '\n');
 console.log(`paradigms: ${human.length} human plural noun+adjective phrases`);
+// Present tense of sound Form I verbs (stem vowel is lexical data). [lemma id, vowel]
+const PRESENT: [string, 'a' | 'u' | 'i'][] = [['idhhab', 'a']];
+const present = PRESENT.map(([id, vowel]) => {
+  const l = lemmas.find((x) => x.id === id);
+  if (!l) throw new Error(`unknown lemma ${id}`);
+  return { id, vowel, label: l.label, ...presentForms(l.ar, vowel) };
+});
+writeFileSync('content/present-paradigms.json', JSON.stringify(present, null, 1) + '\n');
+console.log(`paradigms: ${present.length} present-tense verbs`);

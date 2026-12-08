@@ -28,7 +28,7 @@ if (artBad.length) process.exitCode = 1;
 
 // Paradigm round trip (issue #8): every generated form must map back to its lemma and pass the article check.
 import { readFileSync } from 'node:fs';
-import { nounForms, stemOf, pastForms, pastStemOf, hollowPastForms, hollowPastStemOf, nounAdjective, pluralNounAdjective, humanPluralNounAdjective } from '../app/src/core/agreement';
+import { nounForms, stemOf, pastForms, pastStemOf, hollowPastForms, hollowPastStemOf, presentForms, presentStemOf, nounAdjective, pluralNounAdjective, humanPluralNounAdjective } from '../app/src/core/agreement';
 import { tashkeelReport } from '../app/src/core/arabic';
 const paradigms = JSON.parse(readFileSync('content/paradigms.json', 'utf8')) as ({ id: string; label: string } & Record<string, string>)[];
 const parBad: string[] = [];
@@ -124,3 +124,21 @@ for (const p of hpl) {
 console.log(`Human plural agreement: ${hBad.length === 0 ? 'pass' : 'FAIL'} (${hpl.length} phrases × 6 forms)`);
 for (const b of hBad) console.log(' ✗', b);
 if (hBad.length) process.exitCode = 1;
+
+// Present-tense round trip (issue #8): rebuilt by rule, vowelled, mapped back to the past lemma.
+const presPar = JSON.parse(readFileSync('content/present-paradigms.json', 'utf8')) as ({ id: string; vowel: 'a' | 'u' | 'i'; label: string } & Record<string, string>)[];
+const prBad: string[] = [];
+for (const p of presPar) {
+  const lem = content.lemmas.find((l) => l.id === p.id);
+  if (!lem) { prBad.push(`${p.id}: unknown lemma`); continue; }
+  if (p.label !== lem.label) prBad.push(`${p.id}: label differs from lemma`);
+  const fresh = presentForms(lem.ar, p.vowel) as Record<string, string>;
+  for (const k of Object.keys(fresh)) {
+    if (p[k] !== fresh[k]) prBad.push(`${p.id}.${k}: file differs from rule output (rerun tools/build-paradigms.ts)`);
+    if (presentStemOf(p[k], p.vowel) !== lem.ar.normalize('NFC')) prBad.push(`${p.id}.${k}: does not round-trip to lemma`);
+    if (tashkeelReport(p[k]).missing.length) prBad.push(`${p.id}.${k}: missing vowels`);
+  }
+}
+console.log(`Present paradigm round trip: ${prBad.length === 0 ? 'pass' : 'FAIL'} (${presPar.length} verbs × 7 forms)`);
+for (const b of prBad) console.log(' ✗', b);
+if (prBad.length) process.exitCode = 1;
