@@ -231,3 +231,31 @@ export function presentStemOf(form: string, vowel: 'a' | 'u' | 'i'): string {
   }
   return w;
 }
+
+export type ImperativeForms = { you: string; you2: string; youPl: string };
+const IMP_ENDINGS: [keyof ImperativeForms, string][] = [['you', 'ْ'], ['you2', 'َا'], ['youPl', 'ُوا']];
+
+/** Masculine imperative of a sound triliteral Form I verb: hamzat al-wasl (kasra, or damma after a u-stem) + jussive stem. */
+export function imperativeForms(pastHe: string, vowel: 'a' | 'u' | 'i'): ImperativeForms {
+  const m = RADICALS.exec(pastHe.normalize('NFC'));
+  if (!m) throw new Error(`not a sound triliteral 3ms past verb: ${pastHe}`);
+  const v = { a: FATHA, u: DAMMA, i: 'ِ' }[vowel];
+  const stem = (vowel === 'u' ? 'أُ' : 'اِ') + m[1] + 'ْ' + m[2] + v + m[3];
+  const out = {} as ImperativeForms;
+  for (const [k, end] of IMP_ENDINGS) out[k] = stem + end;
+  return out;
+}
+
+/** Round trip: any imperative form back to the 3ms past lemma form. */
+export function imperativeStemOf(form: string, vowel: 'a' | 'u' | 'i'): string {
+  const w = form.normalize('NFC');
+  const v = { a: FATHA, u: DAMMA, i: 'ِ' }[vowel];
+  const pre = vowel === 'u' ? 'أُ' : 'اِ';
+  if (!w.startsWith(pre)) return w;
+  for (const [, end] of IMP_ENDINGS) {
+    if (!w.endsWith(end)) continue;
+    const m = new RegExp(`^([ء-ي])ْ([ء-ي])${v}([ء-ي])$`, 'u').exec(w.slice(pre.length, w.length - end.length));
+    if (m) return m[1] + FATHA + m[2] + FATHA + m[3] + FATHA;
+  }
+  return w;
+}

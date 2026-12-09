@@ -28,7 +28,7 @@ if (artBad.length) process.exitCode = 1;
 
 // Paradigm round trip (issue #8): every generated form must map back to its lemma and pass the article check.
 import { readFileSync } from 'node:fs';
-import { nounForms, stemOf, pastForms, pastStemOf, hollowPastForms, hollowPastStemOf, presentForms, presentStemOf, nounAdjective, pluralNounAdjective, humanPluralNounAdjective } from '../app/src/core/agreement';
+import { nounForms, stemOf, pastForms, pastStemOf, hollowPastForms, hollowPastStemOf, presentForms, presentStemOf, imperativeForms, imperativeStemOf, nounAdjective, pluralNounAdjective, humanPluralNounAdjective } from '../app/src/core/agreement';
 import { tashkeelReport } from '../app/src/core/arabic';
 const paradigms = JSON.parse(readFileSync('content/paradigms.json', 'utf8')) as ({ id: string; label: string } & Record<string, string>)[];
 const parBad: string[] = [];
@@ -142,3 +142,21 @@ for (const p of presPar) {
 console.log(`Present paradigm round trip: ${prBad.length === 0 ? 'pass' : 'FAIL'} (${presPar.length} verbs × 7 forms)`);
 for (const b of prBad) console.log(' ✗', b);
 if (prBad.length) process.exitCode = 1;
+
+// Imperative round trip (issue #8): rebuilt by rule, vowelled, mapped back to the past lemma.
+const impPar = JSON.parse(readFileSync('content/imperative-paradigms.json', 'utf8')) as ({ id: string; vowel: 'a' | 'u' | 'i'; label: string } & Record<string, string>)[];
+const imBad: string[] = [];
+for (const p of impPar) {
+  const lem = content.lemmas.find((l) => l.id === p.id);
+  if (!lem) { imBad.push(`${p.id}: unknown lemma`); continue; }
+  if (p.label !== lem.label) imBad.push(`${p.id}: label differs from lemma`);
+  const fresh = imperativeForms(lem.ar, p.vowel) as Record<string, string>;
+  for (const k of Object.keys(fresh)) {
+    if (p[k] !== fresh[k]) imBad.push(`${p.id}.${k}: file differs from rule output (rerun tools/build-paradigms.ts)`);
+    if (imperativeStemOf(p[k], p.vowel) !== lem.ar.normalize('NFC')) imBad.push(`${p.id}.${k}: does not round-trip to lemma`);
+    if (tashkeelReport(p[k]).missing.length) imBad.push(`${p.id}.${k}: missing vowels`);
+  }
+}
+console.log(`Imperative paradigm round trip: ${imBad.length === 0 ? 'pass' : 'FAIL'} (${impPar.length} verbs × 3 forms)`);
+for (const b of imBad) console.log(' ✗', b);
+if (imBad.length) process.exitCode = 1;

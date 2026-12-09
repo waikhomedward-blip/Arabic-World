@@ -135,3 +135,19 @@ describe('present-tense verb forms', () => {
   });
   it('rejects a hollow verb', () => expect(() => presentForms('أَرَادَ', 'a')).toThrow());
 });
+
+import { imperativeForms, imperativeStemOf } from '../app/src/core/agreement';
+describe('imperative forms', () => {
+  const f = imperativeForms('ذَهَبَ', 'a');
+  it('builds the three masculine forms', () => {
+    expect(f.you).toBe('اِذْهَبْ');
+    expect(f.you2).toBe('اِذْهَبَا');
+    expect(f.youPl).toBe('اِذْهَبُوا');
+  });
+  it('uses damma on the hamza after a u-stem', () => expect(imperativeForms('كَتَبَ', 'u').you).toBe('أُكْتُبْ'));
+  it('round-trips every form to the lemma', () => {
+    for (const v of Object.values(f)) expect(imperativeStemOf(v, 'a')).toBe('ذَهَبَ');
+    expect(imperativeStemOf('أُكْتُبْ', 'u')).toBe('كَتَبَ');
+  });
+  it('rejects a hollow verb', () => expect(() => imperativeForms('أَرَادَ', 'a')).toThrow());
+});
