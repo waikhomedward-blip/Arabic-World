@@ -44,3 +44,4 @@
 - 2026-12-07: main Suite R 100%; merged PR #53 (human plural agreement, checked myself); #42/#31 still unmerged (retention). Wrote digest. Next: issue #12 flaky retention.
 - 2026-12-08: main Suite R 100%; merged PR #55 (present verb forms, checked myself); #42/#31 still unmerged (retention). Wrote digest. Next: issue #12 flaky retention.
 - 2026-12-09: main Suite R 100%; merged PR #57 (imperative forms, checked myself); #42/#31 still unmerged (retention). Wrote digest. Next: issue #12 flaky retention.
+- 2026-12-11: main Suite R 100%; merged #59 (word states); #60 approved but conflicts, asked to rebase; #42/#31 unmerged (retention). Wrote digest. Next: issue #12 flaky retention.
