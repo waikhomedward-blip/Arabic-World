@@ -46,3 +46,4 @@
 - 2026-12-09: main Suite R 100%; merged PR #57 (imperative forms, checked myself); #42/#31 still unmerged (retention). Wrote digest. Next: issue #12 flaky retention.
 - 2026-12-11: main Suite R 100%; merged #59 (word states); #60 approved but conflicts, asked to rebase; #42/#31 unmerged (retention). Wrote digest. Next: issue #12 flaky retention.
 - 2026-12-12: main Suite R 100%; merged #62 (hint ladder, checked myself); #60 conflicts, #42/#31 unmerged (retention). Wrote digest. Next: issue #12 flaky retention.
+- 2026-12-13: main Suite R 100%; merged #64 (notebook core, checked myself); #60 conflicts, #42/#31 unmerged (retention). Wrote digest. Next: issue #12 flaky retention.
