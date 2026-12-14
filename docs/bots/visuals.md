@@ -44,3 +44,4 @@
 
 ## Log
 - 2026-11-18: real characters, bubbles, own font. REV-001…018 done, best REV-009 at 0.874. Cloud revision session started.
+- 2026-12-14: blocked. Cloud network policy refuses commons.wikimedia.org and upload.wikimedia.org (HTTP 403), so the reference photos can't be rebuilt and the judge can't run. No visual changes made (unverified changes count as wrong). Next: allow those hosts in the environment network settings, then continue REV-019.
