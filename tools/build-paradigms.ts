@@ -1,6 +1,6 @@
 // Builds content/paradigms.json from lemmas by rule (issue #8). Usage: tsx tools/build-paradigms.ts
 import { readFileSync, writeFileSync } from 'node:fs';
-import { nounForms, pastForms, hollowPastForms, presentForms, imperativeForms, nounAdjective, pluralNounAdjective, humanPluralNounAdjective } from '../app/src/core/agreement';
+import { nounForms, pastForms, hollowPastForms, presentForms, imperativeForms, nounAdjective, pluralNounAdjective, humanPluralNounAdjective, dualNounAdjective } from '../app/src/core/agreement';
 const lemmas = JSON.parse(readFileSync('content/lemmas.json', 'utf8')) as { id: string; ar: string; label: string }[];
 // Regular triptote singular nouns only (listed explicitly; others need their own rules).
 const NOUNS = ['bayt','maa','tuffaha','qahwa','kitab','katib','sadiq','sabah','nur','yawm','khubz','shay','sukkar','suq','dirham','qalam','ilm','muallim','lugha','sama','shams','hawa','tair','sahaba','saha','salam','salama'];
@@ -73,3 +73,15 @@ const imperatives = PRESENT.map(([id, vowel]) => {
 });
 writeFileSync('content/imperative-paradigms.json', JSON.stringify(imperatives, null, 1) + '\n');
 console.log(`paradigms: ${imperatives.length} imperative verbs`);
+// Dual noun + adjective, built entirely by rule. [noun id, gender, adjective id]
+const DUAL: [string, 'm' | 'f', string][] = [['bayt', 'm', 'kabir'], ['kitab', 'm', 'jamil'], ['qahwa', 'f', 'jamil']];
+const dual = DUAL.map(([n, g, a]) => {
+  const ln = lemmas.find((x) => x.id === n), la = lemmas.find((x) => x.id === a);
+  if (!ln || !la) throw new Error(`unknown lemma in dual phrase ${n} ${a}`);
+  const label = ln.label !== 'universal' ? ln.label : la.label;
+  const f: Record<string, string> = {};
+  for (const d of [false, true]) for (const c of ['nom', 'acc', 'gen'] as const) f[c + (d ? 'Def' : 'Indef')] = dualNounAdjective(ln.ar, g, la.ar, d, c);
+  return { noun: n, gender: g, adj: a, label, ...f };
+});
+writeFileSync('content/dual-paradigms.json', JSON.stringify(dual, null, 1) + '\n');
+console.log(`paradigms: ${dual.length} dual noun+adjective phrases`);

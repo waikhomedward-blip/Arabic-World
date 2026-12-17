@@ -151,3 +151,24 @@ describe('imperative forms', () => {
   });
   it('rejects a hollow verb', () => expect(() => imperativeForms('أَرَادَ', 'a')).toThrow());
 });
+
+import { dualForms, dualNounAdjective } from '../app/src/core/agreement';
+describe('dual', () => {
+  it('builds nominative and oblique duals', () => {
+    const f = dualForms('بَيْتٌ');
+    expect(f.nom).toBe('بَيْتَانِ');
+    expect(f.accGen).toBe('بَيْتَيْنِ');
+    expect(f.nomDef).toBe('اَلْبَيْتَانِ');
+  });
+  it('ة becomes ت and sun letters assimilate', () => {
+    expect(dualForms('قَهْوَةٌ').nom).toBe('قَهْوَتَانِ');
+    expect(dualForms('شَمْسٌ').nomDef).toBe('اَلشَّمْسَانِ');
+  });
+  it('noun and adjective agree in gender, case and definiteness', () => {
+    expect(dualNounAdjective('بَيْتٌ', 'm', 'كَبِيرٌ', false)).toBe('بَيْتَانِ كَبِيرَانِ');
+    expect(dualNounAdjective('قَهْوَةٌ', 'f', 'جَمِيلٌ', true, 'gen')).toBe('اَلْقَهْوَتَيْنِ اَلْجَمِيلَتَيْنِ');
+  });
+  it('rejects bare input', () => {
+    expect(() => dualForms('بَيْت')).toThrow();
+  });
+});

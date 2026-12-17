@@ -259,3 +259,27 @@ export function imperativeStemOf(form: string, vowel: 'a' | 'u' | 'i'): string {
   }
   return w;
 }
+
+// ---- Dual (issue #8, eleventh slice) ----
+export type DualForms = { nom: string; accGen: string; nomDef: string; accGenDef: string };
+
+/**
+ * Dual of a regular noun/adjective given as singular nominative indefinite: stem + ـَانِ (nominative) /
+ * ـَيْنِ (accusative and genitive). Final ة becomes ت; the article drops tanwin as usual. Dual adjectives agree fully.
+ */
+export function dualForms(sgNomIndef: string): DualForms {
+  const w = sgNomIndef.normalize('NFC');
+  if (!w.endsWith(DAMMATAN)) throw new Error(`not a regular nominative-indefinite noun: ${sgNomIndef}`);
+  let stem = w.slice(0, -1);
+  stem = stem.replace(/ة([ً-ْ]*)$/, 'ت$1');
+  const base = stem.replace(/[ً-ِْ]$/, '');
+  const d = defineNoun(base);
+  return { nom: base + 'َانِ', accGen: base + 'َيْنِ', nomDef: d + 'َانِ', accGenDef: d + 'َيْنِ' };
+}
+
+/** Dual noun + adjective: both dual, same case and definiteness; a feminine noun takes the feminine adjective. */
+export function dualNounAdjective(nounSgNomIndef: string, nounGender: Gender, adjSgNomIndef: string, definite: boolean, kase: Case = 'nom'): string {
+  const n = dualForms(nounSgNomIndef), a = dualForms(adjectiveForms(adjSgNomIndef, nounGender).nomIndef);
+  const k = (kase === 'nom' ? (definite ? 'nomDef' : 'nom') : (definite ? 'accGenDef' : 'accGen')) as keyof DualForms;
+  return `${n[k]} ${a[k]}`;
+}
