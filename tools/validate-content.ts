@@ -28,7 +28,7 @@ if (artBad.length) process.exitCode = 1;
 
 // Paradigm round trip (issue #8): every generated form must map back to its lemma and pass the article check.
 import { readFileSync } from 'node:fs';
-import { nounForms, stemOf, pastForms, pastStemOf, hollowPastForms, hollowPastStemOf, presentForms, presentStemOf, imperativeForms, imperativeStemOf, nounAdjective, pluralNounAdjective, humanPluralNounAdjective } from '../app/src/core/agreement';
+import { nounForms, stemOf, pastForms, pastStemOf, hollowPastForms, hollowPastStemOf, presentForms, presentStemOf, imperativeForms, imperativeStemOf, nounAdjective, pluralNounAdjective, humanPluralNounAdjective, dualNounAdjective } from '../app/src/core/agreement';
 import { tashkeelReport } from '../app/src/core/arabic';
 const paradigms = JSON.parse(readFileSync('content/paradigms.json', 'utf8')) as ({ id: string; label: string } & Record<string, string>)[];
 const parBad: string[] = [];
@@ -124,6 +124,25 @@ for (const p of hpl) {
 console.log(`Human plural agreement: ${hBad.length === 0 ? 'pass' : 'FAIL'} (${hpl.length} phrases × 6 forms)`);
 for (const b of hBad) console.log(' ✗', b);
 if (hBad.length) process.exitCode = 1;
+
+// Dual agreement (issue #8): dual noun + adjective, rebuilt by rule.
+const dua = JSON.parse(readFileSync('content/dual-paradigms.json', 'utf8')) as ({ noun: string; gender: 'm' | 'f'; adj: string; label: string } & Record<string, string>)[];
+const dBad: string[] = [];
+for (const p of dua) {
+  const ln = content.lemmas.find((l) => l.id === p.noun), la = content.lemmas.find((l) => l.id === p.adj);
+  if (!ln || !la) { dBad.push(`${p.noun} ${p.adj}: unknown lemma`); continue; }
+  if (ln.label !== 'universal' && p.label === 'universal') dBad.push(`${p.noun} ${p.adj}: label understated`);
+  for (const d of [false, true]) for (const c of ['nom', 'acc', 'gen'] as const) {
+    const k = c + (d ? 'Def' : 'Indef');
+    if (p[k] !== dualNounAdjective(ln.ar, p.gender, la.ar, d, c)) dBad.push(`${p.noun} ${p.adj}.${k}: file differs from rule output`);
+    if (tashkeelReport(p[k]).missing.length) dBad.push(`${p.noun} ${p.adj}.${k}: missing vowels`);
+    for (const w of p[k].split(' ')) { const pr = articleProblem(w); if (pr) dBad.push(`${p.noun} ${p.adj}.${k}: ${pr}`); }
+    if (!p[k].split(' ').every((w) => (c === 'nom' ? /َانِ$/ : /َيْنِ$/).test(w))) dBad.push(`${p.noun} ${p.adj}.${k}: not in the dual`);
+  }
+}
+console.log(`Dual agreement: ${dBad.length === 0 ? 'pass' : 'FAIL'} (${dua.length} phrases × 6 forms)`);
+for (const b of dBad) console.log(' ✗', b);
+if (dBad.length) process.exitCode = 1;
 
 // Present-tense round trip (issue #8): rebuilt by rule, vowelled, mapped back to the past lemma.
 const presPar = JSON.parse(readFileSync('content/present-paradigms.json', 'utf8')) as ({ id: string; vowel: 'a' | 'u' | 'i'; label: string } & Record<string, string>)[];
