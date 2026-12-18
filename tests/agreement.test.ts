@@ -172,3 +172,20 @@ describe('dual', () => {
     expect(() => dualForms('بَيْت')).toThrow();
   });
 });
+
+import { possessiveForms } from '../app/src/core/agreement';
+describe('possessive suffixes (masculine owners)', () => {
+  it('builds my / your / his / our in the nominative', () => {
+    expect(possessiveForms('بَيْتٌ')).toEqual({ my: 'بَيْتِي', your: 'بَيْتُكَ', his: 'بَيْتُهُ', our: 'بَيْتُنَا' });
+  });
+  it('takes the case vowel, and ـهِ after kasra', () => {
+    expect(possessiveForms('كِتَابٌ', 'acc').his).toBe('كِتَابَهُ');
+    expect(possessiveForms('كِتَابٌ', 'gen').his).toBe('كِتَابِهِ');
+    expect(possessiveForms('كِتَابٌ', 'gen').your).toBe('كِتَابِكَ');
+  });
+  it('ة becomes ت', () => {
+    expect(possessiveForms('قَهْوَةٌ').his).toBe('قَهْوَتُهُ');
+    expect(possessiveForms('قَهْوَةٌ').my).toBe('قَهْوَتِي');
+  });
+  it('rejects bare input', () => expect(() => possessiveForms('بَيْت')).toThrow());
+});
