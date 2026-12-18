@@ -28,7 +28,7 @@ if (artBad.length) process.exitCode = 1;
 
 // Paradigm round trip (issue #8): every generated form must map back to its lemma and pass the article check.
 import { readFileSync } from 'node:fs';
-import { nounForms, stemOf, pastForms, pastStemOf, hollowPastForms, hollowPastStemOf, presentForms, presentStemOf, imperativeForms, imperativeStemOf, nounAdjective, pluralNounAdjective, humanPluralNounAdjective, dualNounAdjective } from '../app/src/core/agreement';
+import { nounForms, stemOf, pastForms, pastStemOf, hollowPastForms, hollowPastStemOf, presentForms, presentStemOf, imperativeForms, imperativeStemOf, nounAdjective, pluralNounAdjective, humanPluralNounAdjective, dualNounAdjective, possessiveForms } from '../app/src/core/agreement';
 import { tashkeelReport } from '../app/src/core/arabic';
 const paradigms = JSON.parse(readFileSync('content/paradigms.json', 'utf8')) as ({ id: string; label: string } & Record<string, string>)[];
 const parBad: string[] = [];
@@ -179,3 +179,21 @@ for (const p of impPar) {
 console.log(`Imperative paradigm round trip: ${imBad.length === 0 ? 'pass' : 'FAIL'} (${impPar.length} verbs × 3 forms)`);
 for (const b of imBad) console.log(' ✗', b);
 if (imBad.length) process.exitCode = 1;
+
+// Possessive suffixes (issue #8): rebuilt by rule, vowelled, ending-checked.
+const pos = JSON.parse(readFileSync('content/possessive-paradigms.json', 'utf8')) as ({ id: string; label: string } & Record<string, string>)[];
+const poBad: string[] = [];
+for (const p of pos) {
+  const lem = content.lemmas.find((l) => l.id === p.id);
+  if (!lem) { poBad.push(`${p.id}: unknown lemma`); continue; }
+  if (lem.label !== 'universal' && p.label === 'universal') poBad.push(`${p.id}: label understated`);
+  for (const c of ['nom', 'acc', 'gen'] as const) for (const [k, v] of Object.entries(possessiveForms(lem.ar, c))) {
+    const key = c + '_' + k;
+    if (p[key] !== v) poBad.push(`${p.id}.${key}: file differs from rule output`);
+    if (tashkeelReport(p[key]).missing.length) poBad.push(`${p.id}.${key}: missing vowels`);
+    if (!/(ِي|كَ|هُ|هِ|نَا)$/.test(p[key])) poBad.push(`${p.id}.${key}: no possessive suffix`);
+  }
+}
+console.log(`Possessive suffixes: ${poBad.length === 0 ? 'pass' : 'FAIL'} (${pos.length} nouns × 12 forms)`);
+for (const b of poBad) console.log(' ✗', b);
+if (poBad.length) process.exitCode = 1;

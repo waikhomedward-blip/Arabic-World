@@ -283,3 +283,24 @@ export function dualNounAdjective(nounSgNomIndef: string, nounGender: Gender, ad
   const k = (kase === 'nom' ? (definite ? 'nomDef' : 'nom') : (definite ? 'accGenDef' : 'accGen')) as keyof DualForms;
   return `${n[k]} ${a[k]}`;
 }
+
+export type PossessiveForms = { my: string; your: string; his: string; our: string };
+
+/**
+ * Possessive suffixes on a regular singular noun given in nominative indefinite (issue #8).
+ * Owners are masculine/common only: my ـِي, your (m.) ـَ, his ـهُ/ـهِ, our ـنَا.
+ * The noun takes its case vowel before the suffix (nom ـُ, acc ـَ, gen ـِ); ة becomes ت; ـهُ becomes ـهِ after kasra.
+ * "my" shows no case vowel (the kasra before ـِي is fixed).
+ */
+export function possessiveForms(nomIndef: string, c: 'nom' | 'acc' | 'gen' = 'nom'): PossessiveForms {
+  const w = nomIndef.normalize('NFC');
+  if (!w.endsWith(DAMMATAN)) throw new Error(`not a regular nominative-indefinite noun: ${nomIndef}`);
+  const stem = w.slice(0, -1).replace(/ةَ?$/, (m) => 'ت' + (m.length > 1 ? FATHA : ''));
+  const v = c === 'nom' ? DAMMA : c === 'acc' ? FATHA : KASRA;
+  return {
+    my: stem + KASRA + 'ي',
+    your: stem + v + 'كَ',
+    his: stem + v + (c === 'gen' ? 'هِ' : 'هُ'),
+    our: stem + v + 'نَا',
+  };
+}

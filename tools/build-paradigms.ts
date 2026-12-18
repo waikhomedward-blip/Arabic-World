@@ -1,6 +1,6 @@
 // Builds content/paradigms.json from lemmas by rule (issue #8). Usage: tsx tools/build-paradigms.ts
 import { readFileSync, writeFileSync } from 'node:fs';
-import { nounForms, pastForms, hollowPastForms, presentForms, imperativeForms, nounAdjective, pluralNounAdjective, humanPluralNounAdjective, dualNounAdjective } from '../app/src/core/agreement';
+import { nounForms, pastForms, hollowPastForms, presentForms, imperativeForms, nounAdjective, pluralNounAdjective, humanPluralNounAdjective, dualNounAdjective, possessiveForms } from '../app/src/core/agreement';
 const lemmas = JSON.parse(readFileSync('content/lemmas.json', 'utf8')) as { id: string; ar: string; label: string }[];
 // Regular triptote singular nouns only (listed explicitly; others need their own rules).
 const NOUNS = ['bayt','maa','tuffaha','qahwa','kitab','katib','sadiq','sabah','nur','yawm','khubz','shay','sukkar','suq','dirham','qalam','ilm','muallim','lugha','sama','shams','hawa','tair','sahaba','saha','salam','salama'];
@@ -85,3 +85,14 @@ const dual = DUAL.map(([n, g, a]) => {
 });
 writeFileSync('content/dual-paradigms.json', JSON.stringify(dual, null, 1) + '\n');
 console.log(`paradigms: ${dual.length} dual noun+adjective phrases`);
+// Possessive suffixes (my / your / his / our, masculine owners only), built by rule. [noun id]
+const POSS = ['bayt', 'kitab', 'qahwa', 'qalam', 'sadiq'];
+const poss = POSS.map((id) => {
+  const l = lemmas.find((x) => x.id === id);
+  if (!l) throw new Error(`unknown lemma ${id}`);
+  const f: Record<string, string> = {};
+  for (const c of ['nom', 'acc', 'gen'] as const) for (const [k, v] of Object.entries(possessiveForms(l.ar, c))) f[c + '_' + k] = v;
+  return { id, label: l.label, ...f };
+});
+writeFileSync('content/possessive-paradigms.json', JSON.stringify(poss, null, 1) + '\n');
+console.log(`paradigms: ${poss.length} possessive nouns`);
