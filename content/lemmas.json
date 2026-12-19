@@ -718,5 +718,77 @@
   "root": "س ح ب",
   "targetRung": 2,
   "label": "universal"
+ },
+ {
+  "id": "bab",
+  "ar": "بَابٌ",
+  "en": "door",
+  "tier": "everyday",
+  "root": "ب و ب",
+  "targetRung": 2,
+  "label": "universal"
+ },
+ {
+  "id": "nafidha",
+  "ar": "نَافِذَةٌ",
+  "en": "window",
+  "tier": "everyday",
+  "root": "ن ف ذ",
+  "targetRung": 2,
+  "label": "universal"
+ },
+ {
+  "id": "shajara",
+  "ar": "شَجَرَةٌ",
+  "en": "tree",
+  "tier": "everyday",
+  "root": "ش ج ر",
+  "targetRung": 2,
+  "label": "universal"
+ },
+ {
+  "id": "jar",
+  "ar": "جَارٌ",
+  "en": "neighbour",
+  "tier": "everyday",
+  "root": "ج و ر",
+  "targetRung": 2,
+  "label": "universal"
+ },
+ {
+  "id": "halib",
+  "ar": "حَلِيبٌ",
+  "en": "milk",
+  "tier": "everyday",
+  "root": "ح ل ب",
+  "targetRung": 2,
+  "label": "universal"
+ },
+ {
+  "id": "tariq",
+  "ar": "طَرِيقٌ",
+  "en": "road, way",
+  "tier": "everyday",
+  "root": "ط ر ق",
+  "targetRung": 2,
+  "label": "universal"
+ },
+ {
+  "id": "madina",
+  "ar": "مَدِينَةٌ",
+  "en": "city",
+  "tier": "everyday",
+  "root": "م د ن",
+  "targetRung": 2,
+  "label": "universal"
+ },
+ {
+  "id": "amal",
+  "ar": "عَمَلٌ",
+  "en": "work",
+  "tier": "everyday",
+  "root": "ع م ل",
+  "targetRung": 2,
+  "label": "universal"
  }
 ]

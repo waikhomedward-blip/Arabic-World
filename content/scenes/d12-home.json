@@ -1,0 +1,166 @@
+{
+ "id": "d12-home",
+ "day": 12,
+ "place": "home",
+ "tags": [],
+ "kind": "story",
+ "title": {
+  "ar": "اَلْبَابُ وَالنَّافِذَةُ",
+  "en": "The door and the window"
+ },
+ "cast": [
+  "abu_faisal",
+  "faisal"
+ ],
+ "steps": [
+  {
+   "type": "line",
+   "speaker": "abu_faisal",
+   "ar": "هٰذَا بَابٌ كَبِيرٌ.",
+   "en": "This is a big door.",
+   "lemmas": [
+    "hadha",
+    "bab",
+    "kabir"
+   ],
+   "register": "white",
+   "gesture": "point:door"
+  },
+  {
+   "type": "line",
+   "speaker": "abu_faisal",
+   "ar": "وَهٰذِهِ نَافِذَةٌ جَمِيلَةٌ.",
+   "en": "And this is a lovely window.",
+   "lemmas": [
+    "wa",
+    "hadhihi",
+    "nafidha",
+    "jamil"
+   ],
+   "register": "white",
+   "gesture": "point:window"
+  },
+  {
+   "type": "prompt",
+   "id": "d12h-door",
+   "speaker": "abu_faisal",
+   "ask": {
+    "ar": "هَلِ الْبَابُ كَبِيرٌ؟",
+    "en": "Is the door big?",
+    "lemmas": [
+     "hal",
+     "bab",
+     "kabir"
+    ]
+   },
+   "options": [
+    {
+     "ar": "نَعَمْ، الْبَابُ كَبِيرٌ.",
+     "en": "Yes, the door is big.",
+     "lemmas": [
+      "naam",
+      "bab",
+      "kabir"
+     ],
+     "correct": true
+    },
+    {
+     "ar": "لَا، الْبَابُ صَغِيرٌ.",
+     "en": "No, the door is small.",
+     "lemmas": [
+      "la",
+      "bab",
+      "saghir"
+     ],
+     "correct": false
+    }
+   ],
+   "accepted": [
+    "نَعَمْ، الْبَابُ كَبِيرٌ",
+    "نَعَمْ"
+   ],
+   "tiles": [
+    "نَعَمْ",
+    "الْبَابُ",
+    "كَبِيرٌ",
+    "صَغِيرٌ"
+   ],
+   "recast": {
+    "ar": "الْبَابُ… كَبِيرٌ؟",
+    "en": "The door… big?",
+    "gesture": "point:door"
+   },
+   "lemmas": [
+    "naam",
+    "bab",
+    "kabir"
+   ]
+  },
+  {
+   "type": "line",
+   "speaker": "faisal",
+   "ar": "مِنَ النَّافِذَةِ شَجَرَةٌ.",
+   "en": "From the window, a tree.",
+   "lemmas": [
+    "min",
+    "nafidha",
+    "shajara"
+   ],
+   "register": "white",
+   "gesture": "point:tree"
+  },
+  {
+   "type": "line",
+   "speaker": "abu_faisal",
+   "ar": "اَلْجَارُ صَدِيقِي.",
+   "en": "The neighbour is my friend.",
+   "lemmas": [
+    "jar",
+    "sadiq",
+    "ii"
+   ],
+   "register": "white",
+   "gesture": "hand_on_heart"
+  },
+  {
+   "type": "line",
+   "speaker": "abu_faisal",
+   "ar": "هٰذَا حَلِيبٌ.",
+   "en": "This is milk.",
+   "lemmas": [
+    "hadha",
+    "halib"
+   ],
+   "register": "white",
+   "gesture": "hold_up:milk"
+  },
+  {
+   "type": "line",
+   "speaker": "faisal",
+   "ar": "هٰذَا الطَّرِيقُ إِلَى الْمَدِينَةِ.",
+   "en": "This is the road to the city.",
+   "lemmas": [
+    "hadha",
+    "tariq",
+    "ila",
+    "madina"
+   ],
+   "register": "white",
+   "gesture": "point:road"
+  },
+  {
+   "type": "line",
+   "speaker": "abu_faisal",
+   "ar": "اَلْعَمَلُ فِي الْمَدِينَةِ.",
+   "en": "The work is in the city.",
+   "lemmas": [
+    "amal",
+    "fi",
+    "madina"
+   ],
+   "register": "white",
+   "gesture": "point:city"
+  }
+ ],
+ "clock": "08:30"
+}

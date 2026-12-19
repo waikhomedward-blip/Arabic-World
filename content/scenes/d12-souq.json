@@ -1,0 +1,179 @@
+{
+ "id": "d12-souq",
+ "day": 12,
+ "place": "souq",
+ "tags": [],
+ "kind": "story",
+ "title": {
+  "ar": "اَلْجَارُ فِي السُّوقِ",
+  "en": "The neighbour at the souq"
+ },
+ "cast": [
+  "saeed",
+  "faisal"
+ ],
+ "steps": [
+  {
+   "type": "line",
+   "speaker": "saeed",
+   "ar": "السَّلَامُ عَلَيْكُمْ! هٰذِهِ مَدِينَةٌ جَمِيلَةٌ.",
+   "en": "Peace be upon you! This is a lovely city.",
+   "lemmas": [
+    "salam",
+    "ala",
+    "kum",
+    "hadhihi",
+    "madina",
+    "jamil"
+   ],
+   "register": "white",
+   "gesture": "raise_hand"
+  },
+  {
+   "type": "prompt",
+   "id": "d12s-greet",
+   "speaker": "saeed",
+   "ask": {
+    "en": "Reply to the greeting"
+   },
+   "options": [
+    {
+     "ar": "وَعَلَيْكُمُ السَّلَامُ",
+     "en": "And upon you be peace",
+     "lemmas": [
+      "wa",
+      "ala",
+      "kum",
+      "salam"
+     ],
+     "correct": true
+    },
+    {
+     "ar": "السَّلَامُ عَلَيْكُمْ",
+     "en": "Peace be upon you (repeating the greeting back)",
+     "lemmas": [
+      "salam",
+      "ala",
+      "kum"
+     ],
+     "correct": false
+    },
+    {
+     "ar": "أَهْلًا وَسَهْلًا",
+     "en": "Welcome",
+     "lemmas": [
+      "ahlan"
+     ],
+     "correct": false
+    }
+   ],
+   "accepted": [
+    "وَعَلَيْكُمُ السَّلَامُ",
+    "وَعَلَيْكُمْ السَّلَامُ",
+    "وعليكم السلام"
+   ],
+   "tiles": [
+    "وَعَلَيْكُمُ",
+    "السَّلَامُ",
+    "شُكْرًا"
+   ],
+   "recast": {
+    "ar": "وَعَلَيْكُمُ…؟",
+    "en": "And upon you…?",
+    "gesture": "lean_in"
+   },
+   "lemmas": [
+    "wa",
+    "ala",
+    "kum",
+    "salam"
+   ]
+  },
+  {
+   "type": "line",
+   "speaker": "saeed",
+   "ar": "هٰذَا بَابُ السُّوقِ.",
+   "en": "This is the door of the souq.",
+   "lemmas": [
+    "hadha",
+    "bab",
+    "suq"
+   ],
+   "register": "white",
+   "gesture": "point:door"
+  },
+  {
+   "type": "line",
+   "speaker": "saeed",
+   "ar": "شَجَرَةٌ كَبِيرَةٌ فِي السُّوقِ.",
+   "en": "A big tree in the souq.",
+   "lemmas": [
+    "shajara",
+    "kabir",
+    "fi",
+    "suq"
+   ],
+   "register": "white",
+   "gesture": "point:tree"
+  },
+  {
+   "type": "line",
+   "speaker": "faisal",
+   "ar": "جَارِي فِي السُّوقِ.",
+   "en": "My neighbour is in the souq.",
+   "lemmas": [
+    "jar",
+    "ii",
+    "fi",
+    "suq"
+   ],
+   "register": "white",
+   "gesture": "point:souq"
+  },
+  {
+   "type": "line",
+   "speaker": "saeed",
+   "ar": "هٰذَا حَلِيبٌ لِلْجَارِ.",
+   "en": "This is milk for the neighbour.",
+   "lemmas": [
+    "hadha",
+    "halib",
+    "li",
+    "jar"
+   ],
+   "register": "white",
+   "gesture": "hold_up:milk"
+  },
+  {
+   "type": "line",
+   "speaker": "faisal",
+   "ar": "اَلْعَمَلُ فِي السُّوقِ جَمِيلٌ.",
+   "en": "The work in the souq is lovely.",
+   "lemmas": [
+    "amal",
+    "fi",
+    "suq",
+    "jamil"
+   ],
+   "register": "white",
+   "gesture": "open_palms"
+  },
+  {
+   "type": "line",
+   "speaker": "saeed",
+   "ar": "اَلطَّرِيقُ كَبِيرٌ، وَنَافِذَةُ الْبَيْتِ صَغِيرَةٌ.",
+   "en": "The road is big, and the window of the house is small.",
+   "lemmas": [
+    "tariq",
+    "kabir",
+    "wa",
+    "nafidha",
+    "bayt",
+    "saghir"
+   ],
+   "register": "white",
+   "gesture": "point:road"
+  }
+ ],
+ "clock": "09:45"
+}
